@@ -116,6 +116,28 @@ pre.code.p{background:var(--pri-soft);border-color:var(--pri-line)}
 
 .ex{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line);font-size:21px!important;line-height:1.45!important;color:var(--ink)!important}
 .ex b{display:block;color:var(--pri);font-weight:700;white-space:nowrap}
+/* 새 장 부품 */
+.steps .st{font-size:25px;line-height:1.45;padding:16px 20px;border:1px solid var(--line);border-radius:12px;background:var(--inset)}
+.steps .down{margin:8px 0}
+.done .lab{margin-bottom:10px}
+.done h3{font-family:var(--display);font-weight:700;font-size:28px;line-height:1.35;margin-bottom:14px}
+.done .m{font-size:22px;color:var(--sub);line-height:1.5;border-top:1px solid var(--line);padding-top:14px}
+.sns .big2{font-family:var(--display);font-weight:800;font-size:34px;line-height:1.35;margin:6px 0 18px}
+.sns .m{font-size:22px;color:var(--sub);line-height:1.5;border-top:1px solid var(--line);padding-top:14px}
+.sns .m b{color:var(--ink)}
+.terms{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.terms .card{padding:24px 26px}
+.terms h3{font-family:var(--display);font-weight:800;font-size:27px;color:var(--pri);margin-bottom:10px}
+.terms p{font-size:21.5px;line-height:1.5;color:var(--ink)}
+.seven{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
+.seven .card{padding:20px 16px;border-radius:14px}
+.seven h3{font-family:var(--display);font-weight:700;font-size:22px;line-height:1.35;margin:8px 0 8px}
+.seven p{font-size:19px;line-height:1.45;color:var(--sub)}
+.pair{display:grid;grid-template-columns:150px 1fr;border-top:1px solid var(--line);padding:15px 0;font-size:23px;line-height:1.45;align-items:baseline}
+.pair b{font-family:var(--display);font-weight:700}
+.pair span{color:var(--sub)}
+.gl{font-size:21px;line-height:1.5;color:var(--sub);margin-top:22px}
+.gl b{color:var(--ink);font-weight:700}
 /* 표형 행 */
 .grid{display:grid;align-items:stretch}
 .grid>.h{font-size:20px;font-weight:700;color:var(--sub);padding:0 26px 14px}
@@ -294,7 +316,7 @@ pre.code.p{background:var(--pri-soft);border-color:var(--pri-line)}
 </svg>
 
 <div id="stage">
-<div id="bar" role="progressbar" aria-label="발표 진행" aria-valuemin="1" aria-valuemax="27" aria-valuenow="1"><i></i></div>
+<div id="bar" role="progressbar" aria-label="발표 진행" aria-valuemin="1" aria-valuemax="34" aria-valuenow="1"><i></i></div>
 
 <!-- [01] 판단: 이 발표는 '주제 한 줄 → 콘텐츠 4종 자동 저장'을 실제로 돌린 기록이다 → 형태: 표지(결론형 제목) -->
 <section class="slide cover">
@@ -310,7 +332,50 @@ pre.code.p{background:var(--pri-soft);border-color:var(--pri-line)}
   </div>
 </section>
 
-<!-- [02] 판단: 발표는 기준 → 제작 → 수정 → 실행 → 한계 순서로 따라가면 된다 → 형태: 목차 · 번호 세로형(5항목) -->
+<!-- [02] 판단: 이 미션은 같은 주제를 세 번 다시 쓰는 반복을 없애려는 것이다 → 형태: 성과·결과 · Before/After 2단 대비 -->
+<section class="slide" data-sec="미션">
+  <header>
+    <p class="eyebrow" data-a>미션 · 왜 하는가</p>
+    <h2 data-a>같은 주제를 세 번 다시 쓰는 일을, 한 번 입력으로 바꾸려는 미션입니다</h2>
+  </header>
+  <div class="body">
+    <div class="two steps">
+      <div class="card s" data-a>
+        <div class="lab s"><svg class="ic"><use href="#i-x"/></svg>지금까지 · 사람이 세 번 쓴다</div>
+        <div class="st">인스타그램 캡션을 쓴다</div><div class="down"><svg class="ic"><use href="#i-arrow"/></svg></div>
+        <div class="st">같은 내용으로 블로그 글을 다시 쓴다</div><div class="down"><svg class="ic"><use href="#i-arrow"/></svg></div>
+        <div class="st">X용으로 또 줄인다</div>
+        <p class="res sub">플랫폼마다 톤과 형식을 바꾸느라 기획에 쓸 시간이 줄어든다</p>
+      </div>
+      <div class="card p" data-a>
+        <div class="lab p"><svg class="ic"><use href="#i-check"/></svg>이 미션 · 한 번 입력하면 끝난다</div>
+        <div class="st">주제를 한 번 입력한다</div><div class="down"><svg class="ic"><use href="#i-arrow"/></svg></div>
+        <div class="st">플랫폼에 맞는 글 3종과 대표 이미지가 자동으로 만들어진다</div><div class="down"><svg class="ic"><use href="#i-arrow"/></svg></div>
+        <div class="st">결과가 한곳(노션)에 저장된다</div>
+        <p class="res sub">이 흐름 전체를 직접 설계하고 돌려 보는 것이 과제다</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- [03] 판단: 처음에 의도한 결과물은 산출물 4가지이고 지금 3가지가 끝났다 → 형태: 데이터·수치 · KPI 카드(4항목 + 상태) -->
+<section class="slide" data-sec="미션">
+  <header>
+    <p class="eyebrow" data-a>미션 · 처음에 의도한 결과물</p>
+    <h2 data-a>만들려던 것은 산출물 4가지이고, 지금 <span class="hl">3가지를 마쳤습니다</span></h2>
+    <p class="lead" data-a>한 줄로 말하면, 주제 하나를 입력하면 플랫폼에 맞는 글과 이미지가 만들어져 한곳에 저장되는 시스템이다.</p>
+  </header>
+  <div class="body">
+    <div class="four done">
+      <div class="card" data-a><div class="lab p"><svg class="ic"><use href="#i-check"/></svg>완료</div><span class="stepno">산출물 1</span><h3>자동화<br>워크플로우</h3><div class="m">구조를 보여 주는 화면 캡처와<br>단계별 역할 설명 문서</div></div>
+      <div class="card" data-a><div class="lab p"><svg class="ic"><use href="#i-check"/></svg>완료</div><span class="stepno">산출물 2</span><h3>플랫폼별<br>결과물</h3><div class="m">글 3종, 대표 이미지,<br>결과가 저장된 노션 페이지</div></div>
+      <div class="card" data-a><div class="lab p"><svg class="ic"><use href="#i-check"/></svg>완료</div><span class="stepno">산출물 3</span><h3>프롬프트<br>템플릿</h3><div class="m">플랫폼별 설계와<br>초안 → 수정 → 최종 기록</div></div>
+      <div class="card s" data-a><div class="lab s"><svg class="ic"><use href="#i-alert"/></svg>세션 뒤 작성</div><span class="stepno">산출물 4</span><h3>코랩 세션<br>리포트</h3><div class="m">조원들과 서로의 방법을<br>비교하며 채우는 질문지</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- [04] 판단: 발표는 기준 → 제작 → 수정 → 실행 → 한계 순서로 따라가면 된다 → 형태: 목차 · 번호 세로형(5항목) -->
 <section class="slide" data-sec="목차">
   <div class="body toc">
     <div>
@@ -318,7 +383,7 @@ pre.code.p{background:var(--pri-soft);border-color:var(--pri-line)}
       <h2 data-a>기준을 정하고, 만들고,<br>고치고, 돌려 본<br>순서로 말합니다</h2>
     </div>
     <ol>
-      <li data-a><span class="n">01</span><span class="t">과업과 기준</span><span class="d">무엇을 만들고, 통과 기준을 어떻게 잡았나</span></li>
+      <li data-a><span class="n">01</span><span class="t">과업과 기준</span><span class="d">왜 이 세 플랫폼이고, 통과 기준을 어떻게 잡았나</span></li>
       <li data-a><span class="n">02</span><span class="t">워크플로우</span><span class="d">노드 21개가 생성·검사·저장을 잇는 방식</span></li>
       <li data-a><span class="n">03</span><span class="t">프롬프트 수정</span><span class="d">v0에서 v3까지, 결과를 보고 고친 기록</span></li>
       <li data-a><span class="n">04</span><span class="t">실행 결과</span><span class="d">실행 #9~#12와 톤이 다른 A/B 두 버전</span></li>
@@ -327,7 +392,43 @@ pre.code.p{background:var(--pri-soft);border-color:var(--pri-line)}
   </div>
 </section>
 
-<!-- [03] 판단: 요구사항 4가지는 따로가 아니라 한 줄로 이어지는 흐름이다 → 형태: 순서·프로세스 · 가로 화살표(4단계) -->
+<!-- [05] 판단: 이 발표는 여덟 낱말만 알면 따라올 수 있다 → 형태: 목록형 · 용어 카드 4×2 -->
+<section class="slide" data-sec="용어">
+  <header>
+    <p class="eyebrow" data-a>먼저 알아 둘 말</p>
+    <h2 data-a>먼저 여덟 낱말을 알아 두면 따라오기 쉽습니다</h2>
+  </header>
+  <div class="body">
+    <div class="terms">
+      <div class="card" data-a><h3>워크플로우</h3><p>여러 단계의 일을 정해 둔 순서대로<br>자동으로 이어서 처리하는 흐름</p></div>
+      <div class="card" data-a><h3>n8n</h3><p>화면에서 칸을 선으로 이어<br>워크플로우를 만드는 자동화 도구</p></div>
+      <div class="card" data-a><h3>노드</h3><p>워크플로우 안에서 일 하나를 맡는 칸.<br>앞 칸의 결과를 다음 칸이 받는다</p></div>
+      <div class="card" data-a><h3>프롬프트</h3><p>AI에게 무엇을 어떻게 만들지<br>적어 주는 지시문</p></div>
+      <div class="card" data-a><h3>API</h3><p>프로그램이 다른 서비스에<br>일을 요청하는 창구.<br>글·이미지 생성과 노션 저장에 쓴다</p></div>
+      <div class="card" data-a><h3>인증 키</h3><p>API가 요청한 사람을 확인하는 비밀 값.<br>틀리면 요청이 거절된다</p></div>
+      <div class="card" data-a><h3>JSON</h3><p>항목 이름과 값을 짝지은,<br>프로그램이 읽기 쉬운 글 형식</p></div>
+      <div class="card" data-a><h3>노션 데이터베이스</h3><p>노션 안의 표.<br>결과 하나가 행 하나로 저장된다</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- [06] 판단: 세 플랫폼은 미션이 예로 든 곳이고 요구하는 형식이 서로 달라 따로 써야 한다 → 형태: 비교 · 3단 카드 -->
+<section class="slide" data-sec="01 과업과 기준">
+  <header>
+    <p class="eyebrow" data-a>01 과업과 기준 · 왜 이 세 곳인가</p>
+    <h2 data-a>세 플랫폼은 미션이 예로 든 곳이고, 요구하는 형식이 서로 다릅니다</h2>
+  </header>
+  <div class="body">
+    <div class="three sns">
+      <div class="card" data-a><div class="lab g"><svg class="ic"><use href="#i-hash"/></svg>인스타그램</div><div class="big2">짧은 캡션과<br>해시태그</div><div class="m"><b>미션 예시</b> 짧은 캡션 + 해시태그 10개 내외</div></div>
+      <div class="card" data-a><div class="lab g"><svg class="ic"><use href="#i-file"/></svg>블로그</div><div class="big2">긴 본문과<br>소제목 구조</div><div class="m"><b>미션 예시</b> 500자 이상 본문 + 소제목 구조</div></div>
+      <div class="card" data-a><div class="lab g"><svg class="ic"><use href="#i-at"/></svg>X</div><div class="big2">글자 수 제한 안에서<br>핵심 전달</div><div class="m"><b>미션 예시</b> 280자 이내 요약</div></div>
+    </div>
+    <p class="note" style="margin-top:30px" data-a>미션 조건은 "최소 3개 플랫폼"이다. 예로 든 세 곳을 그대로 골랐고, 형식이 달라 같은 주제도 따로 써야 한다</p>
+  </div>
+</section>
+
+<!-- [07] 판단: 요구사항 4가지는 따로가 아니라 한 줄로 이어지는 흐름이다 → 형태: 순서·프로세스 · 가로 화살표(4단계) -->
 <section class="slide" data-sec="01 과업과 기준">
   <header>
     <p class="eyebrow" data-a>01 과업과 기준</p>
@@ -347,7 +448,7 @@ pre.code.p{background:var(--pri-soft);border-color:var(--pri-line)}
   </div>
 </section>
 
-<!-- [04] 판단: 미션 기준을 그대로 쓰지 않고 더 좁게 잡은 데에는 근거가 있다 → 형태: 비교 · 비교 표(추천 열 강조) -->
+<!-- [08] 판단: 미션 기준을 그대로 쓰지 않고 더 좁게 잡은 데에는 근거가 있다 → 형태: 비교 · 비교 표(추천 열 강조) -->
 <section class="slide" data-sec="01 과업과 기준">
   <header>
     <p class="eyebrow" data-a>01 과업과 기준</p>
@@ -363,7 +464,27 @@ pre.code.p{background:var(--pri-soft);border-color:var(--pri-line)}
   </div>
 </section>
 
-<!-- [05] 판단: 노드 21개는 네 묶음(입력·텍스트·이미지·저장)으로 읽으면 된다 → 형태: 순서·프로세스 · 가로 화살표(4단계, 동사+산출물) -->
+<!-- [09] 판단: 미션은 일곱 단계로 진행했고 마지막 한 단계가 남았다 → 형태: 목차 · 진행 표시형(7단계) -->
+<section class="slide" data-sec="01 과업과 기준">
+  <header>
+    <p class="eyebrow" data-a>01 과업과 기준 · 진행 과정</p>
+    <h2 data-a>일곱 단계로 진행했고, 마지막 한 단계가 남았습니다</h2>
+  </header>
+  <div class="body">
+    <div class="seven">
+      <div class="card" data-a><span class="stepno">1</span><h3>도구와 키<br>준비</h3><p>n8n, 글·이미지 API 키, 노션 토큰</p></div>
+      <div class="card" data-a><span class="stepno">2</span><h3>노션 저장<br>구조</h3><p>데이터베이스와 열 14개</p></div>
+      <div class="card" data-a><span class="stepno">3</span><h3>프롬프트<br>초안 시험</h3><p>채팅에서 v0 → v3</p></div>
+      <div class="card" data-a><span class="stepno">4</span><h3>n8n<br>연결</h3><p>노드 21개를 잇기</p></div>
+      <div class="card" data-a><span class="stepno">5</span><h3>실행하고<br>고치기</h3><p>실행 #9 ~ #12</p></div>
+      <div class="card" data-a><span class="stepno">6</span><h3>정리와<br>업로드</h3><p>결과물과 문서를 저장소에</p></div>
+      <div class="card s" data-a><span class="stepno" style="color:var(--sec)">7</span><h3>코랩 세션과<br>제출</h3><p>12-09 동료평가 · 남음</p></div>
+    </div>
+    <p class="note" style="margin-top:30px" data-a>이 발표의 02 워크플로우는 4단계, 03 프롬프트 수정은 3단계, 04 실행 결과는 5단계 이야기다</p>
+  </div>
+</section>
+
+<!-- [10] 판단: 노드 21개는 네 묶음(입력·텍스트·이미지·저장)으로 읽으면 된다 → 형태: 순서·프로세스 · 가로 화살표(4단계, 동사+산출물) -->
 <section class="slide" data-sec="02 워크플로우">
   <header>
     <p class="eyebrow" data-a>02 워크플로우</p>
@@ -379,11 +500,11 @@ pre.code.p{background:var(--pri-soft);border-color:var(--pri-line)}
       <div class="arr" data-a><svg class="ic"><use href="#i-arrow"/></svg></div>
       <div class="card" data-a><span class="stepno">노드 2개</span><h3>노션에 저장한다</h3><p>노션 행 만들기 → 노션 저장.<br>플랫폼마다 1행씩 4행</p></div>
     </div>
-    <p class="note" style="margin-top:34px" data-a>텍스트는 Codyssey API <code>gpt-5.4-mini</code>, 이미지는 Gemini API <code>gemini-3.1-flash-image</code>를 쓴다</p>
+    <p class="gl" data-a><b>Codyssey API</b> OpenAI와 같은 방식으로 부르는 AI 중계 서버. 글은 여기의 <code>gpt-5.4-mini</code>가 쓴다<br><b>Gemini API</b> 구글의 AI 서비스. 이미지는 여기의 <code>gemini-3.1-flash-image</code>가 그린다</p>
   </div>
 </section>
 
-<!-- [06] 판단: 기준 미달이어도 워크플로우는 멈추지 않고, 사람이 노션에서 확인하게 된다 → 형태: 절차·플로우 · 플로우차트(판단 1개, 예/아니오 라벨) -->
+<!-- [11] 판단: 기준 미달이어도 워크플로우는 멈추지 않고, 사람이 노션에서 확인하게 된다 → 형태: 절차·플로우 · 플로우차트(판단 1개, 예/아니오 라벨) -->
 <section class="slide" data-sec="02 워크플로우">
   <header>
     <p class="eyebrow" data-a>02 워크플로우</p>
@@ -392,9 +513,9 @@ pre.code.p{background:var(--pri-soft);border-color:var(--pri-line)}
   <div class="body">
     <div class="loop" data-a>
       <div class="row">
-        <div class="card box"><b>생성</b><span>HTTP Request</span></div>
+        <div class="card box"><b>생성</b><span>HTTP Request 노드<br>요청을 보내는 칸</span></div>
         <div class="arr a1"><svg class="ic"><use href="#i-arrow"/></svg></div>
-        <div class="card box"><b>검사</b><span>Code 노드</span></div>
+        <div class="card box"><b>검사</b><span>Code 노드<br>직접 쓴 코드를 돌리는 칸</span></div>
         <div class="arr a1"><svg class="ic"><use href="#i-arrow"/></svg></div>
         <div class="dia"><svg viewBox="0 0 280 150"><polygon points="140,2 278,75 140,148 2,75" fill="#161B24" stroke="#2E4A86" stroke-width="1.5"/></svg><div><b>완료?</b><span>통과 또는 3번째 시도</span></div></div>
         <div class="arr a2"><span>예</span><svg class="ic"><use href="#i-arrow"/></svg></div>
@@ -407,10 +528,11 @@ pre.code.p{background:var(--pri-soft);border-color:var(--pri-line)}
       <svg class="ic sec"><use href="#i-alert"/></svg>
       <p style="font-size:24px;line-height:1.5"><b>3번째에도 기준 미달이면</b> 마지막 결과를 그대로 저장하고, 노션의 '검사 통과' 체크를 끈 뒤 본문 맨 위에 실패 사유를 적는다</p>
     </div>
+    <p class="gl" style="width:1530px;margin-left:auto;margin-right:auto" data-a><b>재생성 루프</b> 기준을 못 채우면 앞 칸으로 되돌아가 다시 만드는 구간</p>
   </div>
 </section>
 
-<!-- [07] 판단: 검사 기준은 전부 코드로 셀 수 있는 숫자다 → 형태: 데이터·수치 · KPI 카드(4지표) -->
+<!-- [12] 판단: 검사 기준은 전부 코드로 셀 수 있는 숫자다 → 형태: 데이터·수치 · KPI 카드(4지표) -->
 <section class="slide" data-sec="02 워크플로우">
   <header>
     <p class="eyebrow" data-a>02 워크플로우</p>
@@ -423,11 +545,11 @@ pre.code.p{background:var(--pri-soft);border-color:var(--pri-line)}
       <div class="card" data-a><div class="lab g"><svg class="ic"><use href="#i-at"/></svg>X</div><div class="num">120자</div><div class="u">이하 (해시태그 포함)</div><div class="m">가중치 길이 280 이하<br>해시태그 2개 이하</div><p class="ex"><b>실행 #11</b>94자 · 가중치 154 · 2개</p></div>
       <div class="card" data-a><div class="lab g"><svg class="ic"><use href="#i-image"/></svg>이미지 프롬프트</div><div class="num">1:1</div><div class="u">또는 <code>square</code> 포함</div><div class="m">영어만 사용<br><code>no text</code> 포함</div><p class="ex"><b>실행 #11</b>영어 631자 · 통과</p></div>
     </div>
-    <p class="note" style="margin-top:32px" data-a>내 컴퓨터에서 돌린 시험과 n8n이 같은 검사 코드(<code>tools/check.js</code>)를 쓴다</p>
+    <p class="gl" data-a><b>가중치 길이</b> X가 실제로 세는 길이. 한글 1자를 2로 센다<br>내 컴퓨터에서 돌린 시험과 n8n이 같은 검사 코드(<code>tools/check.js</code>)를 쓴다</p>
   </div>
 </section>
 
-<!-- [08] 판단: 실제 구현이 처음 계획과 다른 것은 돌려 보고 막힌 이유가 있어서다 → 형태: 성과·결과 · Before/After(계획 → 구현 + 이유) -->
+<!-- [13] 판단: 실제 구현이 처음 계획과 다른 것은 돌려 보고 막힌 이유가 있어서다 → 형태: 성과·결과 · Before/After(계획 → 구현 + 이유) -->
 <section class="slide" data-sec="02 워크플로우">
   <header>
     <p class="eyebrow" data-a>02 워크플로우</p>
@@ -436,14 +558,15 @@ pre.code.p{background:var(--pri-soft);border-color:var(--pri-line)}
   <div class="body">
     <div class="grid" style="grid-template-columns:1fr 70px 1.1fr 1.5fr" data-a>
       <div class="h" style="color:var(--sec)">처음 계획 (11-25)</div><div class="h"></div><div class="h hi">실제 구현 (11-28)</div><div class="h">바꾼 이유</div>
-      <div class="c old">텍스트 노드 병렬 실행 + Merge</div><div class="c to"><svg class="ic"><use href="#i-arrow"/></svg></div><div class="c hi">플랫폼을 순서대로 연결</div><div class="c why">재생성 루프가 있어도 마지막 시도 결과만 정확히 가져온다.<br>대신 실행이 17~25초로 조금 길다</div>
-      <div class="c old">API의 JSON 출력 모드</div><div class="c to"><svg class="ic"><use href="#i-arrow"/></svg></div><div class="c hi">프롬프트 규칙 + 검사 후 재생성</div><div class="c why">Codyssey API가 JSON 모드 요청을 거절했다<br>(오류 400, 지원하지 않는 기능)</div>
+      <div class="c old">텍스트 노드를 동시에 실행(병렬)하고 결과를 합침(Merge)</div><div class="c to"><svg class="ic"><use href="#i-arrow"/></svg></div><div class="c hi">플랫폼을 순서대로 연결</div><div class="c why">재생성 루프가 있어도 마지막 시도 결과만 정확히 가져온다.<br>대신 실행이 17~25초로 조금 길다</div>
+      <div class="c old">API의 JSON 출력 모드<br>(응답을 JSON으로만 내게 하는 설정)</div><div class="c to"><svg class="ic"><use href="#i-arrow"/></svg></div><div class="c hi">프롬프트 규칙 + 검사 후 재생성</div><div class="c why">Codyssey API가 JSON 모드 요청을 거절했다<br>(오류 400, 지원하지 않는 기능)</div>
       <div class="c old">OpenAI 이미지 API</div><div class="c to"><svg class="ic"><use href="#i-arrow"/></svg></div><div class="c hi">Gemini <span class="nw">gemini-3.1-flash-image</span></div><div class="c why">Codyssey API에 이미지 생성 주소가 없었다 <span class="nw">(오류 404)</span></div>
     </div>
+    <p class="gl" data-a><b>오류 400 · 404</b> 서버가 돌려주는 응답 번호. 400은 요청을 받아들일 수 없다, 404는 그런 주소가 없다는 뜻</p>
   </div>
 </section>
 
-<!-- [09] 판단: 실제 n8n 화면도 설계한 구조 그대로다 (사진이 근거) → 형태: 그림형 · 캡처 + 읽는 순서 3개 -->
+<!-- [14] 판단: 실제 n8n 화면도 설계한 구조 그대로다 (사진이 근거) → 형태: 그림형 · 캡처 + 읽는 순서 3개 -->
 <section class="slide" data-sec="02 워크플로우">
   <div class="body">
     <div class="pic" style="grid-template-columns:1fr 800px">
@@ -461,16 +584,17 @@ pre.code.p{background:var(--pri-soft);border-color:var(--pri-line)}
   </div>
 </section>
 
-<!-- [10] 판단: 프롬프트 원칙은 '다음 노드가 읽을 수 있게'라는 한 가지 목적에서 나왔다 → 형태: 목록형 · 원칙 → 이유 짝(5행) -->
+<!-- [15] 판단: 프롬프트 원칙은 '다음 노드가 읽을 수 있게'라는 한 가지 목적에서 나왔다 → 형태: 목록형 · 원칙 → 이유 짝(5행) -->
 <section class="slide" data-sec="03 프롬프트 수정">
   <header>
     <p class="eyebrow" data-a>03 프롬프트 수정</p>
     <h2 data-a>프롬프트는 사람이 아니라 다음 노드가 읽을 수 있게 썼습니다</h2>
+    <p class="lead" data-a><b style="color:var(--ink)">노드</b>는 워크플로우 안에서 일 하나를 맡는 칸이다. 앞 칸이 만든 결과를 다음 칸이 받아서 일을 이어 간다.</p>
   </header>
   <div class="body">
     <div class="lim" style="grid-template-columns:60px 0.8fr 70px 1.2fr" data-a>
       <span class="n" style="color:var(--pri)">1</span><span class="b">역할은 한 줄, 바로 과업</span><span class="to"><svg class="ic"><use href="#i-arrow"/></svg></span><span class="a">군더더기가 많을수록 모델이 형식 조건을 놓친다</span>
-      <span class="n" style="color:var(--pri)">2</span><span class="b">바뀌는 값은 자리 표시로</span><span class="to"><svg class="ic"><use href="#i-arrow"/></svg></span><span class="a">n8n에서 폼 값 <code>{{ $json.topic }}</code>으로 바꿔 넣는다</span>
+      <span class="n" style="color:var(--pri)">2</span><span class="b">바뀌는 값은 자리 표시로</span><span class="to"><svg class="ic"><use href="#i-arrow"/></svg></span><span class="a">값이 들어갈 빈칸. n8n에서는 <code>{{ $json.topic }}</code>처럼 쓴다</span>
       <span class="n" style="color:var(--pri)">3</span><span class="b">조건은 셀 수 있는 숫자로</span><span class="to"><svg class="ic"><use href="#i-arrow"/></svg></span><span class="a">Code 노드로 자동 검사하려면 숫자 기준이 필요하다</span>
       <span class="n" style="color:var(--pri)">4</span><span class="b">하지 말 것을 따로 적기</span><span class="to"><svg class="ic"><use href="#i-arrow"/></svg></span><span class="a">인사·자기소개, 확인할 수 없는 통계가 반복해서 나온다</span>
       <span class="n" style="color:var(--pri)">5</span><span class="b">출력은 JSON만</span><span class="to"><svg class="ic"><use href="#i-arrow"/></svg></span><span class="a">다음 노드가 항목별로 나눠 노션 열에 넣는다</span>
@@ -478,7 +602,27 @@ pre.code.p{background:var(--pri-soft);border-color:var(--pri-line)}
   </div>
 </section>
 
-<!-- [11] 판단: 통과 수는 v2부터 늘었고 v3부터는 전부 통과했다 → 형태: 데이터·수치 · chart-menu ① 어느 게 많나 → 아이콘 줄 세기(정수, 시험 1건 = 점 1개) -->
+<!-- [16] 판단: 버전끼리 비교할 수 있는 것은 매번 같은 방법으로 시험했기 때문이다 → 형태: 순서·프로세스 · 가로 화살표(4단계) -->
+<section class="slide" data-sec="03 프롬프트 수정">
+  <header>
+    <p class="eyebrow" data-a>03 프롬프트 수정 · 시험 방법</p>
+    <h2 data-a>버전마다 같은 방법으로 시험해서, 결과를 서로 비교할 수 있습니다</h2>
+  </header>
+  <div class="body">
+    <div class="flow">
+      <div class="card" data-a><span class="stepno">1 · 넣는다</span><h3>프롬프트 4개</h3><p>글 3종과 이미지 프롬프트.<br>주제는 2개를 번갈아 넣는다</p></div>
+      <div class="arr" data-a><svg class="ic"><use href="#i-arrow"/></svg></div>
+      <div class="card" data-a><span class="stepno">2 · 돌린다</span><h3>모델 3종</h3><p>리브레챗에서<br>프롬프트마다 새 대화로 돌린다</p></div>
+      <div class="arr" data-a><svg class="ic"><use href="#i-arrow"/></svg></div>
+      <div class="card" data-a><span class="stepno">3 · 남긴다</span><h3>응답 원문 저장</h3><p>모델이 낸 JSON을 고치지 않고<br><code>시험기록/</code>에 저장한다</p></div>
+      <div class="arr" data-a><svg class="ic"><use href="#i-arrow"/></svg></div>
+      <div class="card p" data-a><span class="stepno">4 · 잰다</span><h3>검사 코드로 판정</h3><p><code>tools/check.js</code>가 글자 수, 해시태그 수, 소제목 수를 세어 통과 여부를 정한다</p></div>
+    </div>
+    <p class="note" style="margin-top:30px" data-a><b style="color:var(--ink)">리브레챗</b> 여러 AI 모델을 한 화면에서 쓰는 채팅 도구<br>통과하지 못한 응답에서 원인을 찾아 프롬프트를 고친 것이 다음 버전이다. 대상은 "20~30대 직장인", 톤은 "친근"으로 고정했다</p>
+  </div>
+</section>
+
+<!-- [17] 판단: 통과 수는 v2부터 늘었고 v3부터는 전부 통과했다 → 형태: 데이터·수치 · chart-menu ① 어느 게 많나 → 아이콘 줄 세기(정수, 시험 1건 = 점 1개) -->
 <section class="slide" data-sec="03 프롬프트 수정">
   <header>
     <p class="eyebrow" data-a>03 프롬프트 수정</p>
@@ -493,10 +637,11 @@ pre.code.p{background:var(--pri-soft);border-color:var(--pri-line)}
       <span class="v">v3 재시험</span><span class="d"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="r pri">8/8</span><span class="t"><b>프롬프트 그대로, JSON 모드 제거</b> · Codyssey gpt-5.4-mini</span>
     </div>
     <div class="legend" data-a><span><i></i>통과</span><span><i class="f"></i>기준 미달·JSON 깨짐</span><span>v2는 프롬프트와 모델을 함께 바꿔, 좋아진 것이 어느 쪽 덕분인지 나눠 말할 수 없다</span></div>
+    <p class="gl" style="margin-top:14px" data-a><b>v0 ~ v3</b> 프롬프트 버전. 점 하나가 응답 1건이다 &ensp;<b>JSON 깨짐</b> 응답이 올바른 JSON이 아니어서 프로그램이 읽지 못한 경우</p>
   </div>
 </section>
 
-<!-- [12] 판단: v1의 한 줄은 v0 결과(소제목 4개)를 보고 넣은 것이다 → 형태: 순서·프로세스 · 가로 화살표 3단계([한계] → [수정] → [실측]) -->
+<!-- [18] 판단: v1의 한 줄은 v0 결과(소제목 4개)를 보고 넣은 것이다 → 형태: 순서·프로세스 · 가로 화살표 3단계([한계] → [수정] → [실측]) -->
 <section class="slide" data-sec="03 프롬프트 수정">
   <header>
     <p class="eyebrow" data-a>03 프롬프트 수정 · v0 → v1 · 블로그</p>
@@ -514,7 +659,7 @@ pre.code.p{background:var(--pri-soft);border-color:var(--pri-line)}
   </div>
 </section>
 
-<!-- [13] 판단: 출력 예시의 모양이 결과의 모양을 정한다 → 형태: 비교 · 2단 대비(v1 예시 vs v2 예시, 추천 쪽 강조) -->
+<!-- [19] 판단: 출력 예시의 모양이 결과의 모양을 정한다 → 형태: 비교 · 2단 대비(v1 예시 vs v2 예시, 추천 쪽 강조) -->
 <section class="slide" data-sec="03 프롬프트 수정">
   <header>
     <p class="eyebrow" data-a>03 프롬프트 수정 · v1 → v2 · 인스타그램</p>
@@ -539,11 +684,12 @@ pre.code.p{background:var(--pri-soft);border-color:var(--pri-line)}
   </div>
 </section>
 
-<!-- [14] 판단: 규칙 한 줄의 적용 범위가 모호하면 모델은 가장 넓게 적용한다 → 형태: 순서·프로세스 · 세로 흐름(코드 원문이 길어서) -->
+<!-- [20] 판단: 규칙 한 줄의 적용 범위가 모호하면 모델은 가장 넓게 적용한다 → 형태: 순서·프로세스 · 세로 흐름(코드 원문이 길어서) -->
 <section class="slide" data-sec="03 프롬프트 수정">
   <header>
     <p class="eyebrow" data-a>03 프롬프트 수정 · v2 → v3 · 공통 규칙</p>
     <h2 data-a>"작은따옴표를 써"라는 한 줄이 JSON 전체를 깨뜨렸습니다</h2>
+    <p class="lead" data-a style="font-size:24px">JSON은 <code>{"키": "값"}</code>처럼 이름(키)과 내용(값)을 큰따옴표로 감싸야 프로그램이 읽는다.</p>
   </header>
   <div class="body">
     <div class="vflow">
@@ -559,7 +705,7 @@ pre.code.p{background:var(--pri-soft);border-color:var(--pri-line)}
   </div>
 </section>
 
-<!-- [15] 판단: 금지는 '무엇을'까지 구체적으로 적어야 지켜진다 → 형태: 성과·결과 · Before/After + 큰 숫자 하나 -->
+<!-- [21] 판단: 금지는 '무엇을'까지 구체적으로 적어야 지켜진다 → 형태: 성과·결과 · Before/After + 큰 숫자 하나 -->
 <section class="slide" data-sec="03 프롬프트 수정">
   <header>
     <p class="eyebrow" data-a>03 프롬프트 수정 · v1 → v2 · 공통 규칙</p>
@@ -576,7 +722,7 @@ pre.code.p{background:var(--pri-soft);border-color:var(--pri-line)}
   </div>
 </section>
 
-<!-- [16] 판단: 최종 프롬프트의 줄은 대부분 시험 결과를 보고 넣은 것이다 → 형태: 강조 · 원문 텍스트 블록 + 줄별 버전 표시 -->
+<!-- [22] 판단: 최종 프롬프트의 줄은 대부분 시험 결과를 보고 넣은 것이다 → 형태: 강조 · 원문 텍스트 블록 + 줄별 버전 표시 -->
 <section class="slide" data-sec="03 프롬프트 수정">
   <header>
     <p class="eyebrow" data-a>03 프롬프트 수정 · 최종 (v3, n8n용) · 인스타그램</p>
@@ -596,11 +742,11 @@ pre.code.p{background:var(--pri-soft);border-color:var(--pri-line)}
       <div><span class="tg v3">v3</span><code>- 출력은 올바른 JSON이어야 해. 키와 값은 큰따옴표로 감싸고, 값 안에서 무언가를 인용할 때만 작은따옴표를 써. 값 안의 줄바꿈은 \n으로 써</code></div>
       <div><span class="tg v2">v2</span><code>출력은 JSON만: {"caption": "첫 줄\n본문 1\n본문 2\n본문 3\n마지막 줄", "hashtags": ["#태그1", "#태그2", "...", "#태그10"], <span class="nw">"hook_type": "훅 이름"}</span></code></div>
     </div>
-    <p class="note" style="margin-top:20px" data-a>왼쪽 표시는 그 줄이 지금 모양이 된 버전이다. <code>{{ }}</code> 자리는 최종에서 n8n 폼 값으로 바꿨다</p>
+    <p class="note" style="margin-top:20px" data-a>왼쪽 표시는 그 줄이 지금 모양이 된 버전이다. <code>{{ }}</code> 자리는 최종에서 n8n 폼 값으로 바꿨다<br><b style="color:var(--ink)">hook_type(훅 유형)</b> 첫 줄에서 눈길을 끄는 방식의 이름. 노션에 저장해 A/B 비교에 쓴다</p>
   </div>
 </section>
 
-<!-- [17] 판단: API가 바뀌어도 v3 프롬프트는 그대로 통했다 → 형태: 비교 · 3단 카드(막힌 곳 → 대응 → 실측) -->
+<!-- [23] 판단: API가 바뀌어도 v3 프롬프트는 그대로 통했다 → 형태: 비교 · 3단 카드(막힌 곳 → 대응 → 실측) -->
 <section class="slide" data-sec="03 프롬프트 수정">
   <header>
     <p class="eyebrow" data-a>03 프롬프트 수정 · v3 재시험 (11-28)</p>
@@ -634,17 +780,18 @@ pre.code.p{background:var(--pri-soft);border-color:var(--pri-line)}
   </div>
 </section>
 
-<!-- [18] 판단: 두 번의 실패는 프롬프트가 아니라 인증 값 형식 문제였다 → 형태: 연혁·타임라인 · 마일스톤(실행 번호 순, 날짜 축 아님) -->
+<!-- [24] 판단: 두 번의 실패는 프롬프트가 아니라 인증 값 형식 문제였다 → 형태: 연혁·타임라인 · 마일스톤(실행 번호 순, 날짜 축 아님) -->
 <section class="slide" data-sec="04 실행 결과">
   <header>
     <p class="eyebrow" data-a>04 실행 결과 · n8n 실행 기록</p>
     <h2 data-a>두 번의 실패는 모두 인증 값 형식 문제였고, 세 번째에 성공했습니다</h2>
+    <p class="lead" data-a style="font-size:24px">인증은 API가 요청한 사람을 확인하는 절차다. 401은 그 확인에 실패했다는 응답 번호다.</p>
   </header>
   <div class="body">
     <div class="runs">
       <div class="card s" data-a><div class="lab s" style="margin:0"><svg class="ic"><use href="#i-x"/></svg><span class="no">실행 #9</span></div><div class="num sec">401</div><p><b>인스타그램 생성</b>에서 인증 실패. Codyssey 인증에 <span class="nw">Anthropic 방식 키를</span> 넣었다</p></div>
       <div class="arr" data-a><svg class="ic"><use href="#i-arrow"/></svg></div>
-      <div class="card s" data-a><div class="lab s" style="margin:0"><svg class="ic"><use href="#i-x"/></svg><span class="no">실행 #10</span></div><div class="num sec">401</div><p><b>노션 업로드 만들기</b>에서 인증 실패. 값에 <code>Bearer </code>가 빠졌다</p></div>
+      <div class="card s" data-a><div class="lab s" style="margin:0"><svg class="ic"><use href="#i-x"/></svg><span class="no">실행 #10</span></div><div class="num sec">401</div><p><b>노션 업로드 만들기</b>에서 인증 실패.<br>값 앞에 붙이는 말<br><code>Bearer</code>가 빠졌다</p></div>
       <div class="arr" data-a><svg class="ic"><use href="#i-arrow"/></svg></div>
       <div class="card p" data-a><div class="lab p" style="margin:0"><svg class="ic"><use href="#i-check"/></svg><span class="no">실행 #11</span></div><div class="num pri">16.9초</div><p><b>친근 · A</b><br>4개 모두 첫 시도에 통과,<br>노션 4행 저장</p></div>
       <div class="arr" data-a><svg class="ic"><use href="#i-arrow"/></svg></div>
@@ -654,7 +801,7 @@ pre.code.p{background:var(--pri-soft);border-color:var(--pri-line)}
   </div>
 </section>
 
-<!-- [19] 판단: 성공한 실행은 화면에서도 21개 노드가 전부 완료로 찍힌다 (화면이 근거) → 형태: 그림형 · 캡처 + 읽는 곳 3개 -->
+<!-- [25] 판단: 성공한 실행은 화면에서도 21개 노드가 전부 완료로 찍힌다 (화면이 근거) → 형태: 그림형 · 캡처 + 읽는 곳 3개 -->
 <section class="slide" data-sec="04 실행 결과">
   <div class="body">
     <div class="pic" style="grid-template-columns:800px 1fr">
@@ -672,11 +819,12 @@ pre.code.p{background:var(--pri-soft);border-color:var(--pri-line)}
   </div>
 </section>
 
-<!-- [20] 판단: 톤 값 하나만 바꿔도 말투와 구성이 함께 달라진다 → 형태: 비교 · 2단 대비(원문 타이포 카드) -->
+<!-- [26] 판단: 톤 값 하나만 바꿔도 말투와 구성이 함께 달라진다 → 형태: 비교 · 2단 대비(원문 타이포 카드) -->
 <section class="slide" data-sec="04 실행 결과">
   <header>
     <p class="eyebrow" data-a>04 실행 결과 · 인스타그램 A/B</p>
     <h2 data-a>톤 한 칸만 바꿨는데 말투와 구성이 함께 바뀌었습니다</h2>
+    <p class="lead" data-a style="font-size:24px">A/B는 같은 주제에서 조건 하나(여기서는 톤)만 바꿔 두 버전을 만들어 비교하는 방법이다.</p>
   </header>
   <div class="body">
     <div class="two ab">
@@ -694,7 +842,7 @@ pre.code.p{background:var(--pri-soft);border-color:var(--pri-line)}
   </div>
 </section>
 
-<!-- [21] 판단: 블로그 결과는 프롬프트가 정한 구조(제목 → 도입 → 소제목 3개 → 마무리)를 그대로 지켰다 → 형태: 강조 · 원문 텍스트 블록 + 구조 주석 4개 -->
+<!-- [27] 판단: 블로그 결과는 프롬프트가 정한 구조(제목 → 도입 → 소제목 3개 → 마무리)를 그대로 지켰다 → 형태: 강조 · 원문 텍스트 블록 + 구조 주석 4개 -->
 <section class="slide" data-sec="04 실행 결과">
   <header>
     <p class="eyebrow" data-a>04 실행 결과 · 블로그 A (친근) · 실행 #11</p>
@@ -726,7 +874,7 @@ pre.code.p{background:var(--pri-soft);border-color:var(--pri-line)}
   </div>
 </section>
 
-<!-- [22] 판단: X는 두 버전 모두 실제 게시 가능한 길이 안에 들어왔다 → 형태: 비교 · 2단 대비 + chart-menu ⑥ 미터(가중치 길이/280, 같은 눈금) -->
+<!-- [28] 판단: X는 두 버전 모두 실제 게시 가능한 길이 안에 들어왔다 → 형태: 비교 · 2단 대비 + chart-menu ⑥ 미터(가중치 길이/280, 같은 눈금) -->
 <section class="slide" data-sec="04 실행 결과">
   <header>
     <p class="eyebrow" data-a>04 실행 결과 · X A/B</p>
@@ -749,7 +897,7 @@ pre.code.p{background:var(--pri-soft);border-color:var(--pri-line)}
   </div>
 </section>
 
-<!-- [23] 판단: 이미지가 달라 보인 것은 톤 때문이 아니라 매번 새로 그려서다 → 형태: 그림형 · 이미지 2장 + 원인 → 개선 -->
+<!-- [29] 판단: 이미지가 달라 보인 것은 톤 때문이 아니라 매번 새로 그려서다 → 형태: 그림형 · 이미지 2장 + 원인 → 개선 -->
 <section class="slide" data-sec="04 실행 결과">
   <header>
     <p class="eyebrow" data-a>04 실행 결과 · 대표 이미지 A/B</p>
@@ -771,7 +919,34 @@ Composition: one main subject centered on a yoga mat, medium-wide framing, unclu
   </div>
 </section>
 
-<!-- [24] 판단: 저장 결과는 노션에서 플랫폼·버전별로 바로 구분된다 (화면이 근거) → 형태: 그림형 · 캡처 + 열 14개 -->
+<!-- [30] 판단: 톤은 말투와 구성을 바꾸지만 형식 기준과 이미지 프롬프트는 바꾸지 못했다 → 형태: 비교 · 2단 대비(달라진 것 / 같았던 것) -->
+<section class="slide" data-sec="04 실행 결과">
+  <header>
+    <p class="eyebrow" data-a>04 실행 결과 · A/B 정리</p>
+    <h2 data-a>톤은 말투와 구성을 바꿨지만, 형식과 이미지 프롬프트는 그대로였습니다</h2>
+  </header>
+  <div class="body">
+    <div class="two">
+      <div class="card p" data-a>
+        <div class="lab p"><svg class="ic"><use href="#i-pen"/></svg>톤에 따라 달라진 것</div>
+        <div class="pair"><b>말투</b><span>A는 반말·"~요" 체, B는 명사형·"~습니다" 체</span></div>
+        <div class="pair"><b>구성</b><span>A는 언제 하면 좋은지부터, B는 워밍업 → 본 동작 순서로</span></div>
+        <div class="pair"><b>해시태그</b><span>A는 시간대 태그, B는 방법 태그</span></div>
+        <div class="pair"><b>블로그 제목</b><span>A는 대상을, B는 효과를 앞세움</span></div>
+      </div>
+      <div class="card" data-a>
+        <div class="lab g"><svg class="ic"><use href="#i-list"/></svg>톤과 상관없이 같았던 것</div>
+        <div class="pair"><b>형식 기준</b><span>두 버전 모두 4개 전부 첫 시도에 통과</span></div>
+        <div class="pair"><b>X 훅 유형</b><span>둘 다 "결론 제시"</span></div>
+        <div class="pair"><b>X 해시태그</b><span>둘 다 #겨울운동 #홈트</span></div>
+        <div class="pair"><b>이미지</b><span>프롬프트가 글자 하나까지 같음</span></div>
+      </div>
+    </div>
+    <p class="note" style="margin-top:26px" data-a>실제로 게시하지 않아 반응 수치는 없다. 어느 버전이 더 효과적인지는 이 자료로 말할 수 없다</p>
+  </div>
+</section>
+
+<!-- [31] 판단: 저장 결과는 노션에서 플랫폼·버전별로 바로 구분된다 (화면이 근거) → 형태: 그림형 · 캡처 + 열 14개 -->
 <section class="slide" data-sec="04 실행 결과">
   <div class="body">
     <div class="pic" style="grid-template-columns:860px 1fr">
@@ -788,7 +963,7 @@ Composition: one main subject centered on a yoga mat, medium-wide framing, unclu
   </div>
 </section>
 
-<!-- [25] 판단: 블로그는 통과하지만 주제 1에서는 하한에 붙는다 → 형태: 데이터·수치 · chart-menu ④ 어떻게 퍼져 있나 → 점 비교(기준 띠 800~1,200, 목표 띠 900~1,100) -->
+<!-- [32] 판단: 블로그는 통과하지만 주제 1에서는 하한에 붙는다 → 형태: 데이터·수치 · chart-menu ④ 어떻게 퍼져 있나 → 점 비교(기준 띠 800~1,200, 목표 띠 900~1,100) -->
 <section class="slide" data-sec="05 한계와 다음">
   <header>
     <p class="eyebrow" data-a>05 한계와 다음 · 블로그 글자 수</p>
@@ -833,7 +1008,7 @@ Composition: one main subject centered on a yoga mat, medium-wide framing, unclu
   </div>
 </section>
 
-<!-- [26] 판단: 남은 약점마다 다음에 고칠 방향이 정해져 있다 → 형태: 성과·결과 · Before/After 표(한계 → 개선 방향, 5행) -->
+<!-- [33] 판단: 남은 약점마다 다음에 고칠 방향이 정해져 있다 → 형태: 성과·결과 · Before/After 표(한계 → 개선 방향, 5행) -->
 <section class="slide" data-sec="05 한계와 다음">
   <header>
     <p class="eyebrow" data-a>05 한계와 다음</p>
@@ -843,14 +1018,14 @@ Composition: one main subject centered on a yoga mat, medium-wide framing, unclu
     <div class="lim" data-a>
       <span class="n">1</span><span class="a">블로그가 하한 800자 근처로 나온다 (807자)</span><span class="to"><svg class="ic"><use href="#i-arrow"/></svg></span><span class="b">프롬프트 목표를 950자 이상으로 올리는 v4</span>
       <span class="n">2</span><span class="a">이미지 프롬프트가 톤을 받지 않는다</span><span class="to"><svg class="ic"><use href="#i-arrow"/></svg></span><span class="b">톤에 맞춰 밝기·색감을 바꾸는 줄 추가</span>
-      <span class="n">3</span><span class="a">같은 입력에 같은 텍스트가 나온 적이 있다</span><span class="to"><svg class="ic"><use href="#i-arrow"/></svg></span><span class="b">시도마다 다른 값을 넣어 캐시 여부 확인</span>
+      <span class="n">3</span><span class="a">같은 입력에 같은 텍스트가 나온 적이 있다</span><span class="to"><svg class="ic"><use href="#i-arrow"/></svg></span><span class="b">시도마다 다른 값을 넣어, 서버가 이전 응답을 다시 준 것(캐시)인지 확인</span>
       <span class="n">4</span><span class="a">이미지·노션 단계에는 재생성 루프가 없다</span><span class="to"><svg class="ic"><use href="#i-arrow"/></svg></span><span class="b">이미지 검사(글자 포함 여부)와 실패 알림 노드</span>
-      <span class="n">5</span><span class="a">플랫폼을 순서대로 처리해 병렬보다 느리다</span><span class="to"><svg class="ic"><use href="#i-arrow"/></svg></span><span class="b">재생성 루프를 하위 워크플로우로 빼고 병렬 실행</span>
+      <span class="n">5</span><span class="a">플랫폼을 순서대로 처리해 병렬보다 느리다</span><span class="to"><svg class="ic"><use href="#i-arrow"/></svg></span><span class="b">재생성 루프를 따로 떼어 낸 작은 워크플로우로 빼고 동시에 실행</span>
     </div>
   </div>
 </section>
 
-<!-- [27] 판단: 이 과정의 결론은 '숫자 기준 + 결과 보고 수정'이고, 다음 할 일은 세 가지다 → 형태: 마무리 · 결론 한 문장 + 다음 액션 -->
+<!-- [34] 판단: 이 과정의 결론은 '숫자 기준 + 결과 보고 수정'이고, 다음 할 일은 세 가지다 → 형태: 마무리 · 결론 한 문장 + 다음 액션 -->
 <section class="slide end" data-sec="마무리">
   <div class="body">
     <p class="eyebrow" data-a>마무리</p>
@@ -867,7 +1042,7 @@ Composition: one main subject centered on a yoga mat, medium-wide framing, unclu
   <span id="sec">4-3 · AI 기반 소셜 미디어 콘텐츠 자동 생성</span>
   <div id="nav">
     <button id="prev" aria-label="이전 슬라이드"><svg class="ic"><use href="#i-left"/></svg></button>
-    <span id="count">1 / 27</span>
+    <span id="count">1 / 34</span>
     <button id="next" aria-label="다음 슬라이드"><svg class="ic"><use href="#i-arrow"/></svg></button>
   </div>
 </div>
