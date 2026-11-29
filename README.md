@@ -47,13 +47,13 @@
 | [워크플로우설명.md](4-3/워크플로우설명.md) | 노드별 역할, 검사 기준, 설계 이유, 설치·실행 방법, 실행 기록, 한계 |
 | [워크플로우구조.png](4-3/워크플로우구조.png) | n8n 워크플로우 화면 (노드 21개) |
 | [결과물/](4-3/결과물) | 인스타그램·블로그·X 결과와 A/B 비교, 대표 이미지(A·B), 실행 성공 화면, 노션 페이지 화면 |
-| [노션 (보기 전용)](https://uxdbea8.notion.site/4235468e9d9b80ee85b4d789b64dc63b) | 프로젝트 개요·작업 과정 요약과 콘텐츠 DB (플랫폼·버전별 결과 행) |
+| [노션 (보기 전용)](https://uxdbea8.notion.site/4235468e9d9b80ee85b4d789b64dc63b) | 프로젝트 개요·작업 과정 요약과 콘텐츠 데이터베이스 (플랫폼·버전별 결과 행) |
 | [진행가이드.md](4-3/진행가이드.md) | 미션 요약, 진행 순서, n8n 노드 구성, 막히기 쉬운 곳, 프롬프트 초안(v0) |
 | [프롬프트템플릿.md](4-3/프롬프트템플릿.md) | 플랫폼별 프롬프트 설계와 수정 기록 (초안 → 수정 → 최종) |
-| [시험기록/](4-3/시험기록) | 프롬프트 버전별 모델 응답 원본, Codyssey 재시험(v3-codyssey), 로컬 전체 실행(pipeline) |
-| [워크플로우내보내기.json](4-3/워크플로우내보내기.json) | n8n에서 가져오기 하는 워크플로우 (노드 21개, 인증은 이름만 들어 있음) |
+| [시험기록/](4-3/시험기록) | 프롬프트 버전별 모델 응답 원본, Codyssey 재시험(v3-codyssey), 내 컴퓨터에서 전체 실행(pipeline) |
+| [워크플로우내보내기.json](4-3/워크플로우내보내기.json) | n8n에서 가져오기 하는 워크플로우 (노드 21개. API 키 같은 인증 정보는 값 없이 이름만 들어 있음) |
 | [tools/build-workflow.js](4-3/tools/build-workflow.js) | 최종 프롬프트·검사 코드로 워크플로우 JSON 생성 |
-| [tools/pipeline-test.js](4-3/tools/pipeline-test.js) | n8n과 같은 순서로 로컬에서 전체 실행 (텍스트 → 이미지 → 노션) |
+| [tools/pipeline-test.js](4-3/tools/pipeline-test.js) | n8n과 같은 순서로 내 컴퓨터에서 전체 실행 (텍스트 → 이미지 → 노션) |
 | [tools/text-check.js](4-3/tools/text-check.js) | 최종 프롬프트를 한 모델로 돌려 기준 검사 |
-| [tools/notion-setup.js](4-3/tools/notion-setup.js) | 노션에 개요·작업 과정 요약과 콘텐츠 DB 생성 (토큰은 4-3/.env, 저장소에 올리지 않음) |
+| [tools/notion-setup.js](4-3/tools/notion-setup.js) | 노션에 개요·작업 과정 요약과 콘텐츠 데이터베이스 생성 (노션 접속 키인 토큰은 4-3/.env 파일에만 두고 저장소에 올리지 않음) |
 | [tools/check.js](4-3/tools/check.js) | 생성 결과의 글자 수·해시태그·소제목 검사 (n8n Code 노드에도 사용) |
