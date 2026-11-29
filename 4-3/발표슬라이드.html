@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" style="color-scheme:dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,16 +12,16 @@
 
 <style>
 :root{
-  --bg:#F8F9FA; --card:#FFFFFF; --line:#E2E8F0;
-  --ink:#111827; --sub:#4B5563;
-  --pri:#2563EB; --pri-soft:#EFF4FF; --pri-line:#BFD3FB;
-  --sec:#D97706; --sec-soft:#FEF6E7; --sec-line:#F3D9A8;
+  --bg:#0E1117; --card:#161B24; --inset:#0B0E14; --line:#2A3140;
+  --ink:#F3F4F6; --sub:#A3ACB9;
+  --pri:#6096F5; --pri-soft:#152038; --pri-line:#2E4A86;
+  --sec:#E0A03A; --sec-soft:#2A2112; --sec-line:#5C4520;
   --display:'Paperlogy','Pretendard Variable',sans-serif;
   --body:'Pretendard Variable',Pretendard,system-ui,sans-serif;
   --mono:ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,'Pretendard Variable',monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#E9ECEF;overflow:hidden}
+html,body{height:100%;background:#05070B;overflow:hidden}
 body{font-family:var(--body);color:var(--ink);-webkit-font-smoothing:antialiased}
 
 /* hangul-wrap: 자리별 처방 (제목 balance, 본문 pretty, 좁은 칸은 keep-all 없이 nowrap, 코드 anywhere) */
@@ -33,7 +33,7 @@ body{font-family:var(--body);color:var(--ink);-webkit-font-smoothing:antialiased
 .nw{white-space:nowrap}
 
 /* 무대 1920×1080, 창 크기에 맞춰 축소 */
-#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;background:var(--bg);transform-origin:center;overflow:hidden;box-shadow:0 10px 40px rgba(17,24,39,.12)}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;background:var(--bg);transform-origin:center;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.5)}
 .slide{position:absolute;inset:0;display:flex;flex-direction:column;padding:84px 112px 104px;opacity:0;visibility:hidden;transition:opacity .4s ease-out,visibility 0s .4s}
 .slide.active{opacity:1;visibility:visible;transition:opacity .4s ease-out,visibility 0s}
 .body{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
@@ -47,7 +47,7 @@ body{font-family:var(--body);color:var(--ink);-webkit-font-smoothing:antialiased
 .slide.seen [data-a]{opacity:1;transform:none;transition:opacity .6s ease-out,transform .6s ease-out;transition-delay:calc(var(--i,0)*90ms + 120ms)}
 
 /* web-fx 08: 형광펜 (42% 높이, 0.8s, 왼→오, 한 번) */
-.hl{background:linear-gradient(rgba(37,99,235,.2),rgba(37,99,235,.2)) no-repeat 0 92%/0% 42%;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .08em}
+.hl{background:linear-gradient(rgba(96,150,245,.38),rgba(96,150,245,.38)) no-repeat 0 92%/0% 42%;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .08em}
 .slide.seen .hl{background-size:100% 42%;transition:background-size .8s ease-out .7s}
 
 @media (prefers-reduced-motion:reduce){
@@ -72,21 +72,21 @@ code{font-family:var(--mono);font-size:.92em}
 .ic{width:24px;height:24px;flex:none;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .lab{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:700;margin-bottom:16px}
 .lab.s{color:var(--sec)} .lab.p{color:var(--pri)} .lab.g{color:var(--sub)}
-.chip{display:inline-block;white-space:nowrap;font-size:21px;font-weight:600;padding:7px 15px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--sub)}
+.chip{display:inline-block;white-space:nowrap;font-size:21px;font-weight:600;padding:7px 15px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--sub)}
 .chip.p{border-color:var(--pri-line);background:var(--pri-soft);color:var(--pri)}
 .chip.s{border-color:var(--sec-line);background:var(--sec-soft);color:var(--sec)}
 .arr{display:flex;align-items:center;justify-content:center;color:var(--pri);flex:none}
 .arr .ic{width:34px;height:34px;stroke-width:2}
 .stepno{font-family:var(--display);font-weight:800;font-size:22px;color:var(--pri)}
-pre.code{font-family:var(--mono);font-size:21px;line-height:1.6;white-space:pre-wrap;word-break:keep-all;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 24px;color:var(--ink)}
+pre.code{font-family:var(--mono);font-size:21px;line-height:1.6;white-space:pre-wrap;word-break:keep-all;background:var(--inset);border:1px solid var(--line);border-radius:14px;padding:20px 24px;color:var(--ink)}
 pre.code.s{background:var(--sec-soft);border-color:var(--sec-line)}
 pre.code.p{background:var(--pri-soft);border-color:var(--pri-line)}
 .note{font-size:22px;color:var(--sub);line-height:1.5}
 
 /* 바닥글 */
-#foot{position:absolute;left:112px;right:112px;bottom:40px;display:flex;justify-content:space-between;align-items:center;font-size:19px;color:#6B7280;z-index:4}
+#foot{position:absolute;left:112px;right:112px;bottom:40px;display:flex;justify-content:space-between;align-items:center;font-size:19px;color:#8892A0;z-index:4}
 #nav{display:flex;align-items:center;gap:14px}
-#nav button{all:unset;cursor:pointer;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;color:var(--sub)}
+#nav button{all:unset;cursor:pointer;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;color:var(--sub)}
 #nav button:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
 #nav .ic{width:20px;height:20px}
 #count{min-width:74px;text-align:center;font-variant-numeric:tabular-nums}
@@ -114,6 +114,8 @@ pre.code.p{background:var(--pri-soft);border-color:var(--pri-line)}
 .flow h3{font-family:var(--display);font-weight:700;font-size:30px;margin:10px 0 12px}
 .flow p{font-size:23px;line-height:1.5;color:var(--sub)}
 
+.ex{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line);font-size:21px!important;line-height:1.45!important;color:var(--ink)!important}
+.ex b{color:var(--pri);font-weight:700;margin-right:8px;white-space:nowrap}
 /* 표형 행 */
 .grid{display:grid;align-items:stretch}
 .grid>.h{font-size:20px;font-weight:700;color:var(--sub);padding:0 26px 14px}
@@ -160,13 +162,13 @@ pre.code.p{background:var(--pri-soft);border-color:var(--pri-line)}
 .dots .v{font-family:var(--display);font-weight:700;font-size:26px}
 .dots .d{gap:10px}
 .dots .d i{width:26px;height:26px;border-radius:50%;background:var(--pri);flex:none}
-.dots .d i.f{background:#fff;border:3px solid var(--sec)}
+.dots .d i.f{background:transparent;border:3px solid var(--sec)}
 .dots .r{font-family:var(--display);font-weight:800;font-size:28px;font-variant-numeric:tabular-nums}
 .dots .t{font-size:22px;color:var(--sub);line-height:1.4;display:block}
 .dots .t b{color:var(--ink);font-weight:600}
 .legend{display:flex;gap:28px;font-size:20px;color:var(--sub);margin-top:22px;align-items:center}
 .legend i{display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--pri);vertical-align:-3px;margin-right:8px}
-.legend i.f{background:#fff;border:3px solid var(--sec)}
+.legend i.f{background:transparent;border:3px solid var(--sec)}
 
 /* 인과 3단 */
 .cause{display:grid;grid-template-columns:1fr 76px 1.25fr 76px 1fr;align-items:stretch}
@@ -190,12 +192,12 @@ pre.code.p{background:var(--pri-soft);border-color:var(--pri-line)}
 .vflow .gap .ic{transform:rotate(90deg);color:var(--pri);width:28px;height:28px}
 
 /* 16 최종 프롬프트 */
-.fin{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 30px}
+.fin{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 30px}
 .fin div{display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:baseline;padding:5px 0}
 .fin code{font-size:20.5px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
 .fin .tg{font-family:var(--display);font-weight:700;font-size:17px;text-align:center;border-radius:6px;padding:2px 0;white-space:nowrap}
-.tg.v0{background:#F1F5F9;color:var(--sub)} .tg.v1,.tg.v2,.tg.v3{background:var(--pri-soft);color:var(--pri)}
-.tg.v3{background:var(--pri);color:#fff}
+.tg.v0{background:#232A36;color:var(--sub)} .tg.v1,.tg.v2,.tg.v3{background:var(--pri-soft);color:var(--pri)}
+.tg.v3{background:var(--pri);color:#0E1117}
 
 /* 17 세 칸 */
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
@@ -224,13 +226,13 @@ pre.code.p{background:var(--pri-soft);border-color:var(--pri-line)}
 .meter{margin-top:22px}
 .meter .t{display:flex;justify-content:space-between;font-size:20px;color:var(--sub);margin-bottom:8px}
 .meter .t b{color:var(--ink)}
-.meter .tr{height:14px;border-radius:7px;background:#EEF2F6;position:relative;overflow:hidden}
+.meter .tr{height:14px;border-radius:7px;background:#232A36;position:relative;overflow:hidden}
 .meter .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:var(--pri)}
 
 /* 21 이미지 */
-.imgs{display:grid;grid-template-columns:470px 470px 1fr;gap:28px;align-items:center}
+.imgs{display:grid;grid-template-columns:410px 410px 1fr;gap:26px;align-items:start}
 .imgs figure{position:relative}
-.imgs img{display:block;width:470px;height:470px;object-fit:cover;border-radius:18px;border:1px solid var(--line)}
+.imgs img{display:block;width:410px;height:410px;object-fit:cover;border-radius:18px;border:1px solid var(--line)}
 .imgs figcaption{font-size:21px;color:var(--sub);margin-top:12px}
 .imgs figcaption b{color:var(--ink)}
 
@@ -252,7 +254,7 @@ pre.code.p{background:var(--pri-soft);border-color:var(--pri-line)}
 
 @media print{
   @page{size:1920px 1080px;margin:0}
-  html,body{overflow:visible;height:auto;background:#fff}
+  html,body{overflow:visible;height:auto;background:var(--bg)}
   #stage{position:static;transform:none!important;height:auto;overflow:visible;box-shadow:none}
   .slide{position:relative;inset:auto;width:1920px;height:1080px;opacity:1;visibility:visible;page-break-after:always;break-after:page;background:var(--bg)}
   [data-a]{opacity:1!important;transform:none!important}
@@ -280,7 +282,7 @@ pre.code.p{background:var(--pri-soft);border-color:var(--pri-line)}
 </svg>
 
 <div id="stage">
-<div id="bar" role="progressbar" aria-label="발표 진행" aria-valuemin="1" aria-valuemax="25" aria-valuenow="1"><i></i></div>
+<div id="bar" role="progressbar" aria-label="발표 진행" aria-valuemin="1" aria-valuemax="26" aria-valuenow="1"><i></i></div>
 
 <!-- [01] 판단: 이 발표는 '주제 한 줄 → 콘텐츠 4종 자동 저장'을 실제로 돌린 기록이다 → 형태: 표지(결론형 제목) -->
 <section class="slide cover">
@@ -321,13 +323,13 @@ pre.code.p{background:var(--pri-soft);border-color:var(--pri-line)}
   </header>
   <div class="body">
     <div class="flow">
-      <div class="card" data-a><span class="stepno">1 · 입력</span><h3>폼에 주제 입력</h3><p>입력하면 워크플로우가 자동으로 실행된다</p></div>
+      <div class="card" data-a><span class="stepno">1 · 입력</span><h3>폼에 주제 입력</h3><p>입력하면 워크플로우가 자동으로 실행된다</p><p class="ex"><b>실행 #11</b>"겨울철 집에서 하는 10분 운동" · 친근 · A</p></div>
       <div class="arr" data-a><svg class="ic"><use href="#i-arrow"/></svg></div>
-      <div class="card" data-a><span class="stepno">2 · 텍스트</span><h3>플랫폼별 글 3종</h3><p>인스타그램·블로그·X, 플랫폼마다 톤을 조정한다</p></div>
+      <div class="card" data-a><span class="stepno">2 · 텍스트</span><h3>플랫폼별 글 3종</h3><p>인스타그램·블로그·X, 플랫폼마다 톤을 조정한다</p><p class="ex"><b>실행 #11</b>캡션 5줄 · 블로그 807자 · X 94자</p></div>
       <div class="arr" data-a><svg class="ic"><use href="#i-arrow"/></svg></div>
-      <div class="card" data-a><span class="stepno">3 · 이미지</span><h3>대표 이미지 1장</h3><p>주제에 맞고 소셜 미디어에 쓸 수 있는 품질</p></div>
+      <div class="card" data-a><span class="stepno">3 · 이미지</span><h3>대표 이미지 1장</h3><p>주제에 맞고 소셜 미디어에 쓸 수 있는 품질</p><p class="ex"><b>실행 #11</b>1024×1024, 글자 없는 이미지</p></div>
       <div class="arr" data-a><svg class="ic"><use href="#i-arrow"/></svg></div>
-      <div class="card p" data-a><span class="stepno">4 · 저장</span><h3>노션에 자동 저장</h3><p>플랫폼별로 구분해 한 번 실행에 4행</p></div>
+      <div class="card p" data-a><span class="stepno">4 · 저장</span><h3>노션에 자동 저장</h3><p>플랫폼별로 구분해 한 번 실행에 4행</p><p class="ex"><b>실행 #11</b>16.9초 뒤 노션에 4행</p></div>
     </div>
     <p class="note" style="margin-top:34px" data-a><b style="color:var(--ink)">보너스</b>&ensp;같은 주제를 톤이 다른 두 버전(A/B)으로 만들어 비교한다</p>
   </div>
@@ -382,7 +384,7 @@ pre.code.p{background:var(--pri-soft);border-color:var(--pri-line)}
         <div class="arr a1"><svg class="ic"><use href="#i-arrow"/></svg></div>
         <div class="card box"><b>검사</b><span>Code 노드</span></div>
         <div class="arr a1"><svg class="ic"><use href="#i-arrow"/></svg></div>
-        <div class="dia"><svg viewBox="0 0 280 150"><polygon points="140,2 278,75 140,148 2,75" fill="#fff" stroke="#BFD3FB" stroke-width="1.5"/></svg><div><b>완료?</b><span>통과 또는 3번째 시도</span></div></div>
+        <div class="dia"><svg viewBox="0 0 280 150"><polygon points="140,2 278,75 140,148 2,75" fill="#161B24" stroke="#2E4A86" stroke-width="1.5"/></svg><div><b>완료?</b><span>통과 또는 3번째 시도</span></div></div>
         <div class="arr a2"><span>예</span><svg class="ic"><use href="#i-arrow"/></svg></div>
         <div class="card box p"><b>다음 플랫폼</b><span>마지막 시도 결과만 전달</span></div>
       </div>
@@ -404,10 +406,10 @@ pre.code.p{background:var(--pri-soft);border-color:var(--pri-line)}
   </header>
   <div class="body">
     <div class="four">
-      <div class="card" data-a><div class="lab g"><svg class="ic"><use href="#i-hash"/></svg>인스타그램</div><div class="num">10개</div><div class="u">해시태그, 정확히</div><div class="m">캡션 5~7줄<br>인사말·확인할 수 없는 수치 없음</div></div>
-      <div class="card" data-a><div class="lab g"><svg class="ic"><use href="#i-file"/></svg>블로그</div><div class="num">3개</div><div class="u"><code>##</code> 소제목, 정확히</div><div class="m">본문 800~1,200자<br>형식 설명문을 베끼지 않음</div></div>
-      <div class="card" data-a><div class="lab g"><svg class="ic"><use href="#i-at"/></svg>X</div><div class="num">120자</div><div class="u">이하, 해시태그 포함</div><div class="m">가중치 길이 280 이하<br>해시태그 2개 이하</div></div>
-      <div class="card" data-a><div class="lab g"><svg class="ic"><use href="#i-image"/></svg>이미지 프롬프트</div><div class="num">1:1</div><div class="u">또는 <code>square</code> 포함</div><div class="m">영어만 사용<br><code>no text</code> 포함</div></div>
+      <div class="card" data-a><div class="lab g"><svg class="ic"><use href="#i-hash"/></svg>인스타그램</div><div class="num">10개</div><div class="u">해시태그, 정확히</div><div class="m">캡션 5~7줄<br>인사말·확인할 수 없는 수치 없음</div><p class="ex"><b>실행 #11</b>10개 · 5줄</p></div>
+      <div class="card" data-a><div class="lab g"><svg class="ic"><use href="#i-file"/></svg>블로그</div><div class="num">3개</div><div class="u"><code>##</code> 소제목, 정확히</div><div class="m">본문 800~1,200자<br>형식 설명문을 베끼지 않음</div><p class="ex"><b>실행 #11</b>3개 · 807자</p></div>
+      <div class="card" data-a><div class="lab g"><svg class="ic"><use href="#i-at"/></svg>X</div><div class="num">120자</div><div class="u">이하, 해시태그 포함</div><div class="m">가중치 길이 280 이하<br>해시태그 2개 이하</div><p class="ex"><b>실행 #11</b>94자 · 가중치 154 · 2개</p></div>
+      <div class="card" data-a><div class="lab g"><svg class="ic"><use href="#i-image"/></svg>이미지 프롬프트</div><div class="num">1:1</div><div class="u">또는 <code>square</code> 포함</div><div class="m">영어만 사용<br><code>no text</code> 포함</div><p class="ex"><b>실행 #11</b>영어 631자 · 통과</p></div>
     </div>
     <p class="note" style="margin-top:32px" data-a>내 컴퓨터에서 돌린 시험과 n8n이 같은 검사 코드(<code>tools/check.js</code>)를 쓴다</p>
   </div>
@@ -505,6 +507,7 @@ pre.code.p{background:var(--pri-soft);border-color:var(--pri-line)}
   <header>
     <p class="eyebrow" data-a>03 프롬프트 수정 · v1 → v2 · 인스타그램</p>
     <h2 data-a>예시를 한 단어로 줄였더니 캡션도 한 줄이 됐습니다</h2>
+    <p class="lead" data-a style="font-size:24px;max-width:1696px">줄인 이유: v0에서 GPT-4o가 예시 값을 본문 첫 줄에 그대로 베꼈다 → <code>"body": "마크다운 본문, 소제목은 ##\n\n겨울철이 되면 직장인들의…"</code></p>
   </header>
   <div class="body">
     <div class="two">
@@ -639,7 +642,25 @@ pre.code.p{background:var(--pri-soft);border-color:var(--pri-line)}
   </div>
 </section>
 
-<!-- [19] 판단: 톤 값 하나만 바꿔도 말투와 구성이 함께 달라진다 → 형태: 비교 · 2단 대비(원문 타이포 카드) -->
+<!-- [19] 판단: 성공한 실행은 화면에서도 21개 노드가 전부 완료로 찍힌다 (화면이 근거) → 형태: 그림형 · 캡처 + 읽는 곳 3개 -->
+<section class="slide" data-sec="04 실행 결과">
+  <div class="body">
+    <div class="pic" style="grid-template-columns:800px 1fr">
+      <figure data-a style="height:786px"><img src="결과물/워크플로우실행성공.png" alt="n8n 실행 #12 화면. 노드 21개에 모두 초록 체크가 붙고 연결선이 초록색이며, 마지막 노션 저장 노드에 4 items가 표시된다"></figure>
+      <div>
+        <p class="eyebrow" data-a>04 실행 결과 · 실행 #12 화면</p>
+        <h2 data-a>성공한 실행에서는 노드 21개에 모두 <span class="hl">완료 표시</span>가 붙습니다</h2>
+        <div class="keys" style="margin-top:44px">
+          <div data-a><span class="stepno">1</span><span><b>초록 체크</b> · 노드가 오류 없이 끝났다는 표시</span></div>
+          <div data-a><span class="stepno">2</span><span><b>완료? 의 true 선만 초록</b> · 4개 모두 첫 시도에 통과해 다시 생성하지 않았다</span></div>
+          <div data-a><span class="stepno">3</span><span><b>마지막 "4 items"</b> · 노션에 4행이 저장됐다 (25.5초)</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- [20] 판단: 톤 값 하나만 바꿔도 말투와 구성이 함께 달라진다 → 형태: 비교 · 2단 대비(원문 타이포 카드) -->
 <section class="slide" data-sec="04 실행 결과">
   <header>
     <p class="eyebrow" data-a>04 실행 결과 · 인스타그램 A/B</p>
@@ -661,7 +682,7 @@ pre.code.p{background:var(--pri-soft);border-color:var(--pri-line)}
   </div>
 </section>
 
-<!-- [20] 판단: X는 두 버전 모두 실제 게시 가능한 길이 안에 들어왔다 → 형태: 비교 · 2단 대비 + chart-menu ⑥ 미터(가중치 길이/280, 같은 눈금) -->
+<!-- [21] 판단: X는 두 버전 모두 실제 게시 가능한 길이 안에 들어왔다 → 형태: 비교 · 2단 대비 + chart-menu ⑥ 미터(가중치 길이/280, 같은 눈금) -->
 <section class="slide" data-sec="04 실행 결과">
   <header>
     <p class="eyebrow" data-a>04 실행 결과 · X A/B</p>
@@ -684,7 +705,7 @@ pre.code.p{background:var(--pri-soft);border-color:var(--pri-line)}
   </div>
 </section>
 
-<!-- [21] 판단: 이미지가 달라 보인 것은 톤 때문이 아니라 매번 새로 그려서다 → 형태: 그림형 · 이미지 2장 + 원인 → 개선 -->
+<!-- [22] 판단: 이미지가 달라 보인 것은 톤 때문이 아니라 매번 새로 그려서다 → 형태: 그림형 · 이미지 2장 + 원인 → 개선 -->
 <section class="slide" data-sec="04 실행 결과">
   <header>
     <p class="eyebrow" data-a>04 실행 결과 · 대표 이미지 A/B</p>
@@ -692,18 +713,21 @@ pre.code.p{background:var(--pri-soft);border-color:var(--pri-line)}
   </header>
   <div class="body">
     <div class="imgs">
-      <figure data-a><img src="결과물/대표이미지.png" alt="A 버전 대표 이미지"><figcaption><b>A</b> · 실행 #11 · 1024×1024</figcaption></figure>
-      <figure data-a><img src="결과물/대표이미지_B.png" alt="B 버전 대표 이미지"><figcaption><b>B</b> · 실행 #12 · 1024×1024</figcaption></figure>
-      <div style="padding-left:20px">
-        <div class="card s" data-a><div class="lab s"><svg class="ic"><use href="#i-alert"/></svg>원인</div><p style="font-size:24px;line-height:1.5">이미지 프롬프트가 <b>톤 값을 받지 않는다.</b> 그림이 다른 것은 Gemini가 매번 새로 그리기 때문이다</p></div>
-        <div class="down"><svg class="ic"><use href="#i-arrow"/></svg></div>
-        <div class="card p" data-a><div class="lab p"><svg class="ic"><use href="#i-pen"/></svg>개선 방향</div><p style="font-size:24px;line-height:1.5">톤에 맞춰 분위기(밝기·색감)를 바꾸는 줄을 이미지 프롬프트에 추가한다</p></div>
+      <figure data-a><img src="결과물/대표이미지.png" alt="A 버전 대표 이미지. 눈 내리는 창가 거실에서 요가 매트 위에 앉아 스트레칭하는 사람"><figcaption><b>A</b> · 실행 #11 · 1024×1024</figcaption></figure>
+      <figure data-a><img src="결과물/대표이미지_B.png" alt="B 버전 대표 이미지. 같은 구성의 거실에서 팔을 들어 옆구리를 늘리는 사람"><figcaption><b>B</b> · 실행 #12 · 1024×1024</figcaption></figure>
+      <div>
+        <div class="lab g" data-a><svg class="ic"><use href="#i-file"/></svg>두 실행에 똑같이 들어간 이미지 프롬프트 (631자)</div>
+        <pre class="code" data-a style="font-size:17.5px;line-height:1.55;word-break:normal;overflow-wrap:break-word">A cozy winter home workout scene featuring one young woman in comfortable athletic wear doing a yoga mat stretch in a warm living room, with a window showing soft snowfall outside, a mug on a small side table, and a towel nearby, creating an active yet calm atmosphere.
+Style: clean editorial lifestyle photography, realistic, soft natural light, high detail
+Color: warm beige, cream, muted gray, soft brown, subtle cool blue from the winter window light
+Composition: one main subject centered on a yoga mat, medium-wide framing, uncluttered background, gentle depth of field, balanced negative space, square 1:1, no text, no logos</pre>
+        <p class="note" data-a style="margin-top:16px"><b class="sec">원인</b> 프롬프트가 톤 값을 받지 않는다 <span class="pri">→</span> <b class="pri">개선</b> 톤에 맞춰 밝기·색감을 바꾸는 줄 추가</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- [22] 판단: 저장 결과는 노션에서 플랫폼·버전별로 바로 구분된다 (화면이 근거) → 형태: 그림형 · 캡처 + 열 14개 -->
+<!-- [23] 판단: 저장 결과는 노션에서 플랫폼·버전별로 바로 구분된다 (화면이 근거) → 형태: 그림형 · 캡처 + 열 14개 -->
 <section class="slide" data-sec="04 실행 결과">
   <div class="body">
     <div class="pic" style="grid-template-columns:860px 1fr">
@@ -720,7 +744,7 @@ pre.code.p{background:var(--pri-soft);border-color:var(--pri-line)}
   </div>
 </section>
 
-<!-- [23] 판단: 블로그는 통과하지만 주제 1에서는 하한에 붙는다 → 형태: 데이터·수치 · chart-menu ④ 어떻게 퍼져 있나 → 점 비교(기준 띠 800~1,200, 목표 띠 900~1,100) -->
+<!-- [24] 판단: 블로그는 통과하지만 주제 1에서는 하한에 붙는다 → 형태: 데이터·수치 · chart-menu ④ 어떻게 퍼져 있나 → 점 비교(기준 띠 800~1,200, 목표 띠 900~1,100) -->
 <section class="slide" data-sec="05 한계와 다음">
   <header>
     <p class="eyebrow" data-a>05 한계와 다음 · 블로그 글자 수</p>
@@ -729,43 +753,43 @@ pre.code.p{background:var(--pri-soft);border-color:var(--pri-line)}
   <div class="body">
     <svg data-a viewBox="0 0 1696 430" style="width:100%;height:auto;font-family:var(--body)" role="img" aria-label="블로그 본문 글자 수 점 그림. gpt-5.4-mini 807자, 898자, 1,135자. gpt-5.5 요청 793자, 1,097자. 기준 800~1,200자, 목표 900~1,100자">
       <!-- x = 260 + (값-700)/600*1380 -->
-      <rect x="490" y="40" width="920" height="270" fill="#EFF4FF"/>
-      <rect x="720" y="40" width="460" height="270" fill="#DCE7FD"/>
-      <text x="950" y="28" text-anchor="middle" font-size="20" fill="#2563EB" font-weight="700">프롬프트 목표 900~1,100자</text>
-      <text x="1404" y="28" text-anchor="end" font-size="20" fill="#4B5563">검사 기준 800~1,200자</text>
-      <line x1="260" x2="1640" y1="120" y2="120" stroke="#CBD5E1" stroke-width="1"/>
-      <line x1="260" x2="1640" y1="240" y2="240" stroke="#CBD5E1" stroke-width="1"/>
-      <text x="0" y="116" font-size="23" font-weight="700" fill="#111827">gpt-5.4-mini</text>
-      <text x="0" y="144" font-size="19" fill="#4B5563">최종 모델</text>
-      <text x="0" y="236" font-size="23" font-weight="700" fill="#111827">gpt-5.5 요청</text>
-      <text x="0" y="264" font-size="19" fill="#4B5563">실제 응답 gpt-5-mini</text>
+      <rect x="490" y="40" width="920" height="270" fill="#141D33"/>
+      <rect x="720" y="40" width="460" height="270" fill="#1D2C52"/>
+      <text x="950" y="28" text-anchor="middle" font-size="20" fill="#6096F5" font-weight="700">프롬프트 목표 900~1,100자</text>
+      <text x="1404" y="28" text-anchor="end" font-size="20" fill="#A3ACB9">검사 기준 800~1,200자</text>
+      <line x1="260" x2="1640" y1="120" y2="120" stroke="#2A3140" stroke-width="1"/>
+      <line x1="260" x2="1640" y1="240" y2="240" stroke="#2A3140" stroke-width="1"/>
+      <text x="0" y="116" font-size="23" font-weight="700" fill="#F3F4F6">gpt-5.4-mini</text>
+      <text x="0" y="144" font-size="19" fill="#A3ACB9">최종 모델</text>
+      <text x="0" y="236" font-size="23" font-weight="700" fill="#F3F4F6">gpt-5.5 요청</text>
+      <text x="0" y="264" font-size="19" fill="#A3ACB9">실제 응답 gpt-5-mini</text>
       <!-- gpt-5.4-mini: 807, 898, 1135 -->
-      <circle cx="506" cy="120" r="12" fill="#2563EB" stroke="#fff" stroke-width="3"/>
-      <text x="506" y="92" text-anchor="middle" font-size="22" font-weight="700" fill="#111827">807자</text>
-      <text x="506" y="164" text-anchor="middle" font-size="18" fill="#4B5563">주제 1 · 실행 #11 A</text>
-      <circle cx="715" cy="120" r="12" fill="#2563EB" stroke="#fff" stroke-width="3"/>
-      <text x="715" y="92" text-anchor="middle" font-size="22" font-weight="700" fill="#111827">898자</text>
-      <text x="715" y="164" text-anchor="middle" font-size="18" fill="#4B5563">주제 1 · 실행 #12 B</text>
-      <circle cx="1261" cy="120" r="12" fill="#2563EB" stroke="#fff" stroke-width="3"/>
-      <text x="1261" y="92" text-anchor="middle" font-size="22" font-weight="700" fill="#111827">1,135자</text>
-      <text x="1261" y="164" text-anchor="middle" font-size="18" fill="#4B5563">주제 2 · 재시험</text>
+      <circle cx="506" cy="120" r="12" fill="#6096F5" stroke="#0E1117" stroke-width="3"/>
+      <text x="506" y="92" text-anchor="middle" font-size="22" font-weight="700" fill="#F3F4F6">807자</text>
+      <text x="506" y="164" text-anchor="middle" font-size="18" fill="#A3ACB9">주제 1 · 실행 #11 A</text>
+      <circle cx="715" cy="120" r="12" fill="#6096F5" stroke="#0E1117" stroke-width="3"/>
+      <text x="715" y="92" text-anchor="middle" font-size="22" font-weight="700" fill="#F3F4F6">898자</text>
+      <text x="715" y="164" text-anchor="middle" font-size="18" fill="#A3ACB9">주제 1 · 실행 #12 B</text>
+      <circle cx="1261" cy="120" r="12" fill="#6096F5" stroke="#0E1117" stroke-width="3"/>
+      <text x="1261" y="92" text-anchor="middle" font-size="22" font-weight="700" fill="#F3F4F6">1,135자</text>
+      <text x="1261" y="164" text-anchor="middle" font-size="18" fill="#A3ACB9">주제 2 · 재시험</text>
       <!-- gpt-5.5: 793, 1097 -->
-      <circle cx="474" cy="240" r="11" fill="#fff" stroke="#D97706" stroke-width="3.5"/>
-      <text x="462" y="284" text-anchor="end" font-size="22" font-weight="700" fill="#D97706">793자 · 기준 미달</text>
-      <circle cx="1173" cy="240" r="12" fill="#64748B" stroke="#fff" stroke-width="3"/>
-      <text x="1173" y="284" text-anchor="middle" font-size="22" font-weight="700" fill="#4B5563">1,097자</text>
+      <circle cx="474" cy="240" r="11" fill="#0E1117" stroke="#E0A03A" stroke-width="3.5"/>
+      <text x="462" y="284" text-anchor="end" font-size="22" font-weight="700" fill="#E0A03A">793자 · 기준 미달</text>
+      <circle cx="1173" cy="240" r="12" fill="#8C97A8" stroke="#0E1117" stroke-width="3"/>
+      <text x="1173" y="284" text-anchor="middle" font-size="22" font-weight="700" fill="#A3ACB9">1,097자</text>
       <!-- 축 -->
-      <line x1="260" x2="1640" y1="310" y2="310" stroke="#94A3B8" stroke-width="1.5"/>
-      <g font-size="20" fill="#4B5563" text-anchor="middle">
+      <line x1="260" x2="1640" y1="310" y2="310" stroke="#5A6475" stroke-width="1.5"/>
+      <g font-size="20" fill="#A3ACB9" text-anchor="middle">
         <text x="260" y="344">700</text><text x="490" y="344">800</text><text x="720" y="344">900</text><text x="950" y="344">1,000</text><text x="1180" y="344">1,100</text><text x="1410" y="344">1,200</text><text x="1640" y="344">1,300자</text>
       </g>
-      <g stroke="#94A3B8" stroke-width="1.5"><line x1="490" x2="490" y1="310" y2="318"/><line x1="720" x2="720" y1="310" y2="318"/><line x1="950" x2="950" y1="310" y2="318"/><line x1="1180" x2="1180" y1="310" y2="318"/><line x1="1410" x2="1410" y1="310" y2="318"/></g>
-      <text x="260" y="400" font-size="21" fill="#4B5563">주제 1 재시험도 807자였다. 실행 #11과 글자 수가 같아 서버가 응답을 다시 준(캐시) 것일 수 있어 점 하나로 그렸다 (확인하지 않음)</text>
+      <g stroke="#5A6475" stroke-width="1.5"><line x1="490" x2="490" y1="310" y2="318"/><line x1="720" x2="720" y1="310" y2="318"/><line x1="950" x2="950" y1="310" y2="318"/><line x1="1180" x2="1180" y1="310" y2="318"/><line x1="1410" x2="1410" y1="310" y2="318"/></g>
+      <text x="260" y="400" font-size="21" fill="#A3ACB9">주제 1 재시험도 807자였다. 실행 #11과 글자 수가 같아 서버가 응답을 다시 준(캐시) 것일 수 있어 점 하나로 그렸다 (확인하지 않음)</text>
     </svg>
   </div>
 </section>
 
-<!-- [24] 판단: 남은 약점마다 다음에 고칠 방향이 정해져 있다 → 형태: 성과·결과 · Before/After 표(한계 → 개선 방향, 5행) -->
+<!-- [25] 판단: 남은 약점마다 다음에 고칠 방향이 정해져 있다 → 형태: 성과·결과 · Before/After 표(한계 → 개선 방향, 5행) -->
 <section class="slide" data-sec="05 한계와 다음">
   <header>
     <p class="eyebrow" data-a>05 한계와 다음</p>
@@ -782,13 +806,13 @@ pre.code.p{background:var(--pri-soft);border-color:var(--pri-line)}
   </div>
 </section>
 
-<!-- [25] 판단: 이 과정의 결론은 '숫자 기준 + 결과 보고 수정'이고, 다음 할 일은 세 가지다 → 형태: 마무리 · 결론 한 문장 + 다음 액션 -->
+<!-- [26] 판단: 이 과정의 결론은 '숫자 기준 + 결과 보고 수정'이고, 다음 할 일은 세 가지다 → 형태: 마무리 · 결론 한 문장 + 다음 액션 -->
 <section class="slide end" data-sec="마무리">
   <div class="body">
     <p class="eyebrow" data-a>마무리</p>
     <h2 data-a>기준을 숫자로 적고 결과를 보고 고쳤더니, <span class="hl">세 번의 수정으로</span> 8개 전부 통과했습니다</h2>
     <div class="next">
-      <div class="card" data-a><span class="stepno">다음 1</span><h3>12-04 동료평가 시연</h3><p>n8n 체험판 종료(12-09) 전이라 워크플로우를 직접 실행해 보인다</p></div>
+      <div class="card" data-a><span class="stepno">다음 1</span><h3>12-09 동료평가 시연</h3><p>n8n 체험판 종료일(12-09)과 같은 날이다. 내보내기 JSON과 실행 화면 캡처는 확보해 두었다</p></div>
       <div class="card" data-a><span class="stepno">다음 2</span><h3>코랩 세션 리포트</h3><p>세션이 끝난 뒤 조원들과 함께 작성한다</p></div>
       <div class="card" data-a><span class="stepno">다음 3</span><h3>프롬프트 v4</h3><p>블로그 목표 950자 이상, 이미지 프롬프트에 톤 반영</p></div>
     </div>
@@ -799,7 +823,7 @@ pre.code.p{background:var(--pri-soft);border-color:var(--pri-line)}
   <span id="sec">4-3 · AI 기반 소셜 미디어 콘텐츠 자동 생성</span>
   <div id="nav">
     <button id="prev" aria-label="이전 슬라이드"><svg class="ic"><use href="#i-left"/></svg></button>
-    <span id="count">1 / 25</span>
+    <span id="count">1 / 26</span>
     <button id="next" aria-label="다음 슬라이드"><svg class="ic"><use href="#i-arrow"/></svg></button>
   </div>
 </div>
