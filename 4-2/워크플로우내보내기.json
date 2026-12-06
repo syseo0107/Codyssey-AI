@@ -438,8 +438,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        3552,
-        448
+        1984,
+        832
       ]
     },
     {
@@ -460,8 +460,8 @@
       "type": "n8n-nodes-base.slack",
       "typeVersion": 2.2,
       "position": [
-        3776,
-        448
+        2208,
+        832
       ],
       "retryOnFail": true,
       "maxTries": 3,
@@ -490,8 +490,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        2432,
-        0
+        1088,
+        448
       ],
       "credentials": {
         "httpHeaderAuth": {
@@ -528,8 +528,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        2656,
-        0
+        1312,
+        448
       ],
       "credentials": {
         "notionApi": {
@@ -572,8 +572,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        2880,
-        0
+        1536,
+        448
       ],
       "onError": "continueErrorOutput"
     },
@@ -591,8 +591,8 @@
       "type": "n8n-nodes-base.convertToFile",
       "typeVersion": 1.1,
       "position": [
-        3104,
-        0
+        1760,
+        448
       ],
       "onError": "continueErrorOutput"
     },
@@ -629,8 +629,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        3328,
-        0
+        1984,
+        448
       ],
       "credentials": {
         "notionApi": {
@@ -667,8 +667,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        3552,
-        0
+        2208,
+        448
       ],
       "credentials": {
         "notionApi": {
