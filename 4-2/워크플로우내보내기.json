@@ -438,7 +438,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1984,
+        3552,
         448
       ]
     },
@@ -460,7 +460,7 @@
       "type": "n8n-nodes-base.slack",
       "typeVersion": 2.2,
       "position": [
-        2208,
+        3776,
         448
       ],
       "retryOnFail": true,
@@ -471,6 +471,214 @@
           "name": "Slack account"
         }
       }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ contents: [ { parts: [ { text: 'Flat, minimal editorial illustration for a tech news thumbnail. No text, no letters, no logos, no real people. Topic: ' + $('요약 3줄 정리').first().json.title + '. Key points: ' + $('요약 3줄 정리').first().json.summary } ] } ], generationConfig: { responseModalities: ['IMAGE'], imageConfig: { aspectRatio: '16:9' } } }) }}",
+        "options": {
+          "timeout": 180000
+        }
+      },
+      "id": "717da59d-dcef-4862-8654-3df73217b055",
+      "name": "썸네일 생성",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2432,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "Gemini 헤더 인증 (이미지)"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.notion.com/v1/file_uploads",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "notionApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Notion-Version",
+              "value": "2022-06-28"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{}",
+        "options": {}
+      },
+      "id": "865b0c5a-ccfd-40bd-ae22-ac3fd3aebc4a",
+      "name": "노션 업로드 만들기",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2656,
+        0
+      ],
+      "credentials": {
+        "notionApi": {
+          "name": "Notion 뉴스요약 전용 (4-2)"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "94859d55-ec2a-459f-bf71-736316f83ce5",
+              "name": "b64",
+              "type": "string",
+              "value": "={{ $('썸네일 생성').first().json.candidates[0].content.parts.find(p => p.inlineData).inlineData.data }}"
+            },
+            {
+              "id": "c9c417e0-5d96-40a0-be6a-b44c637f9b97",
+              "name": "mime",
+              "type": "string",
+              "value": "={{ $('썸네일 생성').first().json.candidates[0].content.parts.find(p => p.inlineData).inlineData.mimeType || 'image/png' }}"
+            },
+            {
+              "id": "bfc128a6-1acd-4e0e-a5d5-41dccc47de21",
+              "name": "fileName",
+              "type": "string",
+              "value": "={{ 'thumbnail.' + (($('썸네일 생성').first().json.candidates[0].content.parts.find(p => p.inlineData).inlineData.mimeType || 'image/png').split('/')[1] || 'png').replace('jpeg', 'jpg') }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "0ce933c6-dd66-44f2-9ddb-f43b79d7a84e",
+      "name": "이미지 꺼내기",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2880,
+        0
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "operation": "toBinary",
+        "sourceProperty": "b64",
+        "options": {
+          "fileName": "={{ $json.fileName }}",
+          "mimeType": "={{ $json.mime }}"
+        }
+      },
+      "id": "721df569-5aaf-4fca-8a8a-d00ad6461b81",
+      "name": "이미지 파일로",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        3104,
+        0
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.notion.com/v1/file_uploads/{{ $('노션 업로드 만들기').first().json.id }}/send",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "notionApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Notion-Version",
+              "value": "2022-06-28"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "file",
+              "inputDataFieldName": "data"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "ef9ce06f-e353-4536-885f-ca0e8fc283ec",
+      "name": "노션 업로드 보내기",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3328,
+        0
+      ],
+      "credentials": {
+        "notionApi": {
+          "name": "Notion 뉴스요약 전용 (4-2)"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "=https://api.notion.com/v1/pages/{{ $('노션 저장').first().json.id }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "notionApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Notion-Version",
+              "value": "2022-06-28"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ properties: { '썸네일': { files: [ { type: 'file_upload', file_upload: { id: $('노션 업로드 만들기').first().json.id }, name: $('이미지 꺼내기').first().json.fileName } ] } } }) }}",
+        "options": {}
+      },
+      "id": "6acdf351-9a78-4a14-88fb-88d026189654",
+      "name": "썸네일 붙이기",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3552,
+        0
+      ],
+      "credentials": {
+        "notionApi": {
+          "name": "Notion 뉴스요약 전용 (4-2)"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput"
     }
   ],
   "connections": {
@@ -628,7 +836,13 @@
     },
     "노션 저장": {
       "main": [
-        [],
+        [
+          {
+            "node": "썸네일 생성",
+            "type": "main",
+            "index": 0
+          }
+        ],
         [
           {
             "node": "오류 내용 정리",
@@ -643,6 +857,108 @@
         [
           {
             "node": "슬랙 알림",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "썸네일 생성": {
+      "main": [
+        [
+          {
+            "node": "노션 업로드 만들기",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "오류 내용 정리",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "노션 업로드 만들기": {
+      "main": [
+        [
+          {
+            "node": "이미지 꺼내기",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "오류 내용 정리",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "이미지 꺼내기": {
+      "main": [
+        [
+          {
+            "node": "이미지 파일로",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "오류 내용 정리",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "이미지 파일로": {
+      "main": [
+        [
+          {
+            "node": "노션 업로드 보내기",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "오류 내용 정리",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "노션 업로드 보내기": {
+      "main": [
+        [
+          {
+            "node": "썸네일 붙이기",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "오류 내용 정리",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "썸네일 붙이기": {
+      "main": [
+        [],
+        [
+          {
+            "node": "오류 내용 정리",
             "type": "main",
             "index": 0
           }
