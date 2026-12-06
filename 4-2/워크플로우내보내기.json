@@ -1,0 +1,663 @@
+{
+  "name": "뉴스 요약 자동화 (RSS - AI 요약 - 노션)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 9,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      },
+      "id": "83484c40-8463-4f9b-b06d-5654d9ae967c",
+      "name": "매일 09:00 실행",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://news.hada.io/rss/news",
+        "options": {}
+      },
+      "id": "f20e4b60-d7e2-482f-b73c-a6d680cdb9c8",
+      "name": "RSS 수집",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.1,
+      "position": [
+        220,
+        0
+      ],
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "fbad2c26-2ca2-4691-a7b9-a0378a3206a6",
+              "leftValue": "={{ ($json.title || '') + ' ' + ($json.contentSnippet || '') }}",
+              "rightValue": "\\bAI\\b",
+              "operator": {
+                "type": "string",
+                "operation": "regex"
+              }
+            },
+            {
+              "id": "cc03dc7b-6f36-424d-9684-71319892bd23",
+              "leftValue": "={{ ($json.title || '') + ' ' + ($json.contentSnippet || '') }}",
+              "rightValue": "인공지능",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "16a88cfe-454e-4ae7-abc3-f87090cc6e7b",
+              "leftValue": "={{ ($json.title || '') + ' ' + ($json.contentSnippet || '') }}",
+              "rightValue": "LLM",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "bcb37e98-7505-4359-bce1-f9507a8e2fab",
+              "leftValue": "={{ ($json.title || '') + ' ' + ($json.contentSnippet || '') }}",
+              "rightValue": "GPT",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "20aafe63-39f4-4710-a8b5-6ae7d7a3470d",
+              "leftValue": "={{ ($json.title || '') + ' ' + ($json.contentSnippet || '') }}",
+              "rightValue": "Claude",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "9d92a88e-feeb-406c-8444-614274093666",
+              "leftValue": "={{ ($json.title || '') + ' ' + ($json.contentSnippet || '') }}",
+              "rightValue": "에이전트",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "245a8b4d-ef1f-4ecb-a5b2-4b6732a95041",
+              "leftValue": "={{ ($json.title || '') + ' ' + ($json.contentSnippet || '') }}",
+              "rightValue": "생성형",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "id": "ab557868-1914-4916-ba23-73d00a510214",
+      "name": "주제 필터",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "sortFieldsUi": {
+          "sortField": [
+            {
+              "fieldName": "isoDate",
+              "order": "descending"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "737eb39e-469a-403a-a2e9-e9085f87020d",
+      "name": "최신순 정렬",
+      "type": "n8n-nodes-base.sort",
+      "typeVersion": 1,
+      "position": [
+        660,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "maxItems": 1
+      },
+      "id": "5fa07a8b-b369-4e67-a39a-1b9a75dad890",
+      "name": "기사 1건 선택",
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        880,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "9a96f88a-7f54-4248-bd99-9f476ec1ddbf",
+              "leftValue": "={{ $json.id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "c156bf72-0c93-4662-b5d7-92d32db0d1dd",
+      "name": "기사 있음?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        0
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "2edf96e4-eb7d-4aac-948a-fa37516738bc",
+      "name": "해당 뉴스 없음 - 정상 종료",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1320,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "getAll",
+        "databaseId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "returnAll": false,
+        "limit": 1,
+        "simple": true,
+        "filterType": "manual",
+        "matchType": "anyFilter",
+        "filters": {
+          "conditions": [
+            {
+              "key": "원문 링크|url",
+              "condition": "equals",
+              "urlValue": "={{ $json.id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "071a53c5-3ed4-4394-a75f-4e1aafa1e94d",
+      "name": "노션 중복 조회",
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2.2,
+      "position": [
+        1320,
+        0
+      ],
+      "credentials": {
+        "notionApi": {
+          "name": "Notion account"
+        }
+      },
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "e4d66b10-5e3a-4c5d-9dce-d95ae22b2a4a",
+              "leftValue": "={{ $json.id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "5a2f1d8b-8392-4eb7-b4bd-bb2b410800c9",
+      "name": "이미 저장됨?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1540,
+        0
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "2d225c82-fa25-4d42-8c94-2c49215e403e",
+      "name": "중복 - 건너뜀",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1760,
+        -220
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://copa.codyssey.kr/v1/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'gpt-5-mini', messages: [ { role: 'system', content: \"너는 기술 뉴스 요약가다. 아래 기사를 한국어로 3줄 이내로 요약해라. 각 줄은 '- '로 시작하는 한 문장으로 쓴다. 기사에 없는 내용은 쓰지 않는다. 요약 외의 말은 쓰지 않는다.\" }, { role: 'user', content: '제목: ' + $('기사 1건 선택').first().json.title + '\\n\\n본문: ' + ($('기사 1건 선택').first().json.contentSnippet || '').slice(0, 3000) } ] }) }}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "8358b0e5-4cf5-4051-a980-43a59bf7c4a3",
+      "name": "AI 요약",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1760,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "Codyssey API 헤더 인증"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4ad2d36a-2c9d-4012-bb9c-59f463bdf55c",
+              "name": "title",
+              "type": "string",
+              "value": "={{ $('기사 1건 선택').first().json.title }}"
+            },
+            {
+              "id": "4d8a12d3-22ed-4529-952f-b935b15971bb",
+              "name": "summary",
+              "type": "string",
+              "value": "={{ $json.choices[0].message.content.split('\\n').map(l => l.trim()).filter(l => l).slice(0, 3).join('\\n') }}"
+            },
+            {
+              "id": "a0bd7277-6f68-40af-b2ff-bff367916a41",
+              "name": "link",
+              "type": "string",
+              "value": "={{ $('기사 1건 선택').first().json.id }}"
+            },
+            {
+              "id": "0a48254c-a42d-40a9-83ed-4c6128be3fb8",
+              "name": "publishedAt",
+              "type": "string",
+              "value": "={{ $('기사 1건 선택').first().json.isoDate }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "63ff6812-0b25-48d9-a924-083906daa7bc",
+      "name": "요약 3줄 정리",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1980,
+        0
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "create",
+        "databaseId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "title": "={{ $json.title }}",
+        "simple": true,
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "요약|rich_text",
+              "richText": false,
+              "textContent": "={{ $json.summary }}"
+            },
+            {
+              "key": "원문 링크|url",
+              "urlValue": "={{ $json.link }}"
+            },
+            {
+              "key": "발행일시|date",
+              "range": false,
+              "includeTime": true,
+              "date": "={{ $json.publishedAt }}",
+              "timezone": "Asia/Seoul"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "575465b9-4e47-4b39-8051-483c25d995a7",
+      "name": "노션 저장",
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2.2,
+      "position": [
+        2200,
+        0
+      ],
+      "credentials": {
+        "notionApi": {
+          "name": "Notion account"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b2dbc12e-9f54-4ac9-b705-5caaf2c9faf7",
+              "name": "message",
+              "type": "string",
+              "value": "={{ '[뉴스 요약 자동화] \"' + $prevNode.name + '\" 단계가 실패해 이번 건을 건너뜁니다. (재시도는 최대 2회까지 적용)\\n기사: ' + ($('기사 1건 선택').isExecuted ? ($('기사 1건 선택').first().json.title || '(선택 전)') : '(선택 전)') + '\\n오류: ' + (typeof $json.error === 'string' ? $json.error : JSON.stringify($json.error ?? '알 수 없는 오류')) }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "cb70c604-d0a2-4a37-800a-d470e753e81c",
+      "name": "오류 내용 정리",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1980,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "text": "={{ $json.message }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "ed4a7b5c-d330-4305-aada-16fd5a0e09d7",
+      "name": "슬랙 알림",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        2200,
+        440
+      ],
+      "credentials": {
+        "slackOAuth2Api": {
+          "name": "Slack account"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    }
+  ],
+  "connections": {
+    "매일 09:00 실행": {
+      "main": [
+        [
+          {
+            "node": "RSS 수집",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS 수집": {
+      "main": [
+        [
+          {
+            "node": "주제 필터",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "오류 내용 정리",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "주제 필터": {
+      "main": [
+        [
+          {
+            "node": "최신순 정렬",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "최신순 정렬": {
+      "main": [
+        [
+          {
+            "node": "기사 1건 선택",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "기사 1건 선택": {
+      "main": [
+        [
+          {
+            "node": "기사 있음?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "기사 있음?": {
+      "main": [
+        [
+          {
+            "node": "노션 중복 조회",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "해당 뉴스 없음 - 정상 종료",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "노션 중복 조회": {
+      "main": [
+        [
+          {
+            "node": "이미 저장됨?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "오류 내용 정리",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "이미 저장됨?": {
+      "main": [
+        [
+          {
+            "node": "중복 - 건너뜀",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AI 요약",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI 요약": {
+      "main": [
+        [
+          {
+            "node": "요약 3줄 정리",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "오류 내용 정리",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "요약 3줄 정리": {
+      "main": [
+        [
+          {
+            "node": "노션 저장",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "오류 내용 정리",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "노션 저장": {
+      "main": [
+        [],
+        [
+          {
+            "node": "오류 내용 정리",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "오류 내용 정리": {
+      "main": [
+        [
+          {
+            "node": "슬랙 알림",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Seoul",
+    "saveDataSuccessExecution": "all",
+    "saveDataErrorExecution": "all"
+  },
+  "pinData": {}
+}
