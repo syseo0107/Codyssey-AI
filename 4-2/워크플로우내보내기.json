@@ -6,10 +6,7 @@
         "rule": {
           "interval": [
             {
-              "field": "days",
-              "daysInterval": 1,
-              "triggerAtHour": 9,
-              "triggerAtMinute": 0
+              "triggerAtHour": 9
             }
           ]
         }
@@ -33,7 +30,7 @@
       "type": "n8n-nodes-base.rssFeedRead",
       "typeVersion": 1.1,
       "position": [
-        220,
+        224,
         0
       ],
       "alwaysOutputData": true,
@@ -48,7 +45,8 @@
           "options": {
             "caseSensitive": true,
             "leftValue": "",
-            "typeValidation": "strict"
+            "typeValidation": "strict",
+            "version": 1
           },
           "conditions": [
             {
@@ -124,7 +122,7 @@
       "type": "n8n-nodes-base.filter",
       "typeVersion": 2,
       "position": [
-        440,
+        448,
         0
       ],
       "alwaysOutputData": true
@@ -146,14 +144,12 @@
       "type": "n8n-nodes-base.sort",
       "typeVersion": 1,
       "position": [
-        660,
+        672,
         0
       ]
     },
     {
-      "parameters": {
-        "maxItems": 1
-      },
+      "parameters": {},
       "id": "5fa07a8b-b369-4e67-a39a-1b9a75dad890",
       "name": "기사 1건 선택",
       "type": "n8n-nodes-base.limit",
@@ -169,7 +165,8 @@
           "options": {
             "caseSensitive": true,
             "leftValue": "",
-            "typeValidation": "strict"
+            "typeValidation": "strict",
+            "version": 1
           },
           "conditions": [
             {
@@ -192,7 +189,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
       "position": [
-        1100,
+        1104,
         0
       ]
     },
@@ -203,8 +200,8 @@
       "type": "n8n-nodes-base.noOp",
       "typeVersion": 1,
       "position": [
-        1320,
-        220
+        1328,
+        224
       ]
     },
     {
@@ -213,14 +210,11 @@
         "operation": "getAll",
         "databaseId": {
           "__rl": true,
-          "mode": "list",
-          "value": ""
+          "value": "42e5468e9d9b80a1b6b0f646aa590546",
+          "mode": "id"
         },
-        "returnAll": false,
         "limit": 1,
-        "simple": true,
         "filterType": "manual",
-        "matchType": "anyFilter",
         "filters": {
           "conditions": [
             {
@@ -237,18 +231,18 @@
       "type": "n8n-nodes-base.notion",
       "typeVersion": 2.2,
       "position": [
-        1320,
+        1328,
         0
       ],
-      "credentials": {
-        "notionApi": {
-          "name": "Notion account"
-        }
-      },
       "alwaysOutputData": true,
       "retryOnFail": true,
       "maxTries": 3,
       "waitBetweenTries": 5000,
+      "credentials": {
+        "notionApi": {
+          "name": "Notion 뉴스요약 전용 (4-2)"
+        }
+      },
       "onError": "continueErrorOutput"
     },
     {
@@ -257,7 +251,8 @@
           "options": {
             "caseSensitive": true,
             "leftValue": "",
-            "typeValidation": "strict"
+            "typeValidation": "strict",
+            "version": 1
           },
           "conditions": [
             {
@@ -280,7 +275,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
       "position": [
-        1540,
+        1552,
         0
       ]
     },
@@ -292,7 +287,7 @@
       "typeVersion": 1,
       "position": [
         1760,
-        -220
+        -224
       ]
     },
     {
@@ -316,14 +311,14 @@
         1760,
         0
       ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
       "credentials": {
         "httpHeaderAuth": {
           "name": "Codyssey API 헤더 인증"
         }
       },
-      "retryOnFail": true,
-      "maxTries": 3,
-      "waitBetweenTries": 5000,
       "onError": "continueErrorOutput"
     },
     {
@@ -363,7 +358,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1980,
+        1984,
         0
       ],
       "onError": "continueErrorOutput"
@@ -371,19 +366,16 @@
     {
       "parameters": {
         "resource": "databasePage",
-        "operation": "create",
         "databaseId": {
           "__rl": true,
-          "mode": "list",
-          "value": ""
+          "value": "42e5468e9d9b80a1b6b0f646aa590546",
+          "mode": "id"
         },
         "title": "={{ $json.title }}",
-        "simple": true,
         "propertiesUi": {
           "propertyValues": [
             {
               "key": "요약|rich_text",
-              "richText": false,
               "textContent": "={{ $json.summary }}"
             },
             {
@@ -392,8 +384,6 @@
             },
             {
               "key": "발행일시|date",
-              "range": false,
-              "includeTime": true,
               "date": "={{ $json.publishedAt }}",
               "timezone": "Asia/Seoul"
             }
@@ -406,17 +396,17 @@
       "type": "n8n-nodes-base.notion",
       "typeVersion": 2.2,
       "position": [
-        2200,
+        2208,
         0
       ],
-      "credentials": {
-        "notionApi": {
-          "name": "Notion account"
-        }
-      },
       "retryOnFail": true,
       "maxTries": 3,
       "waitBetweenTries": 5000,
+      "credentials": {
+        "notionApi": {
+          "name": "Notion 뉴스요약 전용 (4-2)"
+        }
+      },
       "onError": "continueErrorOutput"
     },
     {
@@ -438,20 +428,17 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1980,
-        440
+        1984,
+        448
       ]
     },
     {
       "parameters": {
-        "authentication": "oAuth2",
-        "resource": "message",
-        "operation": "post",
         "select": "channel",
         "channelId": {
           "__rl": true,
-          "mode": "list",
-          "value": ""
+          "value": "C0CPSAL9SAZ",
+          "mode": "id"
         },
         "text": "={{ $json.message }}",
         "otherOptions": {
@@ -463,17 +450,17 @@
       "type": "n8n-nodes-base.slack",
       "typeVersion": 2.2,
       "position": [
-        2200,
-        440
+        2208,
+        448
       ],
-      "credentials": {
-        "slackOAuth2Api": {
-          "name": "Slack account"
-        }
-      },
       "retryOnFail": true,
       "maxTries": 3,
-      "waitBetweenTries": 5000
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "slackApi": {
+          "name": "Slack account"
+        }
+      }
     }
   ],
   "connections": {
@@ -657,7 +644,8 @@
     "executionOrder": "v1",
     "timezone": "Asia/Seoul",
     "saveDataSuccessExecution": "all",
-    "saveDataErrorExecution": "all"
+    "saveDataErrorExecution": "all",
+    "binaryMode": "separate"
   },
   "pinData": {}
 }
