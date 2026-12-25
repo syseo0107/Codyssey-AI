@@ -14,6 +14,42 @@
 > `모든 사용자`로 설정하면 주소를 아는 누구나 **내 API 키로, 내 돈으로** 채팅할 수 있습니다.
 > 자세한 내용은 아래 [보안 주의사항](#보안-주의사항-꼭-읽어-주세요)을 읽어 주세요.
 
+## 화면
+
+| PC | 휴대폰 |
+| --- | --- |
+| <img src="images/02-chat.png" alt="Claude와 GPT를 바꿔 가며 대화하는 PC 화면" width="600"> | <img src="images/03-mobile.png" alt="휴대폰 대화 화면" width="240"> |
+
+이 저장소의 코드를 로컬에서 실행해 찍은 화면입니다. AI 답변은 화면 확인용 예시이며 실제 API 응답이 아닙니다.
+
+## 구조
+
+```mermaid
+sequenceDiagram
+  actor U as 나
+  participant H as Index.html<br>채팅 화면
+  participant G as Code.gs<br>Apps Script
+  participant K as 사용자 속성<br>키 저장소
+  participant A as Claude 또는<br>OpenAI API
+  U->>H: 모델을 고르고 메시지 입력
+  H->>G: sendChat(대화 내용)
+  G->>K: API 키 읽기
+  K-->>G: 키
+  G->>A: 키와 대화 전송
+  A-->>G: 답변
+  G-->>H: 답변 또는 한국어 오류 안내
+  H-->>U: 마크다운으로 표시
+```
+
+API 키는 화면으로 다시 보내지 않습니다. 화면에는 가려진 형태만 표시됩니다.
+
+| 보고 싶은 것 | 코드 위치 |
+| --- | --- |
+| Claude, GPT 호출 | [Code.gs](Code.gs)의 `callClaude_`, `callOpenAI_` |
+| 키 저장과 가림 처리 | [Code.gs](Code.gs)의 `saveApiKeys`, `maskKey_` |
+| 오류를 한국어로 바꾸는 부분 | [Code.gs](Code.gs)의 `explainAnthropicError_`, `explainOpenAIError_` |
+| 화면에서 서버를 부르는 부분 | [Index.html](Index.html)의 `callServer` |
+
 ---
 
 ## 준비물
