@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>메일 자동 분류 복사용 글</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex">
+<meta name="description" content="메일 자동 분류 영상에서 쓰는 명령과 글을 버튼으로 복사하는 페이지">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://uxdbea.com/Codyssey-AI/copy/3-1/">
+<meta property="og:title" content="메일 자동 분류 복사용 글">
+<meta property="og:description" content="메일 자동 분류 영상에서 쓰는 명령과 글을 버튼으로 복사하는 페이지">
+<link rel="canonical" href="https://uxdbea.com/Codyssey-AI/copy/3-1/">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body style="--c:#1F4FD8">
+<header><div class="in"><a class="home" href="../">영상 목록</a><h1>메일 자동 분류</h1><p>영상에 나오는 순서대로 모았습니다. 복사 버튼을 누르고 그대로 붙여 넣으세요.</p></div></header>
+<div class="in page">
+<nav aria-label="차례"><ol>
+<li><a href="#s1"><time>0:34</time>시트 제목 줄</a></li>
+<li><a href="#s2"><time>1:23</time>Gmail 필터</a></li>
+<li><a href="#s3"><time>2:02</time>Gemini 분류 프롬프트</a></li>
+<li><a href="#s4"><time>2:46</time>Parse JSON 예시</a></li>
+<li><a href="#s5"><time>3:41</time>디스코드로 보낼 본문</a></li>
+<li><a href="#s6"><time>4:18</time>시험 메일 1 (기대 분류: 문의)</a></li>
+<li><a href="#s7"><time>4:18</time>시험 메일 2 (기대 분류: 견적)</a></li>
+<li><a href="#s8"><time>4:53</time>시험 메일 3 (기대 분류: 광고)</a></li>
+<li><a href="#s9"><time>4:53</time>시험 메일 4 (기대 분류: 견적)</a></li>
+<li><a href="#s10"><time>4:53</time>시험 메일 5 (기대 분류: 문의)</a></li>
+<li><a href="#s11"><time>4:53</time>시험 메일 6 (기대 분류: 광고)</a></li>
+</ol></nav>
+<main>
+<section id="s1"><h2>시트 제목 줄 <time>영상 0:34</time></h2>
+<p>시트의 A1 칸을 누르고 붙여 넣으면 여섯 칸에 나뉘어 들어갑니다.</p>
+<div class="copy"><pre tabindex="0">받은시각	보낸사람	제목	분류	요약	처리상태</pre><button type="button">복사</button></div>
+</section>
+<section id="s2"><h2>Gmail 필터 <time>영상 1:23</time></h2>
+<div class="copy"><pre tabindex="0">in:inbox subject:MMJTEST</pre><button type="button">복사</button></div>
+</section>
+<section id="s3"><h2>Gemini 분류 프롬프트 <time>영상 2:02</time></h2>
+<p>맨 아래 두 곳의 괄호는 지우고, Make 목록에서 Subject와 Full text body 조각을 눌러 넣습니다.</p>
+<div class="copy"><pre class="long" tabindex="0">너는 여행지 추천 서비스 '머물지도'의 대표 메일함을 정리하는 담당자다.
+아래 메일을 읽고 다음 셋 중 하나로 분류하고, 핵심을 한 줄(40자 이내)로 요약해라.
+
+- 문의: 서비스 사용법, 오류, 기능, 요금 등을 묻는 메일
+- 견적: 우리에게 비용 산정이나 견적서를 요청하는 메일
+- 광고: 상품·서비스를 홍보하거나 판매하려는 메일
+
+[판단 기준] 제목의 단어보다 본문에서 보낸 사람이 우리에게 무엇을 요청하는지로 판단해라.
+- 비용·수수료·단가를 견적서나 제안으로 받고 싶다고 하면, 제목에 '문의'라고 있어도 견적이다.
+- 개인 사용자가 요금제나 가격을 단순히 묻는 것은 문의다.
+- 상대가 자기 상품을 팔려고 '무료 견적'을 주겠다고 하면 견적이 아니라 광고다.
+
+반드시 아래 JSON 한 줄만 출력해라. 설명, 코드블록 기호(```)는 붙이지 마라.
+{"category": "문의|견적|광고 중 하나", "summary": "한 줄 요약"}
+
+[메일 제목]
+(여기에 Subject 끼워 넣기)
+
+[메일 본문]
+(여기에 Full text body 끼워 넣기)</pre><button type="button">복사</button></div>
+</section>
+<section id="s4"><h2>Parse JSON 예시 <time>영상 2:46</time></h2>
+<div class="copy"><pre tabindex="0">{"category":"견적","summary":"단체 워크숍 코스 견적 요청"}</pre><button type="button">복사</button></div>
+</section>
+<section id="s5"><h2>디스코드로 보낼 본문 <time>영상 3:41</time></h2>
+<p>색칠된 곳은 지우고 Make 조각을 눌러 넣습니다.</p>
+<div class="copy"><pre tabindex="0">{"content": "[견적 요청 도착]\n제목: <mark>&lt;Subject&gt;</mark>\n요약: <mark>&lt;summary&gt;</mark>\n받은 시각: <mark>&lt;Date&gt;</mark>"}</pre><button type="button">복사</button></div>
+</section>
+<section id="s6"><h2>시험 메일 1 (기대 분류: 문의) <time>영상 4:18</time></h2>
+<p>제목</p>
+<div class="copy"><pre tabindex="0">[MMJTEST] 앱에서 저장한 여행지가 사라졌어요</pre><button type="button">복사</button></div>
+<p>본문</p>
+<div class="copy"><pre tabindex="0">안녕하세요. 머물지도 앱을 잘 쓰고 있는 사용자입니다.
+어제 '가고 싶은 곳' 목록에 제주 카페 세 곳을 저장해 두었는데,
+오늘 다시 열어 보니 목록이 비어 있습니다.
+로그아웃했다가 다시 들어가도 마찬가지입니다.
+저장한 장소를 되살릴 방법이 있을까요?</pre><button type="button">복사</button></div>
+</section>
+<section id="s7"><h2>시험 메일 2 (기대 분류: 견적) <time>영상 4:18</time></h2>
+<p>제목</p>
+<div class="copy"><pre tabindex="0">[MMJTEST] 사내 워크숍용 단체 여행 코스 견적 요청</pre><button type="button">복사</button></div>
+<p>본문</p>
+<div class="copy"><pre tabindex="0">안녕하세요, 가나다상사 총무팀입니다.
+다음 달 둘째 주에 직원 25명이 1박 2일로 강릉 워크숍을 가려고 합니다.
+머물지도에서 단체용 맞춤 코스(숙소·식당·체험 포함)를 짜 주실 수 있는지,
+가능하다면 대략적인 비용 견적을 받고 싶습니다.
+이번 주 금요일까지 회신 주시면 내부 보고에 반영하겠습니다.</pre><button type="button">복사</button></div>
+</section>
+<section id="s8"><h2>시험 메일 3 (기대 분류: 광고) <time>영상 4:53</time></h2>
+<p>제목</p>
+<div class="copy"><pre tabindex="0">[MMJTEST] [특가] 여행 앱 마케팅, 이번 달만 50% 할인!</pre><button type="button">복사</button></div>
+<p>본문</p>
+<div class="copy"><pre tabindex="0">여행 서비스 운영자님, 앱 다운로드 수가 고민이신가요?
+저희 라온애드는 SNS 광고 집행부터 리뷰 관리까지 한 번에 해 드립니다.
+이번 달 신규 계약 시 첫 달 대행료 50% 할인!
+지금 바로 상담 신청하세요.
+수신을 원하지 않으시면 이 메일에 '거부'라고 회신해 주세요.</pre><button type="button">복사</button></div>
+</section>
+<section id="s9"><h2>시험 메일 4 (기대 분류: 견적) <time>영상 4:53</time></h2>
+<p>제목</p>
+<div class="copy"><pre tabindex="0">[MMJTEST] 숙소 제휴 입점 비용 문의드립니다</pre><button type="button">복사</button></div>
+<p>본문</p>
+<div class="copy"><pre tabindex="0">안녕하세요. 전주 한옥마을에서 게스트하우스를 운영하고 있습니다.
+머물지도 추천 목록에 저희 숙소를 제휴 숙소로 올리고 싶은데,
+입점 비용과 수수료 구조를 견적서로 받아 볼 수 있을까요?
+객실은 6개이고, 연중 운영합니다.</pre><button type="button">복사</button></div>
+</section>
+<section id="s10"><h2>시험 메일 5 (기대 분류: 문의) <time>영상 4:53</time></h2>
+<p>제목</p>
+<div class="copy"><pre tabindex="0">[MMJTEST] 요금제가 따로 있나요?</pre><button type="button">복사</button></div>
+<p>본문</p>
+<div class="copy"><pre tabindex="0">안녕하세요. 개인적으로 여행 계획을 세울 때 머물지도를 쓰려고 합니다.
+무료로 쓸 수 있는 기능과 유료 기능이 나뉘어 있는지 궁금합니다.
+유료라면 한 달에 얼마인지도 알려 주시면 감사하겠습니다.</pre><button type="button">복사</button></div>
+</section>
+<section id="s11"><h2>시험 메일 6 (기대 분류: 광고) <time>영상 4:53</time></h2>
+<p>제목</p>
+<div class="copy"><pre tabindex="0">[MMJTEST] 무료 견적! 홈페이지 리뉴얼 패키지 안내</pre><button type="button">복사</button></div>
+<p>본문</p>
+<div class="copy"><pre tabindex="0">여행·숙박 업종 홈페이지 전문 제작사 바람웹입니다.
+지금 신청하시면 리뉴얼 견적을 무료로 받아 보실 수 있습니다.
+반응형 디자인, 예약 연동, 유지보수까지 패키지로 제공합니다.
+견적 신청은 아래 링크에서 1분이면 끝납니다.</pre><button type="button">복사</button></div>
+</section>
+</main>
+</div>
+<p id="say" role="status" class="sr"></p>
+<script src="../copy.js"></script>
+</body>
+</html>

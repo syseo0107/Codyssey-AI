@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>주제 하나로 채널별 콘텐츠 만들기 복사용 글</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex">
+<meta name="description" content="주제 하나로 채널별 콘텐츠 만들기 영상에서 쓰는 명령과 글을 버튼으로 복사하는 페이지">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://uxdbea.com/Codyssey-AI/copy/4-3/">
+<meta property="og:title" content="주제 하나로 채널별 콘텐츠 만들기 복사용 글">
+<meta property="og:description" content="주제 하나로 채널별 콘텐츠 만들기 영상에서 쓰는 명령과 글을 버튼으로 복사하는 페이지">
+<link rel="canonical" href="https://uxdbea.com/Codyssey-AI/copy/4-3/">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body style="--c:#6B1F78">
+<header><div class="in"><a class="home" href="../">영상 목록</a><h1>주제 하나로 채널별 콘텐츠 만들기</h1><p>영상에 나오는 순서대로 모았습니다. 복사 버튼을 누르고 그대로 붙여 넣으세요.</p></div></header>
+<div class="in page">
+<nav aria-label="차례"><ol>
+<li><a href="#s1"><time>0:16</time>n8n 설치</a></li>
+<li><a href="#s2"><time>0:42</time>노션 열 이름</a></li>
+<li><a href="#s3"><time>1:44</time>n8n 키 등록 (Header Auth 3개)</a></li>
+<li><a href="#s4"><time>2:23</time>완성된 파일 받기</a></li>
+<li><a href="#s5"><time>3:02</time>생성 노드 네 개의 URL</a></li>
+<li><a href="#s6"><time>3:38</time>노션 행 만들기 노드의 둘째 줄</a></li>
+<li><a href="#s7"><time>4:30</time>입력 예</a></li>
+</ol></nav>
+<main>
+<section id="s1"><h2>n8n 설치 <time>영상 0:16</time></h2>
+<p>Docker Desktop을 켠 뒤 터미널에 한 줄씩 넣습니다.</p>
+<div class="copy"><pre tabindex="0">docker volume create n8n_data</pre><button type="button">복사</button></div>
+<div class="copy"><pre tabindex="0">docker run -it --rm --name n8n -p 5678:5678 -e GENERIC_TIMEZONE="Asia/Seoul" -e TZ="Asia/Seoul" -e N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true -v n8n_data:/home/node/.n8n n8nio/n8n</pre><button type="button">복사</button></div>
+<p>실행한 뒤 브라우저에서 여는 주소</p>
+<div class="copy"><pre tabindex="0">http://localhost:5678</pre><button type="button">복사</button></div>
+</section>
+<section id="s2"><h2>노션 열 이름 <time>영상 0:42</time></h2>
+<p>제목(제목), 주제·본문·해시태그·대상·실행 ID(텍스트), 플랫폼·톤·버전·훅 유형(선택), 이미지(파일과 미디어), 글자 수(숫자), 검사 통과(체크박스), 생성 시각(생성 일시)</p>
+<div class="copy"><pre tabindex="0">제목</pre><button type="button">복사</button></div>
+<div class="copy"><pre tabindex="0">주제</pre><button type="button">복사</button></div>
+<div class="copy"><pre tabindex="0">플랫폼</pre><button type="button">복사</button></div>
+<div class="copy"><pre tabindex="0">본문</pre><button type="button">복사</button></div>
+<div class="copy"><pre tabindex="0">해시태그</pre><button type="button">복사</button></div>
+<div class="copy"><pre tabindex="0">이미지</pre><button type="button">복사</button></div>
+<div class="copy"><pre tabindex="0">톤</pre><button type="button">복사</button></div>
+<div class="copy"><pre tabindex="0">대상</pre><button type="button">복사</button></div>
+<div class="copy"><pre tabindex="0">버전</pre><button type="button">복사</button></div>
+<div class="copy"><pre tabindex="0">훅 유형</pre><button type="button">복사</button></div>
+<div class="copy"><pre tabindex="0">글자 수</pre><button type="button">복사</button></div>
+<div class="copy"><pre tabindex="0">검사 통과</pre><button type="button">복사</button></div>
+<div class="copy"><pre tabindex="0">실행 ID</pre><button type="button">복사</button></div>
+<div class="copy"><pre tabindex="0">생성 시각</pre><button type="button">복사</button></div>
+</section>
+<section id="s3"><h2>n8n 키 등록 (Header Auth 3개) <time>영상 1:44</time></h2>
+<p>OpenAI 키의 Name</p>
+<div class="copy"><pre tabindex="0">Authorization</pre><button type="button">복사</button></div>
+<p>OpenAI 키의 Value</p>
+<div class="copy"><pre tabindex="0">Bearer <mark>내키</mark></pre><button type="button">복사</button></div>
+<p>Gemini 키의 Name. Value에는 키만 넣습니다.</p>
+<div class="copy"><pre tabindex="0">x-goog-api-key</pre><button type="button">복사</button></div>
+<p>노션 키의 Name은 Authorization, Value는 아래와 같습니다.</p>
+<div class="copy"><pre tabindex="0">Bearer <mark>내토큰</mark></pre><button type="button">복사</button></div>
+</section>
+<section id="s4"><h2>완성된 파일 받기 <time>영상 2:23</time></h2>
+<p><a class="btn" href="https://github.com/syseo0107/Codyssey-AI/tree/main/4-3" target="_blank" rel="noopener">저장소 4-3 폴더 열기</a></p>
+<p>&quot;워크플로우내보내기.json&quot;을 내려받습니다.</p>
+</section>
+<section id="s5"><h2>생성 노드 네 개의 URL <time>영상 3:02</time></h2>
+<div class="copy"><pre tabindex="0">https://api.openai.com/v1/chat/completions</pre><button type="button">복사</button></div>
+</section>
+<section id="s6"><h2>노션 행 만들기 노드의 둘째 줄 <time>영상 3:38</time></h2>
+<div class="copy"><pre tabindex="0">const DATA_SOURCE_ID = "<mark>내 데이터 소스 ID</mark>";</pre><button type="button">복사</button></div>
+</section>
+<section id="s7"><h2>입력 예 <time>영상 4:30</time></h2>
+<p>주제</p>
+<div class="copy"><pre tabindex="0">겨울철 집에서 하는 10분 운동</pre><button type="button">복사</button></div>
+<p>톤은 친근, 버전은 A를 고릅니다.</p>
+</section>
+</main>
+</div>
+<p id="say" role="status" class="sr"></p>
+<script src="../copy.js"></script>
+</body>
+</html>
