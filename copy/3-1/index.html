@@ -39,7 +39,7 @@
 <li><a href="#s17"><span>17</span>안 될 때</a></li>
 </ol></details></nav>
 <main>
-<div class="legend"><p><b>실제 화면</b> 코디세이 미션을 하면서 찍은 화면입니다.</p><p><b>표</b> 화면 사진이 없는 곳은 넣을 값을 표로 적었습니다.</p><p>사진을 누르면 크게 보입니다. 2026년 12월 기준이라 메뉴 이름과 요금은 바뀔 수 있습니다.</p></div>
+<div class="legend"><p><b>실제 화면</b> 서비스 화면을 그대로 찍은 것입니다. 이름, 키, 주소는 지웠습니다. 주황색 표시는 누르거나 볼 곳입니다.</p><p><b>표</b> 화면 사진이 없는 곳은 넣을 값을 표로 적었습니다.</p><p>사진을 누르면 크게 보입니다. 2026년 12월 기준이라 메뉴 이름과 요금은 바뀔 수 있습니다.</p></div>
 <section id="s1"><h2><span>1.</span> 시작하기 전에 <time>영상 0:00</time></h2>
 <p>새 메일이 오면 AI가 문의, 견적, 광고로 나누고 구글 시트에 기록합니다. 견적만 디스코드로 알립니다. 코드는 쓰지 않습니다. Make라는 사이트에서 동그란 모듈을 이어 붙입니다.</p>
 <figure><a href="../img/3-1/scenario.webp"><img src="../img/3-1/scenario.webp" width="715" height="530" loading="lazy" alt="완성한 모습. 왼쪽부터 메일 받기, AI, 답 나누기, 시트 기록, 갈래, 위는 알림, 아래는 보관"></a><figcaption><b>실제 화면</b> 완성한 모습. 왼쪽부터 메일 받기, AI, 답 나누기, 시트 기록, 갈래, 위는 알림, 아래는 보관</figcaption></figure>
@@ -49,8 +49,17 @@
 <p><a class="btn" href="https://www.make.com" target="_blank" rel="noopener">Make 가입하기</a></p>
 <p><a class="btn" href="https://discord.com" target="_blank" rel="noopener">디스코드 열기</a></p>
 </li>
-<li><p>Gemini 키를 만듭니다. <b>Create API key</b>를 누르고 나온 키를 메모장에 붙여 둡니다.</p>
+<li><p>Gemini 키 화면을 엽니다.</p>
 <p><a class="btn" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Gemini 키 화면 열기</a></p>
+</li>
+<li><p><b>API 키 만들기</b>를 누릅니다. 화면이 영어면 <b>Create API key</b>입니다.</p>
+<figure><a href="../img/svc/key-list.webp"><img src="../img/svc/key-list.webp" width="1200" height="80" loading="lazy" alt="오른쪽 위 API 키 만들기"></a><figcaption><b>실제 화면</b> 오른쪽 위 API 키 만들기</figcaption></figure>
+<table><caption>새 키 만들기</caption><tr><th scope="row">키 이름 지정</th><td>메일 분류</td></tr><tr><th scope="row">가져온 프로젝트 선택</th><td>기본으로 나온 프로젝트</td></tr></table>
+</li>
+<li><p><b>키 만들기</b>를 누릅니다.</p>
+<figure><a href="../img/svc/key-new.webp"><img src="../img/svc/key-new.webp" width="418" height="249" loading="lazy" alt="이름을 적고 키 만들기 누르기"></a><figcaption><b>실제 화면</b> 이름을 적고 키 만들기 누르기</figcaption></figure>
+</li>
+<li><p>나온 키를 메모장에 붙여 둡니다.</p>
 <p class="no"><b>막히면</b> 시험용 계정을 쓰는 이유가 있습니다. 미션에서 첫 시험 때 실제 메일까지 처리된 적이 있습니다.</p>
 </li>
 </ol>
@@ -85,10 +94,12 @@
 <section id="s4"><h2><span>4.</span> Make 시작: Gmail 연결 <time>영상 1:09</time></h2>
 <ol class="steps">
 <li><p>Make에서 <b>+ Create scenario</b>를 누릅니다. 시나리오는 모듈을 이어 만든 자동화 하나입니다.</p>
+<figure><a href="../img/svc/make-dash.webp"><img src="../img/svc/make-dash.webp" width="860" height="52" loading="lazy" alt="위쪽 Create scenario"></a><figcaption><b>실제 화면</b> 위쪽 Create scenario</figcaption></figure>
 </li>
 <li><p>가운데 큰 <b>+</b>를 누르고 <code>Gmail</code>을 검색합니다.</p>
 </li>
 <li><p>목록에서 <b>Watch emails</b>를 누릅니다.</p>
+<figure><a href="../img/svc/make-find.webp"><img src="../img/svc/make-find.webp" width="675" height="430" loading="lazy" alt="검색 결과의 Watch emails"></a><figcaption><b>실제 화면</b> 검색 결과의 Watch emails</figcaption></figure>
 </li>
 <li><p><b>Create a connection</b>, <b>Sign in with Google</b>을 누르고 시험용 계정으로 로그인해 허용합니다.</p>
 <p class="ok"><b>확인</b> Connection 칸에 내 연결 이름이 보이면 됩니다.</p>
@@ -101,8 +112,9 @@
 <li><p>같은 창에서 아래처럼 넣습니다.</p>
 <table><caption>Gmail, Watch emails</caption><tr><th scope="row">Filter type</th><td>Gmail filter</td></tr><tr><th scope="row">Query</th><td>in:inbox subject:MMJTEST</td></tr><tr><th scope="row">Limit</th><td>3</td></tr></table>
 <div class="copy"><pre tabindex="0">in:inbox subject:MMJTEST</pre><button type="button">복사</button></div>
+<figure><a href="../img/svc/make-gmail.webp"><img src="../img/svc/make-gmail.webp" width="368" height="661" loading="lazy" alt="다 넣은 Gmail 창"></a><figcaption><b>실제 화면</b> 다 넣은 Gmail 창</figcaption></figure>
 </li>
-<li><p><b>OK</b>를 누릅니다. 어디서부터 볼지 물으면 <b>From now on</b>을 고릅니다.</p>
+<li><p><b>Save</b>를 누릅니다. 어디서부터 볼지 물으면 <b>From now on</b>을 고릅니다.</p>
 </li>
 </ol>
 </section>
@@ -110,12 +122,13 @@
 <ol class="steps">
 <li><p>Gmail 모듈 오른쪽의 <b>+</b>를 누르고 <code>Google Gemini AI</code>를 검색합니다.</p>
 </li>
-<li><p><b>Generate a response</b>를 누릅니다. 이름이 비슷한 Simple text prompt가 아닙니다.</p>
+<li><p><b>Show more</b>를 누르고 <b>Generate a response</b>를 고릅니다. 이름이 비슷한 Simple text prompt가 아닙니다.</p>
+<figure><a href="../img/svc/make-find2.webp"><img src="../img/svc/make-find2.webp" width="495" height="427" loading="lazy" alt="Show more를 누르면 나머지 항목이 나옵니다"></a><figcaption><b>실제 화면</b> Show more를 누르면 나머지 항목이 나옵니다</figcaption></figure>
 </li>
 <li><p><b>Create a connection</b>을 누르고 메모장에 둔 Gemini 키를 넣습니다.</p>
 </li>
 <li><p>아래처럼 고릅니다.</p>
-<table><caption>Google Gemini AI, Generate a response</caption><tr><th scope="row">Model</th><td>Gemini 3.8 Flash</td></tr><tr><th scope="row">Messages, Role</th><td>User</td></tr><tr><th scope="row">Messages, Text</th><td>아래 프롬프트</td></tr></table>
+<table><caption>Google Gemini AI, Generate a response</caption><tr><th scope="row">AI Model</th><td>Gemini 3.8 Flash</td></tr><tr><th scope="row">Messages, Role</th><td>User</td></tr><tr><th scope="row">Message Type</th><td>Text</td></tr><tr><th scope="row">Text</th><td>아래 프롬프트</td></tr></table>
 </li>
 <li><p>Text 칸에 넣습니다.</p>
 <div class="copy"><pre class="long" tabindex="0">너는 여행지 추천 서비스 '머물지도'의 대표 메일함을 정리하는 담당자다.
@@ -138,6 +151,7 @@
 
 [메일 본문]
 (여기에 Full text body 끼워 넣기)</pre><button type="button">복사</button></div>
+<figure><a href="../img/svc/make-gemini.webp"><img src="../img/svc/make-gemini.webp" width="367" height="766" loading="lazy" alt="모델과 프롬프트를 넣은 모습"></a><figcaption><b>실제 화면</b> 모델과 프롬프트를 넣은 모습</figcaption></figure>
 </li>
 </ol>
 </section>
@@ -150,9 +164,10 @@
 </li>
 <li><p><code>[메일 본문]</code> 아래의 괄호 줄을 지우고 <b>Full text body</b>를 누릅니다.</p>
 <table><caption>Text 칸의 끝부분</caption><tr><th scope="row">[메일 제목]</th><td>Subject 조각</td></tr><tr><th scope="row">[메일 본문]</th><td>Full text body 조각</td></tr></table>
+<figure><a href="../img/svc/make-gtext.webp"><img src="../img/svc/make-gtext.webp" width="367" height="763" loading="lazy" alt="글 끝에 조각 두 개가 들어간 모습"></a><figcaption><b>실제 화면</b> 글 끝에 조각 두 개가 들어간 모습</figcaption></figure>
 <p class="no"><b>막히면</b> 붙여 넣은 뒤 줄바꿈이 사라졌으면 <b>Shift + Enter</b>로 다시 나눕니다.</p>
 </li>
-<li><p><b>OK</b>를 누릅니다.</p>
+<li><p><b>Save</b>를 누릅니다.</p>
 </li>
 </ol>
 </section>
@@ -166,7 +181,8 @@
 <li><p>아래 예시를 넣고 저장합니다.</p>
 <div class="copy"><pre tabindex="0">{"category":"견적","summary":"단체 워크숍 코스 견적 요청"}</pre><button type="button">복사</button></div>
 </li>
-<li><p>JSON string 칸에는 Gemini 모듈의 <b>Result</b> 조각을 넣고 <b>OK</b>를 누릅니다.</p>
+<li><p>JSON string 칸에는 Gemini 모듈의 <b>Result</b> 조각을 넣고 <b>Save</b>를 누릅니다.</p>
+<figure><a href="../img/svc/make-json.webp"><img src="../img/svc/make-json.webp" width="368" height="303" loading="lazy" alt="다 넣은 JSON 창"></a><figcaption><b>실제 화면</b> 다 넣은 JSON 창</figcaption></figure>
 <figure><a href="../img/3-1/parsed.webp"><img src="../img/3-1/parsed.webp" width="710" height="555" loading="lazy" alt="나중에 실행하면 이렇게 나뉩니다. 아래 Output의 Category와 Summary"></a><figcaption><b>실제 화면</b> 나중에 실행하면 이렇게 나뉩니다. 아래 Output의 Category와 Summary</figcaption></figure>
 <p class="no"><b>막히면</b> 실행 전이라 값을 모른다는 경고가 나오면 <b>Save anyway</b>를 누릅니다.</p>
 </li>
@@ -177,7 +193,11 @@
 <li><p>오른쪽 <b>+</b>를 누르고 <b>Google Sheets</b>, <b>Add a Row</b>를 고릅니다. 구글 계정을 연결합니다.</p>
 </li>
 <li><p>문서와 시트를 고르고 칸마다 조각을 넣습니다.</p>
-<table><caption>Google Sheets, Add a Row</caption><tr><th scope="row">Spreadsheet</th><td>메일분류</td></tr><tr><th scope="row">Sheet</th><td>시트1</td></tr><tr><th scope="row">Table contains headers</th><td>Yes</td></tr><tr><th scope="row">받은시각 (A)</th><td>Gmail의 Date</td></tr><tr><th scope="row">보낸사람 (B)</th><td>Gmail의 From: Email address</td></tr><tr><th scope="row">제목 (C)</th><td>Gmail의 Subject</td></tr><tr><th scope="row">분류 (D)</th><td>JSON의 category</td></tr><tr><th scope="row">요약 (E)</th><td>JSON의 summary</td></tr><tr><th scope="row">처리상태 (F)</th><td>비워 둠</td></tr></table>
+<table><caption>Google Sheets, Add a Row</caption><tr><th scope="row">Search Method</th><td>Search by path</td></tr><tr><th scope="row">Drive</th><td>My Drive</td></tr><tr><th scope="row">Spreadsheet Name</th><td>메일분류</td></tr><tr><th scope="row">Sheet Name</th><td>시트1</td></tr><tr><th scope="row">Table contains headers</th><td>Yes</td></tr><tr><th scope="row">받은시각 (A)</th><td>Gmail의 Date</td></tr><tr><th scope="row">보낸사람 (B)</th><td>Gmail의 From (email)</td></tr><tr><th scope="row">제목 (C)</th><td>Gmail의 Subject</td></tr><tr><th scope="row">분류 (D)</th><td>JSON의 category</td></tr><tr><th scope="row">요약 (E)</th><td>JSON의 summary</td></tr><tr><th scope="row">처리상태 (F)</th><td>비워 둠</td></tr></table>
+<figure><a href="../img/svc/make-sheet.webp"><img src="../img/svc/make-sheet.webp" width="367" height="766" loading="lazy" alt="문서와 시트 고르기"></a><figcaption><b>실제 화면</b> 문서와 시트 고르기</figcaption></figure>
+<figure><a href="../img/svc/make-cols.webp"><img src="../img/svc/make-cols.webp" width="366" height="761" loading="lazy" alt="칸마다 조각을 넣은 모습"></a><figcaption><b>실제 화면</b> 칸마다 조각을 넣은 모습</figcaption></figure>
+</li>
+<li><p><b>Save</b>를 누릅니다.</p>
 </li>
 </ol>
 </section>
@@ -193,6 +213,7 @@
 </li>
 <li><p>아래쪽 길에도 필터를 만듭니다.</p>
 <table><caption>아래쪽 길</caption><tr><th scope="row">Label</th><td>나머지</td></tr><tr><th scope="row">Condition</th><td>JSON의 category 조각</td></tr><tr><th scope="row">비교</th><td>Text operators: Not equal to</td></tr><tr><th scope="row">값</th><td>견적</td></tr></table>
+<figure><a href="../img/svc/make-filter.webp"><img src="../img/svc/make-filter.webp" width="368" height="470" loading="lazy" alt="아래쪽 길의 필터"></a><figcaption><b>실제 화면</b> 아래쪽 길의 필터</figcaption></figure>
 <p class="no"><b>막히면</b> 아래쪽 길을 Fallback route로만 두지 않습니다. 미션에서 견적까지 "보관"으로 덮어쓴 적이 있습니다.</p>
 </li>
 </ol>
@@ -200,13 +221,25 @@
 <section id="s11"><h2><span>11.</span> 디스코드로 알리기 <time>영상 3:41</time></h2>
 <ol class="steps">
 <li><p>위쪽 길 끝의 <b>+</b>를 누르고 <b>HTTP</b>, <b>Make a request</b>를 고릅니다.</p>
+<figure><a href="../img/svc/make-find3.webp"><img src="../img/svc/make-find3.webp" width="495" height="427" loading="lazy" alt="검색 결과의 Make a request"></a><figcaption><b>실제 화면</b> 검색 결과의 Make a request</figcaption></figure>
 </li>
 <li><p>아래처럼 넣습니다.</p>
-<table><caption>HTTP, Make a request</caption><tr><th scope="row">URL</th><td>메모장에 둔 웹훅 주소</td></tr><tr><th scope="row">Method</th><td>POST</td></tr><tr><th scope="row">Body type</th><td>Raw</td></tr><tr><th scope="row">Content type</th><td>JSON (application/json)</td></tr></table>
+<table><caption>HTTP, Make a request</caption><tr><th scope="row">Authentication type</th><td>No authentication</td></tr><tr><th scope="row">URL</th><td>메모장에 둔 웹훅 주소</td></tr><tr><th scope="row">Method</th><td>POST</td></tr><tr><th scope="row">Body content type</th><td>application/json</td></tr><tr><th scope="row">Body input method</th><td>Data structure</td></tr></table>
+<figure><a href="../img/svc/make-http.webp"><img src="../img/svc/make-http.webp" width="368" height="766" loading="lazy" alt="HTTP 창의 위쪽. URL은 가렸습니다"></a><figcaption><b>실제 화면</b> HTTP 창의 위쪽. URL은 가렸습니다</figcaption></figure>
 </li>
-<li><p>Request content 칸에 아래 글을 넣습니다. 색칠된 곳은 지우고 같은 자리에 조각을 넣습니다.</p>
-<div class="copy"><pre tabindex="0">{"content": "[견적 요청 도착]\n제목: <mark>&lt;Subject&gt;</mark>\n요약: <mark>&lt;summary&gt;</mark>\n받은 시각: <mark>&lt;Date&gt;</mark>"}</pre><button type="button">복사</button></div>
-<table><tr><th scope="row">&lt;Subject&gt; 자리</th><td>Gmail의 Subject</td></tr><tr><th scope="row">&lt;summary&gt; 자리</th><td>JSON의 summary</td></tr><tr><th scope="row">&lt;Date&gt; 자리</th><td>Gmail의 Date</td></tr></table>
+<li><p>Body structure 옆 <b>Add</b>를 누르고 <b>Generate</b>를 누릅니다. 아래 예시를 넣고 저장합니다.</p>
+<div class="copy"><pre tabindex="0">{"content":"예시"}</pre><button type="button">복사</button></div>
+</li>
+<li><p>아래에 <b>Content</b> 칸이 생깁니다. 다음 글을 넣습니다. 색칠된 곳은 지우고 같은 자리에 조각을 넣습니다.</p>
+<div class="copy"><pre tabindex="0">[견적 요청 도착]
+제목: <mark>&lt;Subject&gt;</mark>
+요약: <mark>&lt;summary&gt;</mark>
+받은 시각: <mark>&lt;Date&gt;</mark></pre><button type="button">복사</button></div>
+<table><tr><th scope="row">&lt;Subject&gt; 자리</th><td>Gmail의 Subject</td></tr><tr><th scope="row">&lt;summary&gt; 자리</th><td>JSON의 Summary</td></tr><tr><th scope="row">&lt;Date&gt; 자리</th><td>Gmail의 Date</td></tr></table>
+<figure><a href="../img/svc/make-http2.webp"><img src="../img/svc/make-http2.webp" width="368" height="766" loading="lazy" alt="HTTP 창의 아래쪽. 조각을 넣은 Content 칸"></a><figcaption><b>실제 화면</b> HTTP 창의 아래쪽. 조각을 넣은 Content 칸</figcaption></figure>
+</li>
+<li><p><b>Parse response</b>는 <b>Yes</b>로 두고 <b>Save</b>를 누릅니다.</p>
+<p class="no"><b>막히면</b> 영상에서는 Body type을 Raw로 설명합니다. 이 방식은 메일 제목에 따옴표가 있어도 오류가 나지 않습니다.</p>
 <figure><a href="../img/3-1/http.webp"><img src="../img/3-1/http.webp" width="505" height="650" loading="lazy" alt="나중에 실행했을 때 Status Code가 204면 전송된 것"></a><figcaption><b>실제 화면</b> 나중에 실행했을 때 Status Code가 204면 전송된 것</figcaption></figure>
 </li>
 </ol>
@@ -215,9 +248,11 @@
 <ol class="steps">
 <li><p>위쪽 길의 HTTP 오른쪽에 <b>Google Sheets</b>, <b>Update a Row</b>를 붙입니다.</p>
 <table><caption>위쪽 길</caption><tr><th scope="row">Spreadsheet, Sheet</th><td>메일분류, 시트1</td></tr><tr><th scope="row">Row number</th><td>Add a Row의 Row number 조각</td></tr><tr><th scope="row">처리상태 (F)</th><td>알림완료</td></tr></table>
+<figure><a href="../img/svc/make-upd.webp"><img src="../img/svc/make-upd.webp" width="368" height="766" loading="lazy" alt="Row number에 조각을 넣은 모습"></a><figcaption><b>실제 화면</b> Row number에 조각을 넣은 모습</figcaption></figure>
 </li>
 <li><p>아래쪽 길에도 <b>Update a Row</b>를 붙입니다.</p>
 <table><caption>아래쪽 길</caption><tr><th scope="row">Spreadsheet, Sheet</th><td>메일분류, 시트1</td></tr><tr><th scope="row">Row number</th><td>Add a Row의 Row number 조각</td></tr><tr><th scope="row">처리상태 (F)</th><td>보관</td></tr></table>
+<figure><a href="../img/svc/make-upd2.webp"><img src="../img/svc/make-upd2.webp" width="367" height="763" loading="lazy" alt="처리상태 칸에만 글을 넣습니다"></a><figcaption><b>실제 화면</b> 처리상태 칸에만 글을 넣습니다</figcaption></figure>
 <p class="no"><b>막히면</b> 다른 칸은 비워 둡니다. 처리상태만 바꿉니다.</p>
 </li>
 <li><p>아래쪽 저장 아이콘을 누릅니다.</p>
@@ -313,7 +348,7 @@
 </ol>
 </section>
 <section id="s17"><h2><span>17.</span> 안 될 때 <time>영상 5:32</time></h2>
-<table><tr><th scope="row">메일이 안 들어옴</th><td>제목에 [MMJTEST]가 있는지 봅니다. 메일을 보낸 뒤 Run once를 누릅니다.</td></tr><tr><th scope="row">Parse JSON 오류</th><td>Gemini의 Result 조각을 넣었는지 봅니다.</td></tr><tr><th scope="row">모두 보관으로 감</th><td>필터 값 "견적" 앞뒤에 빈칸이 있는지 봅니다.</td></tr><tr><th scope="row">디스코드 400 오류</th><td>본문의 따옴표와 쉼표를 봅니다.</td></tr><tr><th scope="row">내용이 비어 있음</th><td>글자가 아니라 조각으로 넣었는지 봅니다.</td></tr><tr><th scope="row">실제 메일에 쓸 때</th><td>Query의 MMJTEST 조건을 바꾸고 며칠은 직접 확인합니다.</td></tr></table>
+<table><tr><th scope="row">메일이 안 들어옴</th><td>제목에 [MMJTEST]가 있는지 봅니다. 메일을 보낸 뒤 Run once를 누릅니다.</td></tr><tr><th scope="row">Parse JSON 오류</th><td>Gemini의 Result 조각을 넣었는지 봅니다.</td></tr><tr><th scope="row">모두 보관으로 감</th><td>필터 값 "견적" 앞뒤에 빈칸이 있는지 봅니다.</td></tr><tr><th scope="row">디스코드 400 오류</th><td>Content 칸이 비어 있지 않은지, Body content type이 application/json인지 봅니다.</td></tr><tr><th scope="row">내용이 비어 있음</th><td>글자가 아니라 조각으로 넣었는지 봅니다.</td></tr><tr><th scope="row">실제 메일에 쓸 때</th><td>Query의 MMJTEST 조건을 바꾸고 며칠은 직접 확인합니다.</td></tr></table>
 </section>
 </main>
 </div>

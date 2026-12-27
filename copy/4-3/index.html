@@ -41,7 +41,7 @@
 <li><a href="#s19"><span>19</span>안 될 때</a></li>
 </ol></details></nav>
 <main>
-<div class="legend"><p><b>실제 화면</b> 코디세이 미션을 하면서 찍은 화면입니다.</p><p><b>연습 화면</b> 같은 프로그램을 새로 설치해 찍은 화면입니다. 주황색 표시는 누르거나 볼 곳입니다. 바깥 서비스의 답은 미션 때 받은 값을 넣은 것입니다.</p><p><b>표</b> 화면 사진이 없는 곳은 넣을 값을 표로 적었습니다.</p><p>사진을 누르면 크게 보입니다. 2026년 12월 기준이라 메뉴 이름과 요금은 바뀔 수 있습니다.</p></div>
+<div class="legend"><p><b>실제 화면</b> 서비스 화면을 그대로 찍은 것입니다. 이름, 키, 주소는 지웠습니다. 주황색 표시는 누르거나 볼 곳입니다.</p><p><b>연습 화면</b> 같은 프로그램을 새로 설치해 찍은 화면입니다. 주황색 표시는 누르거나 볼 곳입니다. 바깥 서비스의 답은 미션 때 받은 값을 넣은 것입니다.</p><p><b>표</b> 화면 사진이 없는 곳은 넣을 값을 표로 적었습니다.</p><p>사진을 누르면 크게 보입니다. 2026년 12월 기준이라 메뉴 이름과 요금은 바뀔 수 있습니다.</p></div>
 <section id="s1"><h2><span>1.</span> 시작하기 전에 <time>영상 0:00</time></h2>
 <p>주제 한 줄을 넣으면 인스타그램, 블로그, X 글과 대표 이미지를 만들어 노션에 저장합니다. 글이 기준에 맞는지 검사하고, 맞지 않으면 다시 씁니다.</p>
 <table><caption>준비물과 비용</caption><tr><th scope="row">Docker Desktop</th><td>설치하고 켜 둡니다. 개인 사용 무료</td></tr><tr><th scope="row">n8n</th><td>내 컴퓨터에 설치하면 무료</td></tr><tr><th scope="row">노션</th><td>무료</td></tr><tr><th scope="row">OpenAI API 키</th><td>미리 충전하고 쓴 만큼 차감</td></tr><tr><th scope="row">Gemini API 키</th><td>이미지 생성은 유료. 결제를 등록한 키가 필요합니다.</td></tr></table>
@@ -80,17 +80,32 @@
 <section id="s4"><h2><span>4.</span> OpenAI 키와 Gemini 키 만들기 <time>영상 0:32</time></h2>
 <p>OpenAI API는 ChatGPT 구독과 별개입니다. 미리 충전한 만큼 씁니다.</p>
 <ol class="steps">
-<li><p>OpenAI 플랫폼에 로그인하고 <b>Billing</b>에서 소액을 충전합니다.</p>
+<li><p>OpenAI 플랫폼에 로그인하고 <b>Billing</b>을 엽니다. <b>Buy credits</b>를 눌러 소액을 충전합니다.</p>
 <p><a class="btn" href="https://platform.openai.com/settings/organization/billing" target="_blank" rel="noopener">OpenAI 결제 화면 열기</a></p>
+<figure><a href="../img/svc/openai-bill.webp"><img src="../img/svc/openai-bill.webp" width="765" height="220" loading="lazy" alt="왼쪽 아래 Buy credits"></a><figcaption><b>실제 화면</b> 왼쪽 아래 Buy credits</figcaption></figure>
 </li>
 <li><p>API 키 화면에서 <b>Create new secret key</b>를 누릅니다.</p>
 <p><a class="btn" href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">OpenAI 키 화면 열기</a></p>
+<figure><a href="../img/svc/openai-keys.webp"><img src="../img/svc/openai-keys.webp" width="608" height="60" loading="lazy" alt="오른쪽 위 Create new secret key"></a><figcaption><b>실제 화면</b> 오른쪽 위 Create new secret key</figcaption></figure>
+<table><caption>새 키</caption><tr><th scope="row">Name</th><td>n8n</td></tr><tr><th scope="row">Project</th><td>Default project</td></tr><tr><th scope="row">만료</th><td>쓸 기간</td></tr><tr><th scope="row">Permissions</th><td>All</td></tr></table>
+</li>
+<li><p><b>Create secret key</b>를 누릅니다.</p>
+<figure><a href="../img/svc/openai-new.webp"><img src="../img/svc/openai-new.webp" width="458" height="511" loading="lazy" alt="이름을 적고 Create secret key 누르기"></a><figcaption><b>실제 화면</b> 이름을 적고 Create secret key 누르기</figcaption></figure>
 </li>
 <li><p>나온 키를 바로 복사해 메모장에 붙여 둡니다. <code>sk-</code>로 시작합니다.</p>
 <p class="no"><b>막히면</b> 창을 닫으면 키를 다시 볼 수 없습니다. 잃어버리면 지우고 새로 만듭니다.</p>
 </li>
-<li><p>Gemini 키도 만듭니다. <b>Create API key</b>를 누르고 복사해 메모장에 붙여 둡니다. 결제도 등록합니다.</p>
+<li><p>Gemini 키 화면을 엽니다.</p>
 <p><a class="btn" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Gemini 키 화면 열기</a></p>
+</li>
+<li><p><b>API 키 만들기</b>를 누릅니다. 화면이 영어면 <b>Create API key</b>입니다.</p>
+<figure><a href="../img/svc/key-list.webp"><img src="../img/svc/key-list.webp" width="1200" height="80" loading="lazy" alt="오른쪽 위 API 키 만들기"></a><figcaption><b>실제 화면</b> 오른쪽 위 API 키 만들기</figcaption></figure>
+<table><caption>새 키 만들기</caption><tr><th scope="row">키 이름 지정</th><td>n8n</td></tr><tr><th scope="row">가져온 프로젝트 선택</th><td>기본으로 나온 프로젝트</td></tr></table>
+</li>
+<li><p><b>키 만들기</b>를 누릅니다.</p>
+<figure><a href="../img/svc/key-new.webp"><img src="../img/svc/key-new.webp" width="418" height="249" loading="lazy" alt="이름을 적고 키 만들기 누르기"></a><figcaption><b>실제 화면</b> 이름을 적고 키 만들기 누르기</figcaption></figure>
+</li>
+<li><p>나온 키를 복사해 메모장에 붙여 둡니다. 결제도 등록합니다.</p>
 </li>
 </ol>
 </section>
@@ -101,8 +116,9 @@
 <li><p>이름을 적습니다.</p>
 <div class="copy"><pre tabindex="0">소셜 콘텐츠</pre><button type="button">복사</button></div>
 </li>
-<li><p>열 열네 개를 만듭니다. 열 제목을 누르면 이름과 유형을 바꿀 수 있습니다. 열 이름은 띄어쓰기까지 같아야 합니다. "선택" 유형의 항목은 비워 둡니다. 저장할 때 생깁니다.</p>
+<li><p>열 열네 개를 만듭니다. 마지막 열 오른쪽 <b>+</b>를 누르고 유형을 고른 뒤 이름을 적습니다. 열 제목을 누르면 다시 바꿀 수 있습니다. 열 이름은 띄어쓰기까지 같아야 합니다. "선택" 유형의 항목은 비워 둡니다. 저장할 때 생깁니다.</p>
 <table><caption>열 이름과 유형</caption><tr><th scope="row">제목</th><td>제목 (처음부터 있는 열)</td></tr><tr><th scope="row">주제</th><td>텍스트</td></tr><tr><th scope="row">플랫폼</th><td>선택</td></tr><tr><th scope="row">본문</th><td>텍스트</td></tr><tr><th scope="row">해시태그</th><td>텍스트</td></tr><tr><th scope="row">이미지</th><td>파일과 미디어</td></tr><tr><th scope="row">톤</th><td>선택</td></tr><tr><th scope="row">대상</th><td>텍스트</td></tr><tr><th scope="row">버전</th><td>선택</td></tr><tr><th scope="row">훅 유형</th><td>선택</td></tr><tr><th scope="row">글자 수</th><td>숫자</td></tr><tr><th scope="row">검사 통과</th><td>체크박스</td></tr><tr><th scope="row">실행 ID</th><td>텍스트</td></tr><tr><th scope="row">생성 시각</th><td>생성 일시</td></tr></table>
+<figure><a href="../img/svc/notion-column.webp"><img src="../img/svc/notion-column.webp" width="343" height="405" loading="lazy" alt="+를 누르면 나오는 유형 목록"></a><figcaption><b>실제 화면</b> +를 누르면 나오는 유형 목록</figcaption></figure>
 <div class="copy"><pre tabindex="0">제목</pre><button type="button">복사</button></div>
 <div class="copy"><pre tabindex="0">주제</pre><button type="button">복사</button></div>
 <div class="copy"><pre tabindex="0">플랫폼</pre><button type="button">복사</button></div>
@@ -126,12 +142,18 @@
 <li><p>노션 연결 화면을 엽니다.</p>
 <p><a class="btn" href="https://app.notion.com/developers/connections" target="_blank" rel="noopener">노션 연결 화면 열기</a></p>
 </li>
-<li><p><b>New connection</b>을 누르고 아래처럼 넣은 뒤 <b>Create connection</b>을 누릅니다.</p>
-<table><caption>새 연결</caption><tr><th scope="row">Name</th><td>n8n</td></tr><tr><th scope="row">Authentication method</th><td>API token</td></tr></table>
+<li><p><b>신규 연결</b>을 누릅니다. 화면이 영어면 <b>New connection</b>입니다.</p>
+<figure><a href="../img/svc/notion-list.webp"><img src="../img/svc/notion-list.webp" width="1050" height="212" loading="lazy" alt="개발자 연결 탭의 신규 연결"></a><figcaption><b>실제 화면</b> 개발자 연결 탭의 신규 연결</figcaption></figure>
 </li>
-<li><p><b>Configuration</b> 탭에서 토큰을 복사해 메모장에 붙여 둡니다. <code>ntn_</code>으로 시작합니다.</p>
+<li><p>아래처럼 넣고 <b>연결 생성하기</b>를 누릅니다.</p>
+<table><caption>신규 연결</caption><tr><th scope="row">연결 이름</th><td>n8n</td></tr><tr><th scope="row">개발 워크스페이스</th><td>데이터베이스를 만든 워크스페이스</td></tr><tr><th scope="row">인증 방법</th><td>API 토큰</td></tr></table>
+<figure><a href="../img/svc/notion-new.webp"><img src="../img/svc/notion-new.webp" width="424" height="486" loading="lazy" alt="이름을 적어야 연결 생성하기를 누를 수 있습니다"></a><figcaption><b>실제 화면</b> 이름을 적어야 연결 생성하기를 누를 수 있습니다</figcaption></figure>
 </li>
-<li><p>앞에서 만든 <b>소셜 콘텐츠</b> 페이지로 돌아갑니다. 오른쪽 위 <b>•••</b>, <b>연결</b>을 누르고 <code>n8n</code>을 고릅니다.</p>
+<li><p><b>구성</b> 탭의 <b>API 토큰</b>에서 복사 아이콘을 누르고 메모장에 붙여 둡니다. <code>ntn_</code>으로 시작합니다.</p>
+<figure><a href="../img/svc/notion-token.webp"><img src="../img/svc/notion-token.webp" width="1022" height="220" loading="lazy" alt="API 토큰 오른쪽의 복사 아이콘. 나머지 값은 가렸습니다"></a><figcaption><b>실제 화면</b> API 토큰 오른쪽의 복사 아이콘. 나머지 값은 가렸습니다</figcaption></figure>
+</li>
+<li><p>앞에서 만든 <b>소셜 콘텐츠</b> 페이지로 돌아갑니다. 오른쪽 위 <b>•••</b>, <b>더 보기</b>, <b>연결</b>, <b>연결 추가하기</b>를 차례로 누르고 <code>n8n</code>을 고릅니다.</p>
+<figure><a href="../img/svc/notion-connect.webp"><img src="../img/svc/notion-connect.webp" width="734" height="456" loading="lazy" alt="오른쪽 위에서 시작해 왼쪽으로 메뉴가 열립니다"></a><figcaption><b>실제 화면</b> 오른쪽 위에서 시작해 왼쪽으로 메뉴가 열립니다</figcaption></figure>
 <p class="no"><b>막히면</b> 마지막 단계를 빼면 n8n이 데이터베이스를 찾지 못합니다.</p>
 </li>
 </ol>
@@ -139,9 +161,11 @@
 <section id="s7"><h2><span>7.</span> 데이터 소스 ID 복사 <time>영상 1:25</time></h2>
 <p>데이터 소스 ID는 어느 표에 저장할지 알려 주는 번호입니다.</p>
 <ol class="steps">
-<li><p>데이터베이스 오른쪽 위 <b>설정</b>을 열고 <b>데이터 소스 관리</b>를 누릅니다.</p>
+<li><p>데이터베이스 오른쪽 위 <b>새로 만들기</b> 옆의 설정 아이콘을 열고 <b>데이터 소스 관리</b>를 누릅니다.</p>
+<figure><a href="../img/svc/notion-set.webp"><img src="../img/svc/notion-set.webp" width="237" height="505" loading="lazy" alt="설정 보기 창의 데이터 소스 관리"></a><figcaption><b>실제 화면</b> 설정 보기 창의 데이터 소스 관리</figcaption></figure>
 </li>
 <li><p><code>소셜 콘텐츠</code> 옆 <b>•••</b>를 누르고 <b>데이터 소스 ID 복사</b>를 누릅니다.</p>
+<figure><a href="../img/svc/notion-copyid.webp"><img src="../img/svc/notion-copyid.webp" width="237" height="200" loading="lazy" alt="이름 옆 •••를 누른 모습"></a><figcaption><b>실제 화면</b> 이름 옆 •••를 누른 모습</figcaption></figure>
 </li>
 <li><p>메모장에 "데이터 소스 ID"라고 적고 붙여 둡니다.</p>
 <p class="no"><b>막히면</b> 주소창에 보이는 데이터베이스 번호와 다른 값입니다.</p>

@@ -40,7 +40,7 @@
 <li><a href="#s18"><span>18</span>안 될 때</a></li>
 </ol></details></nav>
 <main>
-<div class="legend"><p><b>실제 화면</b> 코디세이 미션을 하면서 찍은 화면입니다.</p><p><b>연습 화면</b> 같은 프로그램을 새로 설치해 찍은 화면입니다. 주황색 표시는 누르거나 볼 곳입니다. 바깥 서비스의 답은 미션 때 받은 값을 넣은 것입니다.</p><p><b>표</b> 화면 사진이 없는 곳은 넣을 값을 표로 적었습니다.</p><p>사진을 누르면 크게 보입니다. 2026년 12월 기준이라 메뉴 이름과 요금은 바뀔 수 있습니다.</p></div>
+<div class="legend"><p><b>실제 화면</b> 서비스 화면을 그대로 찍은 것입니다. 이름, 키, 주소는 지웠습니다. 주황색 표시는 누르거나 볼 곳입니다.</p><p><b>연습 화면</b> 같은 프로그램을 새로 설치해 찍은 화면입니다. 주황색 표시는 누르거나 볼 곳입니다. 바깥 서비스의 답은 미션 때 받은 값을 넣은 것입니다.</p><p><b>표</b> 화면 사진이 없는 곳은 넣을 값을 표로 적었습니다.</p><p>사진을 누르면 크게 보입니다. 2026년 12월 기준이라 메뉴 이름과 요금은 바뀔 수 있습니다.</p></div>
 <section id="s1"><h2><span>1.</span> 시작하기 전에 <time>영상 0:00</time></h2>
 <p>영수증 정보와 방문 경험을 넣으면 리뷰 초안을 쓰는 AI 도우미를 만듭니다. 리브레챗(LibreChat)은 여러 AI를 한 화면에서 쓰는 무료 공개 프로그램입니다.</p>
 <table><caption>준비물</caption><tr><th scope="row">Docker Desktop</th><td>설치하고 켜 둡니다. 창에 "Engine running"이 보여야 합니다.</td></tr><tr><th scope="row">Git</th><td>설치해 둡니다.</td></tr><tr><th scope="row">구글 계정</th><td>AI를 부르는 키를 만듭니다. 무료로 시작할 수 있습니다.</td></tr><tr><th scope="row">걸리는 시간</th><td>설치까지 20분쯤. 내려받는 속도에 따라 다릅니다.</td></tr></table>
@@ -53,8 +53,12 @@
 <li><p>Google AI Studio를 열고 구글 계정으로 로그인합니다. 처음이면 약관에 동의합니다.</p>
 <p><a class="btn" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio 키 화면 열기</a></p>
 </li>
-<li><p><b>Create API key</b>를 누릅니다.</p>
-<table><caption>키 만들기 화면</caption><tr><th scope="row">Key name</th><td>리뷰 도우미</td></tr><tr><th scope="row">Project</th><td>기본으로 만들어진 프로젝트</td></tr></table>
+<li><p><b>API 키 만들기</b>를 누릅니다. 화면이 영어면 <b>Create API key</b>입니다.</p>
+<figure><a href="../img/svc/key-list.webp"><img src="../img/svc/key-list.webp" width="1200" height="80" loading="lazy" alt="오른쪽 위 API 키 만들기"></a><figcaption><b>실제 화면</b> 오른쪽 위 API 키 만들기</figcaption></figure>
+<table><caption>새 키 만들기</caption><tr><th scope="row">키 이름 지정</th><td>리뷰 도우미</td></tr><tr><th scope="row">가져온 프로젝트 선택</th><td>기본으로 나온 프로젝트</td></tr></table>
+</li>
+<li><p><b>키 만들기</b>를 누릅니다.</p>
+<figure><a href="../img/svc/key-new.webp"><img src="../img/svc/key-new.webp" width="418" height="249" loading="lazy" alt="이름을 적고 키 만들기 누르기"></a><figcaption><b>실제 화면</b> 이름을 적고 키 만들기 누르기</figcaption></figure>
 </li>
 <li><p>만들어진 키를 복사해 메모장에 붙여 둡니다. <code>AIza</code>로 시작합니다. 이미 만들어진 기본 키가 있으면 그것을 복사해도 됩니다.</p>
 <p class="no"><b>막히면</b> 키를 캡처하거나 채팅방에 올리지 않습니다. 새어 나갔으면 같은 화면에서 지우고 새로 만듭니다.</p>
@@ -518,6 +522,7 @@ function callGemini() {
 <li><p>왼쪽 톱니바퀴(<b>프로젝트 설정</b>)를 누르고 맨 아래 <b>스크립트 속성 추가</b>를 누릅니다. 키는 코드에 적지 않고 여기에 넣습니다.</p>
 <table><caption>스크립트 속성</caption><tr><th scope="row">속성</th><td>GEMINI_API_KEY</td></tr><tr><th scope="row">값</th><td>내 Gemini 키</td></tr></table>
 <div class="copy"><pre tabindex="0">GEMINI_API_KEY</pre><button type="button">복사</button></div>
+<figure><a href="../img/svc/gas-prop.webp"><img src="../img/svc/gas-prop.webp" width="612" height="220" loading="lazy" alt="저장한 뒤의 모습. 값은 가렸습니다. 처음에는 버튼 이름이 스크립트 속성 추가입니다"></a><figcaption><b>실제 화면</b> 저장한 뒤의 모습. 값은 가렸습니다. 처음에는 버튼 이름이 스크립트 속성 추가입니다</figcaption></figure>
 </li>
 <li><p>저장하고 편집기로 돌아옵니다. 위쪽에서 함수 <code>callGemini</code>를 고르고 <b>실행</b>을 누릅니다.</p>
 </li>
