@@ -44,7 +44,7 @@
 <li><a href="#s22"><span>22</span>안 될 때</a></li>
 </ol></details></nav>
 <main>
-<div class="legend"><p><b>실제 화면</b> 코디세이 미션을 하면서 찍은 화면입니다.</p><p><b>연습 화면</b> 같은 프로그램을 새로 설치해 찍은 화면입니다. 주황색 표시는 누르거나 볼 곳입니다. 바깥 서비스의 답은 미션 때 받은 값을 넣은 것입니다.</p><p><b>표</b> 화면 사진이 없는 곳은 넣을 값을 표로 적었습니다.</p><p>사진을 누르면 크게 보입니다. 2026년 12월 기준이라 메뉴 이름과 요금은 바뀔 수 있습니다.</p></div>
+<div class="legend"><p><b>실제 화면</b> 서비스 화면을 그대로 찍은 것입니다. 이름, 키, 주소는 지웠습니다. 주황색 표시는 누르거나 볼 곳입니다.</p><p><b>연습 화면</b> 같은 프로그램을 새로 설치해 찍은 화면입니다. 주황색 표시는 누르거나 볼 곳입니다. 바깥 서비스의 답은 미션 때 받은 값을 넣은 것입니다.</p><p><b>표</b> 화면 사진이 없는 곳은 넣을 값을 표로 적었습니다.</p><p>사진을 누르면 크게 보입니다. 2026년 12월 기준이라 메뉴 이름과 요금은 바뀔 수 있습니다.</p></div>
 <section id="s1"><h2><span>1.</span> 시작하기 전에 <time>영상 0:00</time></h2>
 <p>매일 아침 9시에 기술 뉴스를 모아 AI가 세 줄로 요약하고 노션에 저장합니다. n8n은 이런 자동화를 만드는 도구이고 내 컴퓨터에 설치합니다.</p>
 <table><caption>준비물과 비용</caption><tr><th scope="row">Docker Desktop</th><td>설치하고 켜 둡니다. 개인 사용 무료</td></tr><tr><th scope="row">n8n</th><td>내 컴퓨터에 설치하면 무료</td></tr><tr><th scope="row">노션</th><td>무료</td></tr><tr><th scope="row">OpenAI API 키</th><td>미리 충전하고 쓴 만큼 차감</td></tr><tr><th scope="row">슬랙 (선택)</th><td>무료. 오류 알림에 씁니다.</td></tr></table>
@@ -86,8 +86,9 @@
 <li><p>이름을 적습니다.</p>
 <div class="copy"><pre tabindex="0">뉴스 요약</pre><button type="button">복사</button></div>
 </li>
-<li><p>열 여섯 개를 만듭니다. 열 제목을 누르면 이름과 유형을 바꿀 수 있습니다. 열 이름은 띄어쓰기까지 같아야 합니다.</p>
+<li><p>열 여섯 개를 만듭니다. 마지막 열 오른쪽 <b>+</b>를 누르고 유형을 고른 뒤 이름을 적습니다. 열 제목을 누르면 다시 바꿀 수 있습니다. 열 이름은 띄어쓰기까지 같아야 합니다.</p>
 <table><caption>열 이름과 유형</caption><tr><th scope="row">이름</th><td>제목 (처음부터 있는 열)</td></tr><tr><th scope="row">요약</th><td>텍스트</td></tr><tr><th scope="row">원문 링크</th><td>URL</td></tr><tr><th scope="row">발행일시</th><td>날짜</td></tr><tr><th scope="row">감성</th><td>선택</td></tr><tr><th scope="row">썸네일</th><td>파일과 미디어</td></tr></table>
+<figure><a href="../img/svc/notion-column.webp"><img src="../img/svc/notion-column.webp" width="343" height="405" loading="lazy" alt="+를 누르면 나오는 유형 목록"></a><figcaption><b>실제 화면</b> +를 누르면 나오는 유형 목록</figcaption></figure>
 <div class="copy"><pre tabindex="0">이름</pre><button type="button">복사</button></div>
 <div class="copy"><pre tabindex="0">요약</pre><button type="button">복사</button></div>
 <div class="copy"><pre tabindex="0">원문 링크</pre><button type="button">복사</button></div>
@@ -105,12 +106,18 @@
 <li><p>노션 연결 화면을 엽니다.</p>
 <p><a class="btn" href="https://app.notion.com/developers/connections" target="_blank" rel="noopener">노션 연결 화면 열기</a></p>
 </li>
-<li><p><b>New connection</b>을 누르고 아래처럼 넣은 뒤 <b>Create connection</b>을 누릅니다.</p>
-<table><caption>새 연결</caption><tr><th scope="row">Name</th><td>n8n</td></tr><tr><th scope="row">Authentication method</th><td>API token</td></tr></table>
+<li><p><b>신규 연결</b>을 누릅니다. 화면이 영어면 <b>New connection</b>입니다.</p>
+<figure><a href="../img/svc/notion-list.webp"><img src="../img/svc/notion-list.webp" width="1050" height="212" loading="lazy" alt="개발자 연결 탭의 신규 연결"></a><figcaption><b>실제 화면</b> 개발자 연결 탭의 신규 연결</figcaption></figure>
 </li>
-<li><p><b>Configuration</b> 탭에서 토큰을 복사해 메모장에 붙여 둡니다. <code>ntn_</code>으로 시작합니다.</p>
+<li><p>아래처럼 넣고 <b>연결 생성하기</b>를 누릅니다.</p>
+<table><caption>신규 연결</caption><tr><th scope="row">연결 이름</th><td>n8n</td></tr><tr><th scope="row">개발 워크스페이스</th><td>데이터베이스를 만든 워크스페이스</td></tr><tr><th scope="row">인증 방법</th><td>API 토큰</td></tr></table>
+<figure><a href="../img/svc/notion-new.webp"><img src="../img/svc/notion-new.webp" width="424" height="486" loading="lazy" alt="이름을 적어야 연결 생성하기를 누를 수 있습니다"></a><figcaption><b>실제 화면</b> 이름을 적어야 연결 생성하기를 누를 수 있습니다</figcaption></figure>
 </li>
-<li><p>앞에서 만든 <b>뉴스 요약</b> 페이지로 돌아갑니다. 오른쪽 위 <b>•••</b>, <b>연결</b>을 누르고 <code>n8n</code>을 고릅니다.</p>
+<li><p><b>구성</b> 탭의 <b>API 토큰</b>에서 복사 아이콘을 누르고 메모장에 붙여 둡니다. <code>ntn_</code>으로 시작합니다.</p>
+<figure><a href="../img/svc/notion-token.webp"><img src="../img/svc/notion-token.webp" width="1022" height="220" loading="lazy" alt="API 토큰 오른쪽의 복사 아이콘. 나머지 값은 가렸습니다"></a><figcaption><b>실제 화면</b> API 토큰 오른쪽의 복사 아이콘. 나머지 값은 가렸습니다</figcaption></figure>
+</li>
+<li><p>앞에서 만든 <b>뉴스 요약</b> 페이지로 돌아갑니다. 오른쪽 위 <b>•••</b>, <b>더 보기</b>, <b>연결</b>, <b>연결 추가하기</b>를 차례로 누르고 <code>n8n</code>을 고릅니다.</p>
+<figure><a href="../img/svc/notion-connect.webp"><img src="../img/svc/notion-connect.webp" width="734" height="456" loading="lazy" alt="오른쪽 위에서 시작해 왼쪽으로 메뉴가 열립니다"></a><figcaption><b>실제 화면</b> 오른쪽 위에서 시작해 왼쪽으로 메뉴가 열립니다</figcaption></figure>
 <p class="no"><b>막히면</b> 마지막 단계를 빼면 n8n이 데이터베이스를 찾지 못합니다.</p>
 </li>
 </ol>
@@ -118,11 +125,17 @@
 <section id="s6"><h2><span>6.</span> OpenAI 키 만들기 <time>영상 1:53</time></h2>
 <p>OpenAI API는 ChatGPT 구독과 별개입니다. 미리 충전한 만큼 씁니다.</p>
 <ol class="steps">
-<li><p>OpenAI 플랫폼에 로그인하고 <b>Billing</b>에서 소액을 충전합니다.</p>
+<li><p>OpenAI 플랫폼에 로그인하고 <b>Billing</b>을 엽니다. <b>Buy credits</b>를 눌러 소액을 충전합니다.</p>
 <p><a class="btn" href="https://platform.openai.com/settings/organization/billing" target="_blank" rel="noopener">OpenAI 결제 화면 열기</a></p>
+<figure><a href="../img/svc/openai-bill.webp"><img src="../img/svc/openai-bill.webp" width="765" height="220" loading="lazy" alt="왼쪽 아래 Buy credits"></a><figcaption><b>실제 화면</b> 왼쪽 아래 Buy credits</figcaption></figure>
 </li>
 <li><p>API 키 화면에서 <b>Create new secret key</b>를 누릅니다.</p>
 <p><a class="btn" href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">OpenAI 키 화면 열기</a></p>
+<figure><a href="../img/svc/openai-keys.webp"><img src="../img/svc/openai-keys.webp" width="608" height="60" loading="lazy" alt="오른쪽 위 Create new secret key"></a><figcaption><b>실제 화면</b> 오른쪽 위 Create new secret key</figcaption></figure>
+<table><caption>새 키</caption><tr><th scope="row">Name</th><td>n8n</td></tr><tr><th scope="row">Project</th><td>Default project</td></tr><tr><th scope="row">만료</th><td>쓸 기간</td></tr><tr><th scope="row">Permissions</th><td>All</td></tr></table>
+</li>
+<li><p><b>Create secret key</b>를 누릅니다.</p>
+<figure><a href="../img/svc/openai-new.webp"><img src="../img/svc/openai-new.webp" width="458" height="511" loading="lazy" alt="이름을 적고 Create secret key 누르기"></a><figcaption><b>실제 화면</b> 이름을 적고 Create secret key 누르기</figcaption></figure>
 </li>
 <li><p>나온 키를 바로 복사해 메모장에 붙여 둡니다. <code>sk-</code>로 시작합니다.</p>
 <p class="no"><b>막히면</b> 창을 닫으면 키를 다시 볼 수 없습니다. 잃어버리면 지우고 새로 만듭니다.</p>
@@ -132,17 +145,30 @@
 <section id="s7"><h2><span>7.</span> 슬랙 봇 만들기 (선택) <time>영상 2:05</time></h2>
 <p>오류가 나면 슬랙으로 알려 주는 봇입니다. 쓰지 않으면 건너뜁니다.</p>
 <ol class="steps">
-<li><p>슬랙 앱 화면에서 <b>Create New App</b>, <b>From scratch</b>를 누르고 내 워크스페이스를 고릅니다.</p>
+<li><p>슬랙 앱 화면에서 <b>Create New App</b>을 누릅니다.</p>
 <p><a class="btn" href="https://api.slack.com/apps" target="_blank" rel="noopener">슬랙 앱 화면 열기</a></p>
+<figure><a href="../img/svc/slack-apps.webp"><img src="../img/svc/slack-apps.webp" width="840" height="70" loading="lazy" alt="오른쪽 위 Create New App"></a><figcaption><b>실제 화면</b> 오른쪽 위 Create New App</figcaption></figure>
 </li>
-<li><p>왼쪽 <b>OAuth &amp; Permissions</b>에서 <b>Bot Token Scopes</b>를 찾아 세 가지를 더합니다.</p>
+<li><p>From scratch 아래의 <b>Pick features</b>를 고르고 <b>Continue</b>를 누릅니다.</p>
+<figure><a href="../img/svc/slack-pick.webp"><img src="../img/svc/slack-pick.webp" width="556" height="482" loading="lazy" alt="Pick features, Continue"></a><figcaption><b>실제 화면</b> Pick features, Continue</figcaption></figure>
+</li>
+<li><p>앱 이름을 적고 내 워크스페이스를 고른 뒤 <b>Continue</b>를 누릅니다. 이름에는 글자, 숫자, 띄어쓰기, 줄표, 괄호만 쓸 수 있습니다.</p>
+<div class="copy"><pre tabindex="0">News Bot</pre><button type="button">복사</button></div>
+<figure><a href="../img/svc/slack-name.webp"><img src="../img/svc/slack-name.webp" width="524" height="346" loading="lazy" alt="네 단계 중 첫 단계"></a><figcaption><b>실제 화면</b> 네 단계 중 첫 단계</figcaption></figure>
+</li>
+<li><p>남은 단계는 그대로 넘겨 앱을 만듭니다. 권한은 바로 아래에서 넣습니다.</p>
+</li>
+<li><p>왼쪽 <b>OAuth &amp; Permissions</b>에서 <b>봇 토큰 범위</b>(Bot Token Scopes)를 찾습니다. <b>OAuth 범위 추가</b>(Add an OAuth Scope)를 누르고 세 가지를 더합니다.</p>
 <div class="copy"><pre tabindex="0">chat:write</pre><button type="button">복사</button></div>
 <div class="copy"><pre tabindex="0">chat:write.public</pre><button type="button">복사</button></div>
 <div class="copy"><pre tabindex="0">channels:read</pre><button type="button">복사</button></div>
+<figure><a href="../img/svc/slack-scopes.webp"><img src="../img/svc/slack-scopes.webp" width="562" height="409" loading="lazy" alt="세 가지를 더한 모습"></a><figcaption><b>실제 화면</b> 세 가지를 더한 모습</figcaption></figure>
 </li>
 <li><p><b>Install to Workspace</b>를 누르고 허용합니다. 나온 <b>Bot User OAuth Token</b>을 복사합니다. <code>xoxb-</code>로 시작합니다.</p>
+<figure><a href="../img/svc/slack-token.webp"><img src="../img/svc/slack-token.webp" width="562" height="137" loading="lazy" alt="토큰은 가렸습니다. 처음 설치할 때는 버튼 이름이 Install로 시작합니다"></a><figcaption><b>실제 화면</b> 토큰은 가렸습니다. 처음 설치할 때는 버튼 이름이 Install로 시작합니다</figcaption></figure>
 </li>
 <li><p>왼쪽 <b>Basic Information</b>에서 <b>Signing Secret</b>도 복사합니다.</p>
+<figure><a href="../img/svc/slack-secret.webp"><img src="../img/svc/slack-secret.webp" width="563" height="480" loading="lazy" alt="App Credentials의 Signing Secret"></a><figcaption><b>실제 화면</b> App Credentials의 Signing Secret</figcaption></figure>
 </li>
 </ol>
 </section>
@@ -258,7 +284,7 @@
 </li>
 <li><p>아래 조건을 봅니다. 원문 링크가 이번 기사와 같은 줄을 찾습니다. 고치지 않습니다.</p>
 <figure><a href="../img/4-2/dup3.webp"><img src="../img/4-2/dup3.webp" width="1118" height="662" loading="lazy" alt="조건 확인"></a><figcaption><b>연습 화면</b> 조건 확인</figcaption></figure>
-<p class="no"><b>막히면</b> 목록이 비어 있으면 노션 페이지의 <b>•••</b>, <b>연결</b>에 n8n을 더했는지 봅니다.</p>
+<p class="no"><b>막히면</b> 목록이 비어 있으면 노션 페이지의 <b>•••</b>, <b>더 보기</b>, <b>연결</b>에 n8n을 더했는지 봅니다.</p>
 </li>
 </ol>
 </section>
@@ -373,7 +399,7 @@
 </ol>
 </section>
 <section id="s22"><h2><span>22.</span> 안 될 때 <time>영상 7:28</time></h2>
-<table><tr><th scope="row">아침에 안 돌았음</th><td>컴퓨터, Docker, n8n이 켜져 있었는지, Publish를 눌렀는지 봅니다.</td></tr><tr><th scope="row">401 오류</th><td>Bearer와 빈칸이 있는지, 노드에 맞는 키를 골랐는지 봅니다.</td></tr><tr><th scope="row">노션 목록이 비어 있음</th><td>노션 페이지의 •••, 연결에 n8n을 더했는지 봅니다.</td></tr><tr><th scope="row">property does not exist</th><td>노션 열 이름과 유형이 표와 같은지 봅니다.</td></tr><tr><th scope="row">기사가 저장되지 않음</th><td>관심 단어가 든 새 글이 없는 날일 수 있습니다.</td></tr><tr><th scope="row">컴퓨터를 꺼도 돌리고 싶음</th><td>n8n 클라우드 같은 유료 서버에 올립니다.</td></tr></table>
+<table><tr><th scope="row">아침에 안 돌았음</th><td>컴퓨터, Docker, n8n이 켜져 있었는지, Publish를 눌렀는지 봅니다.</td></tr><tr><th scope="row">401 오류</th><td>Bearer와 빈칸이 있는지, 노드에 맞는 키를 골랐는지 봅니다.</td></tr><tr><th scope="row">노션 목록이 비어 있음</th><td>노션 페이지의 •••, 더 보기, 연결에 n8n을 더했는지 봅니다.</td></tr><tr><th scope="row">property does not exist</th><td>노션 열 이름과 유형이 표와 같은지 봅니다.</td></tr><tr><th scope="row">기사가 저장되지 않음</th><td>관심 단어가 든 새 글이 없는 날일 수 있습니다.</td></tr><tr><th scope="row">컴퓨터를 꺼도 돌리고 싶음</th><td>n8n 클라우드 같은 유료 서버에 올립니다.</td></tr></table>
 </section>
 </main>
 </div>
