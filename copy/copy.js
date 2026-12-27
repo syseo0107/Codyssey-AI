@@ -33,3 +33,7 @@ document.addEventListener('click', async (event) => {
     say.textContent = '';
   }, 2000);
 });
+
+// 휴대폰에서는 차례를 접어 둡니다.
+const toc = document.querySelector('nav details');
+if (toc && matchMedia('(max-width: 800px)').matches) toc.open = false;

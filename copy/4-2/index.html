@@ -3,73 +3,377 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>매일 아침 기술 뉴스 요약 복사용 글</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; form-action 'none'; base-uri 'none'">
+<title>매일 아침 기술 뉴스 요약 따라 하기</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="robots" content="noindex">
-<meta name="description" content="매일 아침 기술 뉴스 요약 영상에서 쓰는 명령과 글을 버튼으로 복사하는 페이지">
+<meta name="description" content="매일 아침 기술 뉴스 요약: 화면과 설명을 보고 순서대로 따라 하는 페이지">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://uxdbea.com/Codyssey-AI/copy/4-2/">
-<meta property="og:title" content="매일 아침 기술 뉴스 요약 복사용 글">
-<meta property="og:description" content="매일 아침 기술 뉴스 요약 영상에서 쓰는 명령과 글을 버튼으로 복사하는 페이지">
+<meta property="og:title" content="매일 아침 기술 뉴스 요약 따라 하기">
+<meta property="og:description" content="매일 아침 기술 뉴스 요약: 화면과 설명을 보고 순서대로 따라 하는 페이지">
 <link rel="canonical" href="https://uxdbea.com/Codyssey-AI/copy/4-2/">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body style="--c:#B93C08">
-<header><div class="in"><a class="home" href="../">영상 목록</a><h1>매일 아침 기술 뉴스 요약</h1><p>영상에 나오는 순서대로 모았습니다. 복사 버튼을 누르고 그대로 붙여 넣으세요.</p></div></header>
+<header><div class="in"><a class="home" href="../">영상 목록</a><h1>매일 아침 기술 뉴스 요약</h1><p>위에서부터 순서대로 합니다. 검은 칸의 글은 복사 버튼으로 복사합니다. 색칠된 글자는 내 것으로 바꿉니다.</p></div></header>
 <div class="in page">
-<nav aria-label="차례"><ol>
-<li><a href="#s1"><time>0:36</time>n8n 설치</a></li>
-<li><a href="#s2"><time>1:14</time>노션 열 이름</a></li>
-<li><a href="#s3"><time>2:05</time>슬랙 봇 권한</a></li>
-<li><a href="#s4"><time>2:29</time>n8n 키 등록 (Header Auth)</a></li>
-<li><a href="#s5"><time>3:04</time>완성된 파일 받기</a></li>
-<li><a href="#s6"><time>3:49</time>뉴스 주소</a></li>
-<li><a href="#s7"><time>4:40</time>AI 요약 노드</a></li>
-</ol></nav>
+<nav aria-label="차례"><details open><summary>차례</summary><ol>
+<li><a href="#s1"><span>1</span>시작하기 전에</a></li>
+<li><a href="#s2"><span>2</span>n8n 설치</a></li>
+<li><a href="#s3"><span>3</span>n8n 계정 만들기</a></li>
+<li><a href="#s4"><span>4</span>노션 데이터베이스 만들기</a></li>
+<li><a href="#s5"><span>5</span>노션 연결 만들기</a></li>
+<li><a href="#s6"><span>6</span>OpenAI 키 만들기</a></li>
+<li><a href="#s7"><span>7</span>슬랙 봇 만들기 (선택)</a></li>
+<li><a href="#s8"><span>8</span>n8n에 OpenAI 키 넣기</a></li>
+<li><a href="#s9"><span>9</span>n8n에 노션과 슬랙 넣기</a></li>
+<li><a href="#s10"><span>10</span>완성된 파일 불러오기</a></li>
+<li><a href="#s11"><span>11</span>흐름 보기</a></li>
+<li><a href="#s12"><span>12</span>시간과 뉴스 주소</a></li>
+<li><a href="#s13"><span>13</span>관심 주제 고르기</a></li>
+<li><a href="#s14"><span>14</span>중복 확인 노드</a></li>
+<li><a href="#s15"><span>15</span>AI 요약 노드</a></li>
+<li><a href="#s16"><span>16</span>노션 저장 노드</a></li>
+<li><a href="#s17"><span>17</span>슬랙과 썸네일</a></li>
+<li><a href="#s18"><span>18</span>처음 실행하기</a></li>
+<li><a href="#s19"><span>19</span>한 번 더 실행하기</a></li>
+<li><a href="#s20"><span>20</span>오류 알림 시험 (선택)</a></li>
+<li><a href="#s21"><span>21</span>매일 돌게 켜기</a></li>
+<li><a href="#s22"><span>22</span>안 될 때</a></li>
+</ol></details></nav>
 <main>
-<section id="s1"><h2>n8n 설치 <time>영상 0:36</time></h2>
-<p>Docker Desktop을 켠 뒤 터미널에 한 줄씩 넣습니다.</p>
-<div class="copy"><pre tabindex="0">docker volume create n8n_data</pre><button type="button">복사</button></div>
-<div class="copy"><pre tabindex="0">docker run -it --rm --name n8n -p 5678:5678 -e GENERIC_TIMEZONE="Asia/Seoul" -e TZ="Asia/Seoul" -e N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true -v n8n_data:/home/node/.n8n n8nio/n8n</pre><button type="button">복사</button></div>
-<p>실행한 뒤 브라우저에서 여는 주소</p>
-<div class="copy"><pre tabindex="0">http://localhost:5678</pre><button type="button">복사</button></div>
+<div class="legend"><p><b>실제 화면</b> 코디세이 미션을 하면서 찍은 화면입니다.</p><p><b>연습 화면</b> 같은 프로그램을 새로 설치해 찍은 화면입니다. 주황색 표시는 누르거나 볼 곳입니다. 바깥 서비스의 답은 미션 때 받은 값을 넣은 것입니다.</p><p><b>표</b> 화면 사진이 없는 곳은 넣을 값을 표로 적었습니다.</p><p>사진을 누르면 크게 보입니다. 2026년 12월 기준이라 메뉴 이름과 요금은 바뀔 수 있습니다.</p></div>
+<section id="s1"><h2><span>1.</span> 시작하기 전에 <time>영상 0:00</time></h2>
+<p>매일 아침 9시에 기술 뉴스를 모아 AI가 세 줄로 요약하고 노션에 저장합니다. n8n은 이런 자동화를 만드는 도구이고 내 컴퓨터에 설치합니다.</p>
+<table><caption>준비물과 비용</caption><tr><th scope="row">Docker Desktop</th><td>설치하고 켜 둡니다. 개인 사용 무료</td></tr><tr><th scope="row">n8n</th><td>내 컴퓨터에 설치하면 무료</td></tr><tr><th scope="row">노션</th><td>무료</td></tr><tr><th scope="row">OpenAI API 키</th><td>미리 충전하고 쓴 만큼 차감</td></tr><tr><th scope="row">슬랙 (선택)</th><td>무료. 오류 알림에 씁니다.</td></tr></table>
+<p><a class="btn" href="../docker/">Docker 설치 페이지</a></p>
+<p>코디세이 학습자는 받은 키를 OpenAI 키 대신 쓰고, 워크플로우 파일에 적힌 주소와 모델을 바꾸지 않습니다.</p>
+<p class="no"><b>막히면</b> 내 컴퓨터에 설치하므로 아침 9시에 컴퓨터, Docker, n8n이 켜져 있어야 합니다.</p>
 </section>
-<section id="s2"><h2>노션 열 이름 <time>영상 1:14</time></h2>
-<p>이름과 종류가 똑같아야 합니다. 이름은 제목, 요약은 텍스트, 원문 링크는 URL, 발행일시는 날짜, 감성은 선택, 썸네일은 파일과 미디어입니다.</p>
+<section id="s2"><h2><span>2.</span> n8n 설치 <time>영상 0:36</time></h2>
+<ol class="steps">
+<li><p>Docker Desktop을 켭니다. 터미널을 엽니다. 윈도우는 시작 메뉴에서 <code>PowerShell</code>, 맥은 <code>터미널</code>을 찾습니다.</p>
+</li>
+<li><p>자료를 보관할 공간을 만듭니다. 복사해 붙여 넣고 Enter를 누릅니다.</p>
+<div class="copy"><pre tabindex="0">docker volume create n8n_data</pre><button type="button">복사</button></div>
+</li>
+<li><p>n8n을 실행합니다. 한 줄 전체를 복사합니다. 시간대는 서울로 적혀 있습니다.</p>
+<div class="copy"><pre tabindex="0">docker run -it --rm --name n8n -p 5678:5678 -e GENERIC_TIMEZONE="Asia/Seoul" -e TZ="Asia/Seoul" -e N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true -v n8n_data:/home/node/.n8n n8nio/n8n</pre><button type="button">복사</button></div>
+<p class="ok"><b>확인</b> <code>Editor is now accessible</code>이 나오면 됩니다.</p>
+<p class="no"><b>막히면</b> 이 터미널 창을 닫으면 n8n이 꺼집니다. 끌 때는 <b>Ctrl + C</b>, 다시 켤 때는 실행 명령을 다시 넣습니다. 저장한 내용은 남습니다.</p>
+</li>
+</ol>
+</section>
+<section id="s3"><h2><span>3.</span> n8n 계정 만들기 <time>영상 0:59</time></h2>
+<ol class="steps">
+<li><p>브라우저 주소창에 넣습니다.</p>
+<div class="copy"><pre tabindex="0">http://localhost:5678</pre><button type="button">복사</button></div>
+</li>
+<li><p>이메일, 이름, 성, 비밀번호를 적습니다. 비밀번호는 8자 이상이고 숫자와 영어 대문자가 하나씩 있어야 합니다.</p>
+<figure><a href="../img/n8n/owner.webp"><img src="../img/n8n/owner.webp" width="1118" height="662" loading="lazy" alt="처음 한 번만 나오는 계정 만들기 화면"></a><figcaption><b>연습 화면</b> 처음 한 번만 나오는 계정 만들기 화면</figcaption></figure>
+</li>
+<li><p><b>Next</b>를 누릅니다. 이어지는 설문은 건너뛰어도 됩니다.</p>
+<figure><a href="../img/n8n/owner-next.webp"><img src="../img/n8n/owner-next.webp" width="1118" height="662" loading="lazy" alt="Next 누르기"></a><figcaption><b>연습 화면</b> Next 누르기</figcaption></figure>
+</li>
+</ol>
+</section>
+<section id="s4"><h2><span>4.</span> 노션 데이터베이스 만들기 <time>영상 1:14</time></h2>
+<ol class="steps">
+<li><p>노션에서 새 페이지를 만들고 <b>데이터베이스</b>(표)를 고릅니다.</p>
+</li>
+<li><p>이름을 적습니다.</p>
+<div class="copy"><pre tabindex="0">뉴스 요약</pre><button type="button">복사</button></div>
+</li>
+<li><p>열 여섯 개를 만듭니다. 열 제목을 누르면 이름과 유형을 바꿀 수 있습니다. 열 이름은 띄어쓰기까지 같아야 합니다.</p>
+<table><caption>열 이름과 유형</caption><tr><th scope="row">이름</th><td>제목 (처음부터 있는 열)</td></tr><tr><th scope="row">요약</th><td>텍스트</td></tr><tr><th scope="row">원문 링크</th><td>URL</td></tr><tr><th scope="row">발행일시</th><td>날짜</td></tr><tr><th scope="row">감성</th><td>선택</td></tr><tr><th scope="row">썸네일</th><td>파일과 미디어</td></tr></table>
 <div class="copy"><pre tabindex="0">이름</pre><button type="button">복사</button></div>
 <div class="copy"><pre tabindex="0">요약</pre><button type="button">복사</button></div>
 <div class="copy"><pre tabindex="0">원문 링크</pre><button type="button">복사</button></div>
 <div class="copy"><pre tabindex="0">발행일시</pre><button type="button">복사</button></div>
 <div class="copy"><pre tabindex="0">감성</pre><button type="button">복사</button></div>
 <div class="copy"><pre tabindex="0">썸네일</pre><button type="button">복사</button></div>
+</li>
+<li><p>처음부터 있던 빈 줄은 지웁니다.</p>
+</li>
+</ol>
 </section>
-<section id="s3"><h2>슬랙 봇 권한 <time>영상 2:05</time></h2>
+<section id="s5"><h2><span>5.</span> 노션 연결 만들기 <time>영상 1:33</time></h2>
+<p>n8n이 노션에 글을 쓰려면 연결이 필요합니다. 토큰은 연결의 비밀번호입니다.</p>
+<ol class="steps">
+<li><p>노션 연결 화면을 엽니다.</p>
+<p><a class="btn" href="https://app.notion.com/developers/connections" target="_blank" rel="noopener">노션 연결 화면 열기</a></p>
+</li>
+<li><p><b>New connection</b>을 누르고 아래처럼 넣은 뒤 <b>Create connection</b>을 누릅니다.</p>
+<table><caption>새 연결</caption><tr><th scope="row">Name</th><td>n8n</td></tr><tr><th scope="row">Authentication method</th><td>API token</td></tr></table>
+</li>
+<li><p><b>Configuration</b> 탭에서 토큰을 복사해 메모장에 붙여 둡니다. <code>ntn_</code>으로 시작합니다.</p>
+</li>
+<li><p>앞에서 만든 <b>뉴스 요약</b> 페이지로 돌아갑니다. 오른쪽 위 <b>•••</b>, <b>연결</b>을 누르고 <code>n8n</code>을 고릅니다.</p>
+<p class="no"><b>막히면</b> 마지막 단계를 빼면 n8n이 데이터베이스를 찾지 못합니다.</p>
+</li>
+</ol>
+</section>
+<section id="s6"><h2><span>6.</span> OpenAI 키 만들기 <time>영상 1:53</time></h2>
+<p>OpenAI API는 ChatGPT 구독과 별개입니다. 미리 충전한 만큼 씁니다.</p>
+<ol class="steps">
+<li><p>OpenAI 플랫폼에 로그인하고 <b>Billing</b>에서 소액을 충전합니다.</p>
+<p><a class="btn" href="https://platform.openai.com/settings/organization/billing" target="_blank" rel="noopener">OpenAI 결제 화면 열기</a></p>
+</li>
+<li><p>API 키 화면에서 <b>Create new secret key</b>를 누릅니다.</p>
+<p><a class="btn" href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">OpenAI 키 화면 열기</a></p>
+</li>
+<li><p>나온 키를 바로 복사해 메모장에 붙여 둡니다. <code>sk-</code>로 시작합니다.</p>
+<p class="no"><b>막히면</b> 창을 닫으면 키를 다시 볼 수 없습니다. 잃어버리면 지우고 새로 만듭니다.</p>
+</li>
+</ol>
+</section>
+<section id="s7"><h2><span>7.</span> 슬랙 봇 만들기 (선택) <time>영상 2:05</time></h2>
+<p>오류가 나면 슬랙으로 알려 주는 봇입니다. 쓰지 않으면 건너뜁니다.</p>
+<ol class="steps">
+<li><p>슬랙 앱 화면에서 <b>Create New App</b>, <b>From scratch</b>를 누르고 내 워크스페이스를 고릅니다.</p>
+<p><a class="btn" href="https://api.slack.com/apps" target="_blank" rel="noopener">슬랙 앱 화면 열기</a></p>
+</li>
+<li><p>왼쪽 <b>OAuth &amp; Permissions</b>에서 <b>Bot Token Scopes</b>를 찾아 세 가지를 더합니다.</p>
 <div class="copy"><pre tabindex="0">chat:write</pre><button type="button">복사</button></div>
 <div class="copy"><pre tabindex="0">chat:write.public</pre><button type="button">복사</button></div>
 <div class="copy"><pre tabindex="0">channels:read</pre><button type="button">복사</button></div>
+</li>
+<li><p><b>Install to Workspace</b>를 누르고 허용합니다. 나온 <b>Bot User OAuth Token</b>을 복사합니다. <code>xoxb-</code>로 시작합니다.</p>
+</li>
+<li><p>왼쪽 <b>Basic Information</b>에서 <b>Signing Secret</b>도 복사합니다.</p>
+</li>
+</ol>
 </section>
-<section id="s4"><h2>n8n 키 등록 (Header Auth) <time>영상 2:29</time></h2>
-<p>OpenAI 키의 Name</p>
+<section id="s8"><h2><span>8.</span> n8n에 OpenAI 키 넣기 <time>영상 2:29</time></h2>
+<p>n8n에서는 키를 Credential이라는 이름으로 따로 저장합니다.</p>
+<ol class="steps">
+<li><p>n8n 홈에서 <b>Credentials</b> 탭을 누르고 <b>Create credential</b>을 누릅니다.</p>
+<figure><a href="../img/n8n/cred.webp"><img src="../img/n8n/cred.webp" width="1118" height="662" loading="lazy" alt="오른쪽 위 Create credential"></a><figcaption><b>연습 화면</b> 오른쪽 위 Create credential</figcaption></figure>
+</li>
+<li><p>검색창에 <code>Header Auth</code>를 적고 나온 것을 고릅니다.</p>
+<figure><a href="../img/n8n/header-pick.webp"><img src="../img/n8n/header-pick.webp" width="1118" height="662" loading="lazy" alt="Header Auth 고르기"></a><figcaption><b>연습 화면</b> Header Auth 고르기</figcaption></figure>
+</li>
+<li><p><b>Name</b> 칸에 넣습니다.</p>
 <div class="copy"><pre tabindex="0">Authorization</pre><button type="button">복사</button></div>
-<p>OpenAI 키의 Value. Bearer 뒤에 한 칸 띄웁니다.</p>
-<div class="copy"><pre tabindex="0">Bearer <mark>내키</mark></pre><button type="button">복사</button></div>
-<p>Gemini 키의 Name (선택). Value에는 키만 넣습니다.</p>
-<div class="copy"><pre tabindex="0">x-goog-api-key</pre><button type="button">복사</button></div>
+<figure><a href="../img/n8n/auth-name.webp"><img src="../img/n8n/auth-name.webp" width="1118" height="662" loading="lazy" alt="Name 칸"></a><figcaption><b>연습 화면</b> Name 칸</figcaption></figure>
+</li>
+<li><p><b>Value</b> 칸에 넣습니다. <code>Bearer</code> 뒤에 빈칸 하나를 두고 색칠된 곳을 OpenAI 키로 바꿉니다.</p>
+<div class="copy"><pre tabindex="0">Bearer <mark>sk-내키</mark></pre><button type="button">복사</button></div>
+<figure><a href="../img/n8n/auth-value.webp"><img src="../img/n8n/auth-value.webp" width="1118" height="662" loading="lazy" alt="Value 칸"></a><figcaption><b>연습 화면</b> Value 칸</figcaption></figure>
+<p class="no"><b>막히면</b> 빈칸이 빠지면 401 오류가 납니다.</p>
+</li>
+<li><p>왼쪽 위 이름을 눌러 바꿉니다.</p>
+<div class="copy"><pre tabindex="0">OpenAI 키</pre><button type="button">복사</button></div>
+<figure><a href="../img/n8n/auth-title.webp"><img src="../img/n8n/auth-title.webp" width="1118" height="662" loading="lazy" alt="이름 바꾸기"></a><figcaption><b>연습 화면</b> 이름 바꾸기</figcaption></figure>
+</li>
+<li><p><b>Save</b>를 누릅니다.</p>
+<figure><a href="../img/n8n/auth-save.webp"><img src="../img/n8n/auth-save.webp" width="1118" height="662" loading="lazy" alt="저장"></a><figcaption><b>연습 화면</b> 저장</figcaption></figure>
+</li>
+</ol>
 </section>
-<section id="s5"><h2>완성된 파일 받기 <time>영상 3:04</time></h2>
-<p><a class="btn" href="https://github.com/syseo0107/Codyssey-AI/tree/main/4-2" target="_blank" rel="noopener">저장소 4-2 폴더 열기</a></p>
-<p>&quot;워크플로우내보내기.json&quot;을 내려받습니다.</p>
+<section id="s9"><h2><span>9.</span> n8n에 노션과 슬랙 넣기 <time>영상 2:49</time></h2>
+<ol class="steps">
+<li><p><b>Create credential</b>을 누르고 <code>Notion API</code>를 고릅니다.</p>
+</li>
+<li><p>노션 토큰을 넣고 이름을 <code>Notion 연결</code>로 바꾼 뒤 <b>Save</b>를 누릅니다. 여기에는 Bearer를 붙이지 않습니다.</p>
+<figure><a href="../img/4-2/cred-notion.webp"><img src="../img/4-2/cred-notion.webp" width="1118" height="662" loading="lazy" alt="노션 토큰 넣기"></a><figcaption><b>연습 화면</b> 노션 토큰 넣기</figcaption></figure>
+</li>
+<li><p>슬랙을 쓰면 <code>Slack API</code>를 고릅니다. <b>Access Token</b>에 <code>xoxb-</code> 토큰을 넣습니다.</p>
+<figure><a href="../img/4-2/cred-slack.webp"><img src="../img/4-2/cred-slack.webp" width="1118" height="662" loading="lazy" alt="봇 토큰 넣기"></a><figcaption><b>연습 화면</b> 봇 토큰 넣기</figcaption></figure>
+</li>
+<li><p><b>Signature Secret</b>에 Signing Secret을 넣고 <b>Save</b>를 누릅니다.</p>
+<figure><a href="../img/4-2/cred-slack2.webp"><img src="../img/4-2/cred-slack2.webp" width="1118" height="662" loading="lazy" alt="Signing Secret 넣기"></a><figcaption><b>연습 화면</b> Signing Secret 넣기</figcaption></figure>
+<p class="ok"><b>확인</b> "Credential successfully created"가 나오면 됩니다.</p>
+</li>
+</ol>
 </section>
-<section id="s6"><h2>뉴스 주소 <time>영상 3:49</time></h2>
+<section id="s10"><h2><span>10.</span> 완성된 파일 불러오기 <time>영상 3:04</time></h2>
+<p>노드(네모 하나하나)가 이어진 완성 파일을 씁니다. 키는 들어 있지 않습니다.</p>
+<ol class="steps">
+<li><p>파일을 내려받습니다.</p>
+<p><a class="btn" href="../../4-2/워크플로우내보내기.json" download>워크플로우 파일 내려받기</a></p>
+</li>
+<li><p>n8n 홈에서 <b>+</b>를 누르고 새 워크플로우를 만듭니다.</p>
+</li>
+<li><p>이름 옆 <b>•••</b>를 누릅니다.</p>
+<figure><a href="../img/n8n/menu.webp"><img src="../img/n8n/menu.webp" width="1118" height="662" loading="lazy" alt="이름 옆 점 세 개"></a><figcaption><b>연습 화면</b> 이름 옆 점 세 개</figcaption></figure>
+</li>
+<li><p><b>Import JSON</b>을 누르고 내려받은 파일을 고릅니다.</p>
+<figure><a href="../img/n8n/import.webp"><img src="../img/n8n/import.webp" width="1118" height="662" loading="lazy" alt="Import JSON"></a><figcaption><b>연습 화면</b> Import JSON</figcaption></figure>
+</li>
+<li><p>AI 도구를 연결하겠냐는 창이 나오면 <b>Skip</b>을 누릅니다.</p>
+<figure><a href="../img/n8n/skip.webp"><img src="../img/n8n/skip.webp" width="1118" height="662" loading="lazy" alt="Skip 누르기"></a><figcaption><b>연습 화면</b> Skip 누르기</figcaption></figure>
+<figure><a href="../img/4-2/imported.webp"><img src="../img/4-2/imported.webp" width="1118" height="662" loading="lazy" alt="불러온 모습"></a><figcaption><b>연습 화면</b> 불러온 모습</figcaption></figure>
+<p>빨간 세모는 아직 내 키를 고르지 않았다는 표시입니다. 아래에서 하나씩 없앱니다.</p>
+</li>
+</ol>
+</section>
+<section id="s11"><h2><span>11.</span> 흐름 보기 <time>영상 3:32</time></h2>
+<ol class="steps">
+<li><p>앞쪽은 시간이 되면 뉴스를 모으고, 고르고, 이미 저장한 기사인지 확인합니다.</p>
+<figure><a href="../img/4-2/flow1.webp"><img src="../img/4-2/flow1.webp" width="1118" height="662" loading="lazy" alt="모으고 고르는 부분"></a><figcaption><b>연습 화면</b> 모으고 고르는 부분</figcaption></figure>
+</li>
+<li><p>뒤쪽은 AI가 요약하고 노션에 저장합니다.</p>
+<figure><a href="../img/4-2/flow2.webp"><img src="../img/4-2/flow2.webp" width="1118" height="662" loading="lazy" alt="요약하고 저장하는 부분"></a><figcaption><b>연습 화면</b> 요약하고 저장하는 부분</figcaption></figure>
+</li>
+<li><p>아랫줄은 썸네일을 만듭니다. 쓰지 않아도 됩니다.</p>
+<figure><a href="../img/4-2/flow3.webp"><img src="../img/4-2/flow3.webp" width="1118" height="662" loading="lazy" alt="썸네일 부분"></a><figcaption><b>연습 화면</b> 썸네일 부분</figcaption></figure>
+</li>
+<li><p>맨 아래는 오류를 슬랙으로 알립니다.</p>
+<figure><a href="../img/4-2/flow4.webp"><img src="../img/4-2/flow4.webp" width="1118" height="662" loading="lazy" alt="오류 알림 부분"></a><figcaption><b>연습 화면</b> 오류 알림 부분</figcaption></figure>
+</li>
+</ol>
+</section>
+<section id="s12"><h2><span>12.</span> 시간과 뉴스 주소 <time>영상 3:49</time></h2>
+<p>노드를 두 번 누르면 설정이 열립니다. 닫을 때는 오른쪽 위 <b>X</b>를 누릅니다.</p>
+<ol class="steps">
+<li><p><b>매일 09:00 실행</b>을 엽니다. 다른 시각을 원하면 <b>Trigger at Hour</b>를 바꿉니다.</p>
+<figure><a href="../img/4-2/time.webp"><img src="../img/4-2/time.webp" width="1118" height="662" loading="lazy" alt="매일 오전 9시"></a><figcaption><b>연습 화면</b> 매일 오전 9시</figcaption></figure>
+</li>
+<li><p><b>RSS 수집</b>을 엽니다. RSS는 새 글 목록을 내주는 주소입니다. 긱뉴스 주소가 들어 있습니다.</p>
 <div class="copy"><pre tabindex="0">https://news.hada.io/rss/news</pre><button type="button">복사</button></div>
+<figure><a href="../img/4-2/rss.webp"><img src="../img/4-2/rss.webp" width="1118" height="662" loading="lazy" alt="뉴스 주소"></a><figcaption><b>연습 화면</b> 뉴스 주소</figcaption></figure>
+</li>
+</ol>
 </section>
-<section id="s7"><h2>AI 요약 노드 <time>영상 4:40</time></h2>
-<p>URL</p>
+<section id="s13"><h2><span>13.</span> 관심 주제 고르기 <time>영상 4:06</time></h2>
+<p>제목이나 본문에 일곱 단어 가운데 하나라도 있으면 통과합니다. AI, 인공지능, LLM, GPT, Claude, 에이전트, 생성형입니다.</p>
+<ol class="steps">
+<li><p><b>주제 필터</b>를 엽니다. 관심사가 다르면 단어 칸만 바꿉니다.</p>
+<figure><a href="../img/4-2/word.webp"><img src="../img/4-2/word.webp" width="1118" height="662" loading="lazy" alt="단어 칸"></a><figcaption><b>연습 화면</b> 단어 칸</figcaption></figure>
+<p><code>\bAI\b</code>는 단어 AI만 찾는 표시입니다. main 속의 ai는 걸리지 않습니다.</p>
+<p>통과한 기사 가운데 최신 한 건만 저장합니다.</p>
+</li>
+</ol>
+</section>
+<section id="s14"><h2><span>14.</span> 중복 확인 노드 <time>영상 4:25</time></h2>
+<ol class="steps">
+<li><p><b>노션 중복 조회</b>를 엽니다. <b>Credential</b>에서 <code>Notion 연결</code>을 고릅니다.</p>
+<figure><a href="../img/4-2/dup1.webp"><img src="../img/4-2/dup1.webp" width="1118" height="662" loading="lazy" alt="내 연결 고르기"></a><figcaption><b>연습 화면</b> 내 연결 고르기</figcaption></figure>
+</li>
+<li><p><b>Database</b>를 <b>From list</b>로 두고 <code>뉴스 요약</code>을 고릅니다.</p>
+<figure><a href="../img/4-2/dup2.webp"><img src="../img/4-2/dup2.webp" width="1118" height="662" loading="lazy" alt="내 데이터베이스 고르기"></a><figcaption><b>연습 화면</b> 내 데이터베이스 고르기</figcaption></figure>
+</li>
+<li><p>아래 조건을 봅니다. 원문 링크가 이번 기사와 같은 줄을 찾습니다. 고치지 않습니다.</p>
+<figure><a href="../img/4-2/dup3.webp"><img src="../img/4-2/dup3.webp" width="1118" height="662" loading="lazy" alt="조건 확인"></a><figcaption><b>연습 화면</b> 조건 확인</figcaption></figure>
+<p class="no"><b>막히면</b> 목록이 비어 있으면 노션 페이지의 <b>•••</b>, <b>연결</b>에 n8n을 더했는지 봅니다.</p>
+</li>
+</ol>
+</section>
+<section id="s15"><h2><span>15.</span> AI 요약 노드 <time>영상 4:40</time></h2>
+<ol class="steps">
+<li><p><b>AI 요약</b>을 엽니다. <b>URL</b>을 바꿉니다.</p>
 <div class="copy"><pre tabindex="0">https://api.openai.com/v1/chat/completions</pre><button type="button">복사</button></div>
-<p>모델. 파일의 gpt-5-mini 대신 넣습니다.</p>
+<figure><a href="../img/4-2/url.webp"><img src="../img/4-2/url.webp" width="1118" height="662" loading="lazy" alt="URL 칸"></a><figcaption><b>연습 화면</b> URL 칸</figcaption></figure>
+</li>
+<li><p>아래 <b>Header Auth</b> 칸을 누릅니다. 다른 키가 골라져 있을 수 있습니다.</p>
+<figure><a href="../img/4-2/key1.webp"><img src="../img/4-2/key1.webp" width="1118" height="662" loading="lazy" alt="Header Auth 칸"></a><figcaption><b>연습 화면</b> Header Auth 칸</figcaption></figure>
+</li>
+<li><p><code>OpenAI 키</code>를 고릅니다.</p>
+<figure><a href="../img/4-2/key2.webp"><img src="../img/4-2/key2.webp" width="1118" height="662" loading="lazy" alt="OpenAI 키 고르기"></a><figcaption><b>연습 화면</b> OpenAI 키 고르기</figcaption></figure>
+</li>
+<li><p>더 내려가 <b>JSON</b> 칸에서 <code>gpt-5-mini</code>를 찾아 아래 이름으로 바꿉니다. 작은따옴표는 남깁니다.</p>
 <div class="copy"><pre tabindex="0">gpt-5.4-mini</pre><button type="button">복사</button></div>
+<figure><a href="../img/4-2/model.webp"><img src="../img/4-2/model.webp" width="1118" height="280" loading="lazy" alt="모델 이름"></a><figcaption><b>연습 화면</b> 모델 이름</figcaption></figure>
+<p><code>gpt-5-mini</code>는 OpenAI에서 제공이 끝났습니다. 그 뒤에 이어지는 글이 요약 지침입니다. 말투나 줄 수는 여기서 바꿉니다.</p>
+</li>
+<li><p><b>Settings</b> 탭을 봅니다. 실패하면 5초 쉬고 세 번까지 시도합니다. 고치지 않습니다.</p>
+<figure><a href="../img/4-2/retry.webp"><img src="../img/4-2/retry.webp" width="1118" height="662" loading="lazy" alt="다시 시도하는 설정"></a><figcaption><b>연습 화면</b> 다시 시도하는 설정</figcaption></figure>
+</li>
+<li><p><b>On Error</b>가 <b>Continue (using error output)</b>인지 봅니다. 실패하면 오류 알림 쪽으로 보냅니다.</p>
+<figure><a href="../img/4-2/onerror.webp"><img src="../img/4-2/onerror.webp" width="1118" height="662" loading="lazy" alt="오류 설정"></a><figcaption><b>연습 화면</b> 오류 설정</figcaption></figure>
+</li>
+</ol>
+</section>
+<section id="s16"><h2><span>16.</span> 노션 저장 노드 <time>영상 5:37</time></h2>
+<ol class="steps">
+<li><p><b>노션 저장</b>을 엽니다. <b>Credential</b>에서 <code>Notion 연결</code>을 고릅니다.</p>
+</li>
+<li><p><b>Database</b> 칸을 누릅니다.</p>
+<figure><a href="../img/4-2/save1.webp"><img src="../img/4-2/save1.webp" width="1118" height="662" loading="lazy" alt="Database 칸"></a><figcaption><b>연습 화면</b> Database 칸</figcaption></figure>
+</li>
+<li><p><code>뉴스 요약</code>을 고릅니다.</p>
+<figure><a href="../img/4-2/save2.webp"><img src="../img/4-2/save2.webp" width="1118" height="662" loading="lazy" alt="뉴스 요약 고르기"></a><figcaption><b>연습 화면</b> 뉴스 요약 고르기</figcaption></figure>
+</li>
+<li><p>아래로 내려 열 이름이 보이는지 봅니다. 요약, 원문 링크, 발행일시 등이 있습니다.</p>
+<figure><a href="../img/4-2/save4.webp"><img src="../img/4-2/save4.webp" width="1118" height="662" loading="lazy" alt="열 이름 확인"></a><figcaption><b>연습 화면</b> 열 이름 확인</figcaption></figure>
+<p class="no"><b>막히면</b> 열 이름이 비어 있거나 오류 표시가 남으면 노드를 닫았다가 다시 엽니다.</p>
+</li>
+</ol>
+</section>
+<section id="s17"><h2><span>17.</span> 슬랙과 썸네일 <time>영상 5:55</time></h2>
+<ol class="steps">
+<li><p>슬랙을 쓰면 <b>슬랙 알림</b>을 열고 <code>Slack 봇</code>을 고릅니다.</p>
+<figure><a href="../img/4-2/slack1.webp"><img src="../img/4-2/slack1.webp" width="1118" height="662" loading="lazy" alt="슬랙 연결 고르기"></a><figcaption><b>연습 화면</b> 슬랙 연결 고르기</figcaption></figure>
+</li>
+<li><p><b>Channel</b>을 <b>From list</b>로 바꾸고 알림을 받을 채널을 고릅니다.</p>
+<figure><a href="../img/4-2/slack2.webp"><img src="../img/4-2/slack2.webp" width="1118" height="662" loading="lazy" alt="채널 고르기"></a><figcaption><b>연습 화면</b> 채널 고르기</figcaption></figure>
+</li>
+<li><p>썸네일은 유료인 Gemini 이미지 키가 필요합니다. 쓰지 않으면 <b>노션 저장</b>에서 <b>썸네일 생성</b>으로 가는 선에 마우스를 올리고 휴지통을 누릅니다.</p>
+<figure><a href="../img/4-2/cut.webp"><img src="../img/4-2/cut.webp" width="1118" height="662" loading="lazy" alt="끊을 선"></a><figcaption><b>연습 화면</b> 끊을 선</figcaption></figure>
+<p class="no"><b>막히면</b> 쓰지 않는 노드의 빨간 세모 때문에 실행이 막히면 그 노드를 누르고 키보드 <b>D</b>를 눌러 끕니다.</p>
+</li>
+</ol>
+</section>
+<section id="s18"><h2><span>18.</span> 처음 실행하기 <time>영상 6:15</time></h2>
+<ol class="steps">
+<li><p>가운데 아래 <b>Execute</b>를 누릅니다. 지나간 길이 초록색으로 바뀝니다.</p>
+<figure><a href="../img/4-2/run.webp"><img src="../img/4-2/run.webp" width="1118" height="662" loading="lazy" alt="실행한 모습"></a><figcaption><b>연습 화면</b> 실행한 모습</figcaption></figure>
+</li>
+<li><p><b>AI 요약</b>을 열면 오른쪽에 받은 답이 보입니다.</p>
+<figure><a href="../img/4-2/reply.webp"><img src="../img/4-2/reply.webp" width="1118" height="662" loading="lazy" alt="AI가 준 답"></a><figcaption><b>연습 화면</b> AI가 준 답</figcaption></figure>
+<p class="no"><b>막히면</b> 주제 필터 다음에서 멈추면 오류가 아닙니다. 지금 관심 단어가 든 기사가 없는 것입니다.</p>
+</li>
+<li><p>노션을 열어 새 줄을 봅니다. 이름, 요약, 원문 링크, 발행일시, 감성이 채워져야 합니다.</p>
+<figure><a href="../img/4-2/notion.webp"><img src="../img/4-2/notion.webp" width="1202" height="560" loading="lazy" alt="노션에 저장된 기사"></a><figcaption><b>실제 화면</b> 노션에 저장된 기사</figcaption></figure>
+</li>
+<li><p>원문 링크를 눌러 요약이 기사와 맞는지 봅니다.</p>
+</li>
+</ol>
+</section>
+<section id="s19"><h2><span>19.</span> 한 번 더 실행하기 <time>영상 6:45</time></h2>
+<ol class="steps">
+<li><p><b>Execute</b>를 다시 누릅니다.</p>
+<p class="ok"><b>확인</b> <b>중복 - 건너뜀</b>으로 가고 노션에 같은 줄이 늘지 않으면 됩니다. 그 사이 새 기사가 올라왔으면 새 줄이 생길 수 있습니다.</p>
+<figure><a href="../img/4-2/skipdup.webp"><img src="../img/4-2/skipdup.webp" width="1118" height="662" loading="lazy" alt="이미 저장한 기사는 여기로 빠짐"></a><figcaption><b>연습 화면</b> 이미 저장한 기사는 여기로 빠짐</figcaption></figure>
+</li>
+</ol>
+</section>
+<section id="s20"><h2><span>20.</span> 오류 알림 시험 (선택) <time>영상 6:55</time></h2>
+<p>슬랙을 연결했을 때만 합니다.</p>
+<ol class="steps">
+<li><p>노션에서 방금 생긴 줄을 지웁니다. 남아 있으면 중복으로 빠져 저장 단계까지 가지 않습니다.</p>
+</li>
+<li><p><b>노션 저장</b>의 Database를 다른 것으로 바꾸고 <b>Execute</b>를 누릅니다.</p>
+<figure><a href="../img/4-2/err1.webp"><img src="../img/4-2/err1.webp" width="1118" height="662" loading="lazy" alt="저장에 실패한 곳"></a><figcaption><b>연습 화면</b> 저장에 실패한 곳</figcaption></figure>
+</li>
+<li><p>아래쪽 길로 내려가 슬랙에 메시지가 옵니다.</p>
+<figure><a href="../img/4-2/err2.webp"><img src="../img/4-2/err2.webp" width="1118" height="662" loading="lazy" alt="오류 알림까지 간 모습"></a><figcaption><b>연습 화면</b> 오류 알림까지 간 모습</figcaption></figure>
+<p class="no"><b>막히면</b> 시험이 끝나면 Database를 <code>뉴스 요약</code>으로 되돌립니다.</p>
+</li>
+</ol>
+</section>
+<section id="s21"><h2><span>21.</span> 매일 돌게 켜기 <time>영상 7:14</time></h2>
+<ol class="steps">
+<li><p>오른쪽 위 <b>Publish</b>를 누릅니다.</p>
+<figure><a href="../img/4-2/pub1.webp"><img src="../img/4-2/pub1.webp" width="1118" height="662" loading="lazy" alt="Publish 버튼"></a><figcaption><b>연습 화면</b> Publish 버튼</figcaption></figure>
+</li>
+<li><p>버전 이름은 그대로 두고 <b>Publish</b>를 한 번 더 누릅니다.</p>
+<figure><a href="../img/4-2/pub2.webp"><img src="../img/4-2/pub2.webp" width="1118" height="662" loading="lazy" alt="버전 이름"></a><figcaption><b>연습 화면</b> 버전 이름</figcaption></figure>
+</li>
+<li><p>"Workflow published"가 나오면 매일 9시에 실행됩니다.</p>
+<figure><a href="../img/4-2/pub3.webp"><img src="../img/4-2/pub3.webp" width="1118" height="662" loading="lazy" alt="켜진 상태"></a><figcaption><b>연습 화면</b> 켜진 상태</figcaption></figure>
+</li>
+<li><p>실행한 기록은 위쪽 <b>Executions</b> 탭에 있습니다.</p>
+<figure><a href="../img/4-2/history.webp"><img src="../img/4-2/history.webp" width="1118" height="662" loading="lazy" alt="실행 기록"></a><figcaption><b>연습 화면</b> 실행 기록</figcaption></figure>
+<p class="no"><b>막히면</b> 설정을 고친 뒤에는 Publish를 다시 눌러야 바뀐 내용으로 실행됩니다.</p>
+</li>
+</ol>
+</section>
+<section id="s22"><h2><span>22.</span> 안 될 때 <time>영상 7:28</time></h2>
+<table><tr><th scope="row">아침에 안 돌았음</th><td>컴퓨터, Docker, n8n이 켜져 있었는지, Publish를 눌렀는지 봅니다.</td></tr><tr><th scope="row">401 오류</th><td>Bearer와 빈칸이 있는지, 노드에 맞는 키를 골랐는지 봅니다.</td></tr><tr><th scope="row">노션 목록이 비어 있음</th><td>노션 페이지의 •••, 연결에 n8n을 더했는지 봅니다.</td></tr><tr><th scope="row">property does not exist</th><td>노션 열 이름과 유형이 표와 같은지 봅니다.</td></tr><tr><th scope="row">기사가 저장되지 않음</th><td>관심 단어가 든 새 글이 없는 날일 수 있습니다.</td></tr><tr><th scope="row">컴퓨터를 꺼도 돌리고 싶음</th><td>n8n 클라우드 같은 유료 서버에 올립니다.</td></tr></table>
 </section>
 </main>
 </div>

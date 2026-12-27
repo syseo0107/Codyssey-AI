@@ -3,91 +3,306 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>윈도우에 Git 설치하고 세팅하기 복사용 글</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; form-action 'none'; base-uri 'none'">
+<title>윈도우에 Git 설치하고 세팅하기 따라 하기</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="robots" content="noindex">
-<meta name="description" content="윈도우에 Git 설치하고 세팅하기 영상에서 쓰는 명령과 글을 버튼으로 복사하는 페이지">
+<meta name="description" content="윈도우에 Git 설치하고 세팅하기: 화면과 설명을 보고 순서대로 따라 하는 페이지">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://uxdbea.com/Codyssey-AI/copy/git/">
-<meta property="og:title" content="윈도우에 Git 설치하고 세팅하기 복사용 글">
-<meta property="og:description" content="윈도우에 Git 설치하고 세팅하기 영상에서 쓰는 명령과 글을 버튼으로 복사하는 페이지">
+<meta property="og:title" content="윈도우에 Git 설치하고 세팅하기 따라 하기">
+<meta property="og:description" content="윈도우에 Git 설치하고 세팅하기: 화면과 설명을 보고 순서대로 따라 하는 페이지">
 <link rel="canonical" href="https://uxdbea.com/Codyssey-AI/copy/git/">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body style="--c:#A3264B">
-<header><div class="in"><a class="home" href="../">영상 목록</a><h1>윈도우에 Git 설치하고 세팅하기</h1><p>영상에 나오는 순서대로 모았습니다. 복사 버튼을 누르고 그대로 붙여 넣으세요.</p></div></header>
+<header><div class="in"><a class="home" href="../">영상 목록</a><h1>윈도우에 Git 설치하고 세팅하기</h1><p>위에서부터 순서대로 합니다. 검은 칸의 글은 복사 버튼으로 복사합니다. 색칠된 글자는 내 것으로 바꿉니다.</p></div></header>
 <div class="in page">
-<nav aria-label="차례"><ol>
-<li><a href="#s1"><time>0:16</time>설치되어 있는지 확인</a></li>
-<li><a href="#s2"><time>0:34</time>설치 파일 받기</a></li>
-<li><a href="#s3"><time>1:04</time>설치 창에서 바꿀 두 곳</a></li>
-<li><a href="#s4"><time>2:45</time>이름과 이메일 등록</a></li>
-<li><a href="#s5"><time>3:26</time>연습 폴더와 첫 저장</a></li>
-<li><a href="#s6"><time>4:06</time>고치고 다시 저장</a></li>
-<li><a href="#s7"><time>4:24</time>GitHub 자료 내려받기</a></li>
-<li><a href="#s8"><time>5:01</time>내 저장소에 올리기</a></li>
-<li><a href="#s9"><time>5:24</time>매일 쓰는 명령</a></li>
-</ol></nav>
+<nav aria-label="차례"><details open><summary>차례</summary><ol>
+<li><a href="#s1"><span>1</span>시작하기 전에</a></li>
+<li><a href="#s2"><span>2</span>이미 있는지 확인</a></li>
+<li><a href="#s3"><span>3</span>설치 파일 받기</a></li>
+<li><a href="#s4"><span>4</span>설치 1: 그대로 Next 네 번</a></li>
+<li><a href="#s5"><span>5</span>설치 2: 편집기를 메모장으로</a></li>
+<li><a href="#s6"><span>6</span>설치 3: 첫 갈래 이름을 main으로</a></li>
+<li><a href="#s7"><span>7</span>설치 4: 나머지는 그대로</a></li>
+<li><a href="#s8"><span>8</span>설치 확인</a></li>
+<li><a href="#s9"><span>9</span>이름과 이메일 등록</a></li>
+<li><a href="#s10"><span>10</span>이메일 감추기 (선택)</a></li>
+<li><a href="#s11"><span>11</span>연습 폴더 만들기</a></li>
+<li><a href="#s12"><span>12</span>첫 저장</a></li>
+<li><a href="#s13"><span>13</span>고치고 다시 저장</a></li>
+<li><a href="#s14"><span>14</span>GitHub 자료 내려받기</a></li>
+<li><a href="#s15"><span>15</span>내 저장소 만들기</a></li>
+<li><a href="#s16"><span>16</span>GitHub에 올리기</a></li>
+<li><a href="#s17"><span>17</span>매일 쓰는 명령</a></li>
+<li><a href="#s18"><span>18</span>안 될 때</a></li>
+</ol></details></nav>
 <main>
-<section id="s1"><h2>설치되어 있는지 확인 <time>영상 0:16</time></h2>
-<p>설치한 뒤에는 터미널을 새로 열고 같은 명령을 넣습니다.</p>
+<div class="legend"><p><b>연습 화면</b> 같은 프로그램을 새로 설치해 찍은 화면입니다. 주황색 표시는 누르거나 볼 곳입니다.</p><p><b>표</b> 화면 사진이 없는 곳은 넣을 값을 표로 적었습니다.</p><p>사진을 누르면 크게 보입니다. 2026년 12월 기준이라 메뉴 이름과 요금은 바뀔 수 있습니다.</p></div>
+<section id="s1"><h2><span>1.</span> 시작하기 전에 <time>영상 0:00</time></h2>
+<p>Git은 파일이 바뀐 기록을 저장하는 도구입니다. GitHub는 그 기록을 올려 두는 웹사이트입니다. 이 페이지를 마치면 내 파일이 GitHub에 올라갑니다.</p>
+<table><caption>준비물</caption><tr><th scope="row">컴퓨터</th><td>윈도우 10 또는 11</td></tr><tr><th scope="row">GitHub 계정</th><td>무료. 파일을 올릴 때 필요합니다.</td></tr></table>
+<p><a class="btn" href="https://github.com/signup" target="_blank" rel="noopener">GitHub 가입하기</a></p>
+</section>
+<section id="s2"><h2><span>2.</span> 이미 있는지 확인 <time>영상 0:16</time></h2>
+<ol class="steps">
+<li><p><b>시작 버튼을 오른쪽 클릭</b>하고 <b>터미널</b>을 누릅니다. 윈도우 10은 <b>Windows PowerShell</b>입니다.</p>
+</li>
+<li><p>아래 명령을 복사해 <b>Ctrl + V</b>로 붙여 넣고 <b>Enter</b>를 누릅니다.</p>
 <div class="copy"><pre tabindex="0">git --version</pre><button type="button">복사</button></div>
+<table><tr><th scope="row">버전 번호가 나옴</th><td>이미 설치됨. "이름과 이메일 등록"으로 넘어갑니다.</td></tr><tr><th scope="row">인식되지 않는다고 나옴</th><td>아직 없음. 이어서 설치합니다.</td></tr></table>
+</li>
+</ol>
 </section>
-<section id="s2"><h2>설치 파일 받기 <time>영상 0:34</time></h2>
-<p><a class="btn" href="https://git-scm.com/install/windows" target="_blank" rel="noopener">Git 공식 내려받기 열기</a></p>
+<section id="s3"><h2><span>3.</span> 설치 파일 받기 <time>영상 0:34</time></h2>
+<ol class="steps">
+<li><p>Git 공식 사이트를 엽니다.</p>
+<p><a class="btn" href="https://git-scm.com/install/windows" target="_blank" rel="noopener">Git 내려받기 열기</a></p>
+</li>
+<li><p>맨 위의 <b>Click here to download</b>를 누릅니다. 스냅드래곤 노트북은 아래의 <b>Git for Windows/ARM64 Setup</b>을 누릅니다.</p>
+</li>
+<li><p>받은 파일을 두 번 누릅니다. 이름은 <code>Git-2.56.1.2-64-bit.exe</code> 같은 모양이고 숫자는 달라도 됩니다.</p>
+</li>
+<li><p>변경을 허용하겠냐고 물으면 <b>예</b>를 누릅니다.</p>
+</li>
+</ol>
 </section>
-<section id="s3"><h2>설치 창에서 바꿀 두 곳 <time>영상 1:04</time></h2>
-<p>편집기: Use Notepad as Git&#x27;s default editor</p>
-<p>첫 갈래 이름: Override the default branch name for new repositories를 고르고 main</p>
-<p>나머지는 골라진 그대로 Next를 누릅니다.</p>
+<section id="s4"><h2><span>4.</span> 설치 1: 그대로 Next 네 번 <time>영상 0:48</time></h2>
+<p>설치 화면은 여러 개이고, 바꿀 곳은 두 곳입니다. 처음 네 화면은 그대로 둡니다.</p>
+<ol class="steps">
+<li><p>사용 조건입니다. <b>Next</b>를 누릅니다.</p>
+<figure><a href="../img/git/license.webp"><img src="../img/git/license.webp" width="922" height="662" loading="lazy" alt="사용 조건"></a><figcaption><b>연습 화면</b> 사용 조건</figcaption></figure>
+</li>
+<li><p>설치할 위치입니다. <b>Next</b>를 누릅니다.</p>
+<figure><a href="../img/git/location.webp"><img src="../img/git/location.webp" width="922" height="662" loading="lazy" alt="설치 위치"></a><figcaption><b>연습 화면</b> 설치 위치</figcaption></figure>
+</li>
+<li><p>설치할 항목입니다. <b>Next</b>를 누릅니다.</p>
+<figure><a href="../img/git/components.webp"><img src="../img/git/components.webp" width="922" height="662" loading="lazy" alt="설치 항목"></a><figcaption><b>연습 화면</b> 설치 항목</figcaption></figure>
+</li>
+<li><p>시작 메뉴 이름입니다. <b>Next</b>를 누릅니다.</p>
+<figure><a href="../img/git/startmenu.webp"><img src="../img/git/startmenu.webp" width="922" height="662" loading="lazy" alt="시작 메뉴 이름"></a><figcaption><b>연습 화면</b> 시작 메뉴 이름</figcaption></figure>
+</li>
+</ol>
 </section>
-<section id="s4"><h2>이름과 이메일 등록 <time>영상 2:45</time></h2>
-<p>색칠된 곳을 내 것으로 바꿔 한 줄씩 넣습니다.</p>
+<section id="s5"><h2><span>5.</span> 설치 2: 편집기를 메모장으로 <time>영상 1:04</time></h2>
+<p>첫 번째로 바꿀 곳입니다. 처음에 골라진 Vim은 키보드 명령을 알아야 쓸 수 있습니다.</p>
+<ol class="steps">
+<li><p>목록을 눌러 열고 <b>Use Notepad as Git's default editor</b>를 고릅니다. VS Code를 쓰면 <b>Use Visual Studio Code</b>를 골라도 됩니다.</p>
+<figure><a href="../img/git/editor.webp"><img src="../img/git/editor.webp" width="1118" height="662" loading="lazy" alt="목록에서 Notepad 고르기"></a><figcaption><b>연습 화면</b> 목록에서 Notepad 고르기</figcaption></figure>
+</li>
+<li><p>칸이 Notepad로 바뀌었는지 보고 <b>Next</b>를 누릅니다.</p>
+<figure><a href="../img/git/editor-done.webp"><img src="../img/git/editor-done.webp" width="1118" height="662" loading="lazy" alt="바뀐 모습"></a><figcaption><b>연습 화면</b> 바뀐 모습</figcaption></figure>
+</li>
+</ol>
+</section>
+<section id="s6"><h2><span>6.</span> 설치 3: 첫 갈래 이름을 main으로 <time>영상 1:21</time></h2>
+<p>두 번째로 바꿀 곳입니다. 갈래(branch)는 기록이 쌓이는 줄기입니다. GitHub가 main을 쓰므로 맞춥니다.</p>
+<ol class="steps">
+<li><p>아래쪽 <b>Override the default branch name for new repositories</b>를 고릅니다.</p>
+</li>
+<li><p>칸에 <code>main</code>이 적혀 있는지 보고 <b>Next</b>를 누릅니다.</p>
+<figure><a href="../img/git/branch.webp"><img src="../img/git/branch.webp" width="1118" height="662" loading="lazy" alt="Override를 고르고 main 확인"></a><figcaption><b>연습 화면</b> Override를 고르고 main 확인</figcaption></figure>
+</li>
+</ol>
+</section>
+<section id="s7"><h2><span>7.</span> 설치 4: 나머지는 그대로 <time>영상 1:35</time></h2>
+<p>아래 화면들은 골라진 그대로 <b>Next</b>를 누릅니다. 사진과 같은 항목이 골라져 있는지만 봅니다.</p>
+<ol class="steps">
+<li><p>PATH: <b>Git from the command line and also from 3rd-party software</b></p>
+<figure><a href="../img/git/path.webp"><img src="../img/git/path.webp" width="1118" height="662" loading="lazy" alt="PATH 화면"></a><figcaption><b>연습 화면</b> PATH 화면</figcaption></figure>
+</li>
+<li><p>HTTPS: <b>Use the native Windows Secure Channel library</b></p>
+<figure><a href="../img/git/https.webp"><img src="../img/git/https.webp" width="1118" height="662" loading="lazy" alt="HTTPS 화면"></a><figcaption><b>연습 화면</b> HTTPS 화면</figcaption></figure>
+<p class="no"><b>막히면</b> SSH를 묻는 화면이 나오면 <b>Use bundled OpenSSH</b> 그대로 Next를 누릅니다. 나오지 않는 컴퓨터도 있습니다.</p>
+</li>
+<li><p>줄바꿈: <b>Checkout Windows-style, commit Unix-style line endings</b></p>
+<figure><a href="../img/git/lineend.webp"><img src="../img/git/lineend.webp" width="1118" height="662" loading="lazy" alt="줄바꿈 화면"></a><figcaption><b>연습 화면</b> 줄바꿈 화면</figcaption></figure>
+</li>
+<li><p>터미널: <b>Use MinTTY</b></p>
+<figure><a href="../img/git/mintty.webp"><img src="../img/git/mintty.webp" width="1118" height="662" loading="lazy" alt="터미널 화면"></a><figcaption><b>연습 화면</b> 터미널 화면</figcaption></figure>
+</li>
+<li><p>git pull: <b>Merge</b></p>
+<figure><a href="../img/git/pull.webp"><img src="../img/git/pull.webp" width="1118" height="662" loading="lazy" alt="git pull 화면"></a><figcaption><b>연습 화면</b> git pull 화면</figcaption></figure>
+</li>
+<li><p>로그인 도우미: <b>Git Credential Manager</b>. GitHub 로그인을 기억합니다.</p>
+<figure><a href="../img/git/credential.webp"><img src="../img/git/credential.webp" width="1118" height="662" loading="lazy" alt="로그인 도우미 화면"></a><figcaption><b>연습 화면</b> 로그인 도우미 화면</figcaption></figure>
+</li>
+<li><p>마지막 화면입니다. 그대로 두고 <b>Install</b>을 누릅니다.</p>
+<figure><a href="../img/git/extra.webp"><img src="../img/git/extra.webp" width="1118" height="662" loading="lazy" alt="추가 설정 화면"></a><figcaption><b>연습 화면</b> 추가 설정 화면</figcaption></figure>
+<figure><a href="../img/git/install.webp"><img src="../img/git/install.webp" width="1118" height="662" loading="lazy" alt="오른쪽 아래 Install"></a><figcaption><b>연습 화면</b> 오른쪽 아래 Install</figcaption></figure>
+</li>
+<li><p>1~2분 기다립니다.</p>
+<figure><a href="../img/git/progress.webp"><img src="../img/git/progress.webp" width="922" height="662" loading="lazy" alt="설치 중"></a><figcaption><b>연습 화면</b> 설치 중</figcaption></figure>
+</li>
+<li><p><b>View Release Notes</b>의 체크를 풀고 <b>Finish</b>를 누릅니다. 체크를 풀지 않으면 영어 안내 페이지가 열립니다. 닫으면 됩니다.</p>
+<figure><a href="../img/git/finish.webp"><img src="../img/git/finish.webp" width="922" height="662" loading="lazy" alt="설치 완료"></a><figcaption><b>연습 화면</b> 설치 완료</figcaption></figure>
+</li>
+</ol>
+</section>
+<section id="s8"><h2><span>8.</span> 설치 확인 <time>영상 2:32</time></h2>
+<ol class="steps">
+<li><p>열려 있던 터미널을 닫고 <b>새로 엽니다</b>.</p>
+</li>
+<li><p>넣고 Enter를 누릅니다.</p>
+<div class="copy"><pre tabindex="0">git --version</pre><button type="button">복사</button></div>
+<div class="out"><p>이렇게 나옵니다</p><pre tabindex="0">git version 2.56.1.windows.2</pre></div>
+<p class="ok"><b>확인</b> 번호가 나오면 설치가 끝났습니다. 숫자는 달라도 됩니다.</p>
+</li>
+</ol>
+</section>
+<section id="s9"><h2><span>9.</span> 이름과 이메일 등록 <time>영상 2:45</time></h2>
+<p>Git은 누가 저장했는지 함께 적습니다. 한 번만 등록합니다.</p>
+<ol class="steps">
+<li><p>색칠된 곳을 내 것으로 바꿔 넣습니다. 따옴표는 남깁니다. 아무 글도 나오지 않으면 된 것입니다.</p>
 <div class="copy"><pre tabindex="0">git config --global user.name "<mark>내이름</mark>"</pre><button type="button">복사</button></div>
 <div class="copy"><pre tabindex="0">git config --global user.email "<mark>me@example.com</mark>"</pre><button type="button">복사</button></div>
+</li>
+<li><p>등록된 내용을 봅니다.</p>
 <div class="copy"><pre tabindex="0">git config --global --list</pre><button type="button">복사</button></div>
+<div class="out"><p>이렇게 나옵니다</p><pre tabindex="0">user.name=내이름
+user.email=me@example.com</pre></div>
+<p class="no"><b>막히면</b> 틀렸으면 같은 명령을 다시 넣습니다. 새 값으로 바뀝니다.</p>
+</li>
+</ol>
 </section>
-<section id="s5"><h2>연습 폴더와 첫 저장 <time>영상 3:26</time></h2>
-<p>폴더를 만들고 메모장으로 파일을 만듭니다.</p>
-<div class="copy"><pre tabindex="0">cd ~
-mkdir git-test
-cd git-test
-git init
-notepad memo.txt</pre><button type="button">복사</button></div>
-<p>글을 적어 저장하고 메모장을 닫은 뒤 넣습니다.</p>
-<div class="copy"><pre tabindex="0">git add memo.txt
-git commit -m "첫 저장"
-git status</pre><button type="button">복사</button></div>
+<section id="s10"><h2><span>10.</span> 이메일 감추기 (선택) <time>영상 3:06</time></h2>
+<p>공개 저장소에 올리면 등록한 이메일을 누구나 볼 수 있습니다. 감추려면 GitHub가 주는 대신 주소를 씁니다.</p>
+<ol class="steps">
+<li><p>GitHub 이메일 설정을 엽니다.</p>
+<p><a class="btn" href="https://github.com/settings/emails" target="_blank" rel="noopener">GitHub 이메일 설정 열기</a></p>
+</li>
+<li><p><b>Keep my email addresses private</b>를 켭니다.</p>
+</li>
+<li><p>그 화면에 나오는 <code>users.noreply.github.com</code>으로 끝나는 주소를 복사합니다.</p>
+</li>
+<li><p>색칠된 곳에 넣어 다시 등록합니다.</p>
+<div class="copy"><pre tabindex="0">git config --global user.email "<mark>복사한 noreply 주소</mark>"</pre><button type="button">복사</button></div>
+</li>
+</ol>
 </section>
-<section id="s6"><h2>고치고 다시 저장 <time>영상 4:06</time></h2>
+<section id="s11"><h2><span>11.</span> 연습 폴더 만들기 <time>영상 3:26</time></h2>
+<ol class="steps">
+<li><p>한 줄씩 넣습니다. 내 폴더로 가서 <code>git-test</code> 폴더를 만들고 들어갑니다.</p>
+<div class="copy"><pre tabindex="0">cd ~</pre><button type="button">복사</button></div>
+<div class="copy"><pre tabindex="0">mkdir git-test</pre><button type="button">복사</button></div>
+<div class="copy"><pre tabindex="0">cd git-test</pre><button type="button">복사</button></div>
+</li>
+<li><p>이 폴더의 기록을 시작합니다.</p>
+<div class="copy"><pre tabindex="0">git init</pre><button type="button">복사</button></div>
+<div class="out"><p>이렇게 나옵니다</p><pre tabindex="0">Initialized empty Git repository in C:/Users/나/git-test/.git/</pre></div>
+</li>
+<li><p>메모장으로 새 파일을 만듭니다.</p>
 <div class="copy"><pre tabindex="0">notepad memo.txt</pre><button type="button">복사</button></div>
-<p>한 줄을 더 적어 저장하고 닫은 뒤 넣습니다. 화면이 멈춘 것 같으면 q를 누릅니다.</p>
-<div class="copy"><pre tabindex="0">git add memo.txt
-git commit -m "둘째 줄 추가"
-git log --oneline</pre><button type="button">복사</button></div>
+</li>
+<li><p>새로 만들겠냐고 물으면 <b>예</b>를 누릅니다.</p>
+</li>
+<li><p>아무 글이나 한 줄 적고 <b>Ctrl + S</b>로 저장한 뒤 메모장을 닫습니다.</p>
+</li>
+</ol>
 </section>
-<section id="s7"><h2>GitHub 자료 내려받기 <time>영상 4:24</time></h2>
-<div class="copy"><pre tabindex="0">cd ~
-git clone https://github.com/syseo0107/codyssey-ai
-cd codyssey-ai
-dir</pre><button type="button">복사</button></div>
+<section id="s12"><h2><span>12.</span> 첫 저장 <time>영상 3:46</time></h2>
+<p>저장은 두 단계입니다. <code>add</code>는 저장할 파일을 담고, <code>commit</code>은 담은 것을 설명과 함께 저장합니다.</p>
+<ol class="steps">
+<li><p>파일을 담습니다.</p>
+<div class="copy"><pre tabindex="0">git add memo.txt</pre><button type="button">복사</button></div>
+</li>
+<li><p>저장합니다.</p>
+<div class="copy"><pre tabindex="0">git commit -m "첫 저장"</pre><button type="button">복사</button></div>
+<div class="out"><p>이렇게 나옵니다</p><pre tabindex="0">[main (root-commit) 6d4d79c] 첫 저장
+ 1 file changed, 1 insertion(+)</pre></div>
+</li>
+<li><p>지금 상태를 봅니다.</p>
+<div class="copy"><pre tabindex="0">git status</pre><button type="button">복사</button></div>
+<div class="out"><p>이렇게 나옵니다</p><pre tabindex="0">On branch main
+nothing to commit, working tree clean</pre></div>
+<p class="no"><b>막히면</b> "Please tell me who you are"가 나오면 이름과 이메일 등록을 먼저 합니다.</p>
+</li>
+</ol>
 </section>
-<section id="s8"><h2>내 저장소에 올리기 <time>영상 5:01</time></h2>
-<p>색칠된 곳을 내 GitHub 아이디로 바꿉니다.</p>
+<section id="s13"><h2><span>13.</span> 고치고 다시 저장 <time>영상 4:06</time></h2>
+<ol class="steps">
+<li><p>메모장을 열어 한 줄을 더 적고 저장한 뒤 닫습니다.</p>
+<div class="copy"><pre tabindex="0">notepad memo.txt</pre><button type="button">복사</button></div>
+</li>
+<li><p>담고 저장합니다.</p>
+<div class="copy"><pre tabindex="0">git add memo.txt</pre><button type="button">복사</button></div>
+<div class="copy"><pre tabindex="0">git commit -m "둘째 줄 추가"</pre><button type="button">복사</button></div>
+</li>
+<li><p>기록을 봅니다. 위가 최근 것입니다.</p>
+<div class="copy"><pre tabindex="0">git log --oneline</pre><button type="button">복사</button></div>
+<div class="out"><p>이렇게 나옵니다</p><pre tabindex="0">8c7ce3f 둘째 줄 추가
+6d4d79c 첫 저장</pre></div>
+<p class="no"><b>막히면</b> 화면이 멈춘 것 같으면 <b>q</b>를 누릅니다.</p>
+</li>
+</ol>
+</section>
+<section id="s14"><h2><span>14.</span> GitHub 자료 내려받기 <time>영상 4:24</time></h2>
+<p>공개된 저장소는 로그인하지 않아도 받을 수 있습니다.</p>
+<ol class="steps">
+<li><p>내 폴더로 돌아가 내려받습니다.</p>
+<div class="copy"><pre tabindex="0">cd ~</pre><button type="button">복사</button></div>
+<div class="copy"><pre tabindex="0">git clone https://github.com/syseo0107/codyssey-ai</pre><button type="button">복사</button></div>
+</li>
+<li><p>받은 폴더에 들어가 파일을 봅니다.</p>
+<div class="copy"><pre tabindex="0">cd codyssey-ai</pre><button type="button">복사</button></div>
+<div class="copy"><pre tabindex="0">dir</pre><button type="button">복사</button></div>
+<p class="ok"><b>확인</b> <code>1-1</code>, <code>2-1</code> 같은 폴더가 보이면 됩니다.</p>
+<p>다른 저장소는 GitHub 페이지의 초록색 <b>Code</b> 버튼에서 주소를 복사합니다.</p>
+</li>
+</ol>
+</section>
+<section id="s15"><h2><span>15.</span> 내 저장소 만들기 <time>영상 4:44</time></h2>
+<ol class="steps">
+<li><p>GitHub에 로그인하고 새 저장소 화면을 엽니다. 오른쪽 위 <b>+</b>, <b>New repository</b>를 눌러도 됩니다.</p>
+<p><a class="btn" href="https://github.com/new" target="_blank" rel="noopener">새 저장소 만들기 열기</a></p>
+</li>
+<li><p>아래처럼 넣습니다.</p>
+<table><caption>New repository 화면</caption><tr><th scope="row">Repository name</th><td>git-test</td></tr><tr><th scope="row">Visibility</th><td>Private (나만 봄)</td></tr><tr><th scope="row">README, .gitignore, license</th><td>넣지 않음</td></tr></table>
+</li>
+<li><p><b>Create repository</b>를 누릅니다.</p>
+<p class="no"><b>막히면</b> README를 넣고 만들면 내 폴더와 기록이 어긋나 올리기가 막힙니다.</p>
+</li>
+</ol>
+</section>
+<section id="s16"><h2><span>16.</span> GitHub에 올리기 <time>영상 5:01</time></h2>
+<ol class="steps">
+<li><p>연습 폴더로 갑니다.</p>
 <div class="copy"><pre tabindex="0">cd ~/git-test</pre><button type="button">복사</button></div>
+</li>
+<li><p>올릴 곳을 등록합니다. 색칠된 곳을 내 GitHub 아이디로 바꿉니다.</p>
 <div class="copy"><pre tabindex="0">git remote add origin https://github.com/<mark>내아이디</mark>/git-test.git</pre><button type="button">복사</button></div>
+</li>
+<li><p>올립니다.</p>
 <div class="copy"><pre tabindex="0">git push -u origin main</pre><button type="button">복사</button></div>
+</li>
+<li><p>로그인 창이 뜨면 <b>Sign in with your browser</b>를 누르고 브라우저에서 로그인한 뒤 허용합니다. 처음 한 번만 묻습니다.</p>
+<div class="out"><p>이렇게 나옵니다</p><pre tabindex="0">* [new branch]      main -&gt; main
+branch 'main' set up to track 'origin/main'.</pre></div>
+<p class="ok"><b>확인</b> GitHub 저장소 페이지를 새로고침했을 때 <code>memo.txt</code>가 보이면 됩니다.</p>
+</li>
+</ol>
 </section>
-<section id="s9"><h2>매일 쓰는 명령 <time>영상 5:24</time></h2>
-<p>다른 컴퓨터에서 고친 것 받기</p>
+<section id="s17"><h2><span>17.</span> 매일 쓰는 명령 <time>영상 5:24</time></h2>
+<ol class="steps">
+<li><p>다른 컴퓨터에서 고친 것을 받습니다.</p>
 <div class="copy"><pre tabindex="0">git pull</pre><button type="button">복사</button></div>
-<p>고친 것 저장하고 올리기</p>
+</li>
+<li><p>고친 파일을 모두 담습니다. 점은 이 폴더 전체라는 뜻입니다.</p>
 <div class="copy"><pre tabindex="0">git add .</pre><button type="button">복사</button></div>
+</li>
+<li><p>설명을 적어 저장합니다.</p>
 <div class="copy"><pre tabindex="0">git commit -m "<mark>설명</mark>"</pre><button type="button">복사</button></div>
+</li>
+<li><p>GitHub에 올립니다.</p>
 <div class="copy"><pre tabindex="0">git push</pre><button type="button">복사</button></div>
-<p>비밀번호나 API 키가 든 파일은 올리지 마세요.</p>
+<p class="no"><b>막히면</b> 비밀번호나 API 키가 든 파일(<code>.env</code> 등)은 담지 않습니다.</p>
+</li>
+</ol>
+</section>
+<section id="s18"><h2><span>18.</span> 안 될 때 <time>영상 5:43</time></h2>
+<table><tr><th scope="row">git을 인식할 수 없음</th><td>터미널을 닫고 새로 엽니다.</td></tr><tr><th scope="row">Please tell me who you are</th><td>이름과 이메일을 등록합니다.</td></tr><tr><th scope="row">not a git repository</th><td><code>cd ~/git-test</code>로 기록이 있는 폴더에 들어갑니다.</td></tr><tr><th scope="row">remote origin already exists</th><td><code>git remote set-url origin 주소</code>로 바꿉니다.</td></tr><tr><th scope="row">화면이 멈춘 것 같음</th><td>q를 누릅니다.</td></tr><tr><th scope="row">push가 rejected로 막힘</th><td><code>git pull</code>을 먼저 하고 다시 <code>git push</code>를 넣습니다.</td></tr></table>
 </section>
 </main>
 </div>
