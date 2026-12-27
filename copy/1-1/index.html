@@ -3,51 +3,148 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI에게 일을 제대로 시키는 법 복사용 글</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; form-action 'none'; base-uri 'none'">
+<title>AI에게 일을 제대로 시키는 법 따라 하기</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="robots" content="noindex">
-<meta name="description" content="AI에게 일을 제대로 시키는 법 영상에서 쓰는 명령과 글을 버튼으로 복사하는 페이지">
+<meta name="description" content="AI에게 일을 제대로 시키는 법: 화면과 설명을 보고 순서대로 따라 하는 페이지">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://uxdbea.com/Codyssey-AI/copy/1-1/">
-<meta property="og:title" content="AI에게 일을 제대로 시키는 법 복사용 글">
-<meta property="og:description" content="AI에게 일을 제대로 시키는 법 영상에서 쓰는 명령과 글을 버튼으로 복사하는 페이지">
+<meta property="og:title" content="AI에게 일을 제대로 시키는 법 따라 하기">
+<meta property="og:description" content="AI에게 일을 제대로 시키는 법: 화면과 설명을 보고 순서대로 따라 하는 페이지">
 <link rel="canonical" href="https://uxdbea.com/Codyssey-AI/copy/1-1/">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body style="--c:#0F6B4C">
-<header><div class="in"><a class="home" href="../">영상 목록</a><h1>AI에게 일을 제대로 시키는 법</h1><p>영상에 나오는 순서대로 모았습니다. 복사 버튼을 누르고 그대로 붙여 넣으세요.</p></div></header>
+<header><div class="in"><a class="home" href="../">영상 목록</a><h1>AI에게 일을 제대로 시키는 법</h1><p>위에서부터 순서대로 합니다. 검은 칸의 글은 복사 버튼으로 복사합니다. 색칠된 글자는 내 것으로 바꿉니다.</p></div></header>
 <div class="in page">
-<nav aria-label="차례"><ol>
-<li><a href="#s1"><time>0:27</time>Gemini API 키 만들기</a></li>
-<li><a href="#s2"><time>0:46</time>리브레챗 설치</a></li>
-<li><a href="#s3"><time>1:59</time>모델 비교 프롬프트</a></li>
-<li><a href="#s4"><time>3:16</time>지침 v1</a></li>
-<li><a href="#s5"><time>3:40</time>지침 아래에 붙일 예시</a></li>
-<li><a href="#s6"><time>4:00</time>첫 입력</a></li>
-<li><a href="#s7"><time>4:29</time>조건 변경</a></li>
-<li><a href="#s8"><time>4:49</time>고친 지침 v2 전문</a></li>
-<li><a href="#s9"><time>5:54</time>사실 확인 질문</a></li>
-<li><a href="#s10"><time>6:13</time>그림 요청</a></li>
-<li><a href="#s11"><time>6:30</time>Apps Script 코드</a></li>
-</ol></nav>
+<nav aria-label="차례"><details open><summary>차례</summary><ol>
+<li><a href="#s1"><span>1</span>시작하기 전에</a></li>
+<li><a href="#s2"><span>2</span>Gemini API 키 만들기</a></li>
+<li><a href="#s3"><span>3</span>리브레챗 내려받기</a></li>
+<li><a href="#s4"><span>4</span>설정 파일에 키 넣기</a></li>
+<li><a href="#s5"><span>5</span>실행하고 접속하기</a></li>
+<li><a href="#s6"><span>6</span>계정 만들기</a></li>
+<li><a href="#s7"><span>7</span>모델 고르기</a></li>
+<li><a href="#s8"><span>8</span>프롬프트 보내기</a></li>
+<li><a href="#s9"><span>9</span>점수 매기기</a></li>
+<li><a href="#s10"><span>10</span>지침 넣기</a></li>
+<li><a href="#s11"><span>11</span>첫 입력으로 시험</a></li>
+<li><a href="#s12"><span>12</span>조건 바꿔 보기</a></li>
+<li><a href="#s13"><span>13</span>지침 고치기</a></li>
+<li><a href="#s14"><span>14</span>프리셋으로 저장</a></li>
+<li><a href="#s15"><span>15</span>사실 확인 질문</a></li>
+<li><a href="#s16"><span>16</span>리뷰를 그림으로 (선택)</a></li>
+<li><a href="#s17"><span>17</span>코드로 부르기 (선택)</a></li>
+<li><a href="#s18"><span>18</span>안 될 때</a></li>
+</ol></details></nav>
 <main>
-<section id="s1"><h2>Gemini API 키 만들기 <time>영상 0:27</time></h2>
+<div class="legend"><p><b>실제 화면</b> 코디세이 미션을 하면서 찍은 화면입니다.</p><p><b>연습 화면</b> 같은 프로그램을 새로 설치해 찍은 화면입니다. 주황색 표시는 누르거나 볼 곳입니다. 바깥 서비스의 답은 미션 때 받은 값을 넣은 것입니다.</p><p><b>표</b> 화면 사진이 없는 곳은 넣을 값을 표로 적었습니다.</p><p>사진을 누르면 크게 보입니다. 2026년 12월 기준이라 메뉴 이름과 요금은 바뀔 수 있습니다.</p></div>
+<section id="s1"><h2><span>1.</span> 시작하기 전에 <time>영상 0:00</time></h2>
+<p>영수증 정보와 방문 경험을 넣으면 리뷰 초안을 쓰는 AI 도우미를 만듭니다. 리브레챗(LibreChat)은 여러 AI를 한 화면에서 쓰는 무료 공개 프로그램입니다.</p>
+<table><caption>준비물</caption><tr><th scope="row">Docker Desktop</th><td>설치하고 켜 둡니다. 창에 "Engine running"이 보여야 합니다.</td></tr><tr><th scope="row">Git</th><td>설치해 둡니다.</td></tr><tr><th scope="row">구글 계정</th><td>AI를 부르는 키를 만듭니다. 무료로 시작할 수 있습니다.</td></tr><tr><th scope="row">걸리는 시간</th><td>설치까지 20분쯤. 내려받는 속도에 따라 다릅니다.</td></tr></table>
+<p><a class="btn" href="../docker/">Docker 설치 페이지</a></p>
+<p><a class="btn" href="../git/">Git 설치 페이지</a></p>
+</section>
+<section id="s2"><h2><span>2.</span> Gemini API 키 만들기 <time>영상 0:27</time></h2>
+<p>API 키는 프로그램이 AI를 부를 때 쓰는 열쇠입니다. 비밀번호처럼 다룹니다.</p>
+<ol class="steps">
+<li><p>Google AI Studio를 열고 구글 계정으로 로그인합니다. 처음이면 약관에 동의합니다.</p>
 <p><a class="btn" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio 키 화면 열기</a></p>
+</li>
+<li><p><b>Create API key</b>를 누릅니다.</p>
+<table><caption>키 만들기 화면</caption><tr><th scope="row">Key name</th><td>리뷰 도우미</td></tr><tr><th scope="row">Project</th><td>기본으로 만들어진 프로젝트</td></tr></table>
+</li>
+<li><p>만들어진 키를 복사해 메모장에 붙여 둡니다. <code>AIza</code>로 시작합니다. 이미 만들어진 기본 키가 있으면 그것을 복사해도 됩니다.</p>
+<p class="no"><b>막히면</b> 키를 캡처하거나 채팅방에 올리지 않습니다. 새어 나갔으면 같은 화면에서 지우고 새로 만듭니다.</p>
+</li>
+</ol>
 </section>
-<section id="s2"><h2>리브레챗 설치 <time>영상 0:46</time></h2>
-<p>터미널에 한 줄씩 넣습니다.</p>
+<section id="s3"><h2><span>3.</span> 리브레챗 내려받기 <time>영상 0:46</time></h2>
+<ol class="steps">
+<li><p>터미널을 엽니다. 윈도우는 시작 메뉴에서 <code>PowerShell</code>, 맥은 응용 프로그램에서 <code>터미널</code>을 찾습니다.</p>
+</li>
+<li><p>한 줄씩 복사해 붙여 넣고 Enter를 누릅니다. 내려받기입니다.</p>
 <div class="copy"><pre tabindex="0">git clone https://github.com/LibreChat-AI/LibreChat.git</pre><button type="button">복사</button></div>
+</li>
+<li><p>폴더로 들어갑니다.</p>
 <div class="copy"><pre tabindex="0">cd LibreChat</pre><button type="button">복사</button></div>
+</li>
+<li><p>예시 설정 파일을 복사해 내 설정 파일을 만듭니다.</p>
 <div class="copy"><pre tabindex="0">cp .env.example .env</pre><button type="button">복사</button></div>
-<p>.env 파일에서 GOOGLE_KEY=user_provided를 찾아 아래처럼 바꿉니다.</p>
-<div class="copy"><pre tabindex="0">GOOGLE_KEY=<mark>내키</mark></pre><button type="button">복사</button></div>
-<div class="copy"><pre tabindex="0">docker compose up -d</pre><button type="button">복사</button></div>
-<p>브라우저에서 여는 주소</p>
-<div class="copy"><pre tabindex="0">http://localhost:3080</pre><button type="button">복사</button></div>
+</li>
+</ol>
 </section>
-<section id="s3"><h2>모델 비교 프롬프트 <time>영상 1:59</time></h2>
+<section id="s4"><h2><span>4.</span> 설정 파일에 키 넣기 <time>영상 1:04</time></h2>
+<ol class="steps">
+<li><p>설정 파일을 엽니다. 윈도우는 첫째 줄, 맥은 둘째 줄을 넣습니다.</p>
+<div class="copy"><pre tabindex="0">notepad .env</pre><button type="button">복사</button></div>
+<div class="copy"><pre tabindex="0">open -e .env</pre><button type="button">복사</button></div>
+</li>
+<li><p><b>Ctrl + F</b>(맥은 Command + F)를 누르고 아래 글을 찾습니다.</p>
+<div class="copy"><pre tabindex="0">GOOGLE_KEY</pre><button type="button">복사</button></div>
+</li>
+<li><p><code>user_provided</code>를 지우고 메모장에 둔 키를 붙여 넣습니다.</p>
+<div class="out"><p>이렇게 나옵니다</p><pre tabindex="0">바꾸기 전  GOOGLE_KEY=user_provided
+바꾼 뒤    GOOGLE_KEY=AIza...</pre></div>
+</li>
+<li><p>저장하고 닫습니다.</p>
+<p class="no"><b>막히면</b> 줄 맨 앞에 <code>#</code>이 있으면 지웁니다. 키 앞뒤에 빈칸이나 따옴표를 넣지 않습니다.</p>
+</li>
+</ol>
+</section>
+<section id="s5"><h2><span>5.</span> 실행하고 접속하기 <time>영상 1:19</time></h2>
+<ol class="steps">
+<li><p>터미널로 돌아와 넣습니다. 처음에는 내려받느라 몇 분 걸립니다.</p>
+<div class="copy"><pre tabindex="0">docker compose up -d</pre><button type="button">복사</button></div>
+<div class="out"><p>이렇게 나옵니다</p><pre tabindex="0">✔ Container LibreChat  Started</pre></div>
+</li>
+<li><p><code>Started</code>가 나오면 브라우저 주소창에 넣습니다.</p>
+<div class="copy"><pre tabindex="0">http://localhost:3080</pre><button type="button">복사</button></div>
+</li>
+<li><p>로그인 화면 아래의 <b>가입하기</b>를 누릅니다.</p>
+<figure><a href="../img/1-1/login.webp"><img src="../img/1-1/login.webp" width="1118" height="662" loading="lazy" alt="로그인 화면의 가입하기"></a><figcaption><b>연습 화면</b> 로그인 화면의 가입하기</figcaption></figure>
+<p class="no"><b>막히면</b> 화면이 열리지 않으면 Docker Desktop이 켜져 있는지 보고 1분 뒤 새로고침합니다.</p>
+</li>
+</ol>
+</section>
+<section id="s6"><h2><span>6.</span> 계정 만들기 <time>영상 1:33</time></h2>
+<p>이 계정은 내 컴퓨터 안에만 저장됩니다.</p>
+<ol class="steps">
+<li><p>이름, 사용자명, 이메일, 비밀번호를 적습니다.</p>
+<figure><a href="../img/1-1/signup.webp"><img src="../img/1-1/signup.webp" width="1118" height="662" loading="lazy" alt="계정 만들기"></a><figcaption><b>연습 화면</b> 계정 만들기</figcaption></figure>
+</li>
+<li><p>비밀번호를 한 번 더 적고 <b>계속</b>을 누릅니다.</p>
+<figure><a href="../img/1-1/signup-ok.webp"><img src="../img/1-1/signup-ok.webp" width="1118" height="662" loading="lazy" alt="계속 누르기"></a><figcaption><b>연습 화면</b> 계속 누르기</figcaption></figure>
+</li>
+<li><p>로그인 화면이 나오면 방금 만든 계정으로 들어갑니다.</p>
+<figure><a href="../img/1-1/home.webp"><img src="../img/1-1/home.webp" width="1118" height="662" loading="lazy" alt="들어온 화면"></a><figcaption><b>연습 화면</b> 들어온 화면</figcaption></figure>
+<p class="ok"><b>확인</b> 인사와 입력창이 보이면 설치가 끝났습니다.</p>
+</li>
+</ol>
+</section>
+<section id="s7"><h2><span>7.</span> 모델 고르기 <time>영상 1:47</time></h2>
+<ol class="steps">
+<li><p>위쪽의 모델 이름을 누릅니다.</p>
+<figure><a href="../img/1-1/model1.webp"><img src="../img/1-1/model1.webp" width="1118" height="662" loading="lazy" alt="모델 이름 누르기"></a><figcaption><b>연습 화면</b> 모델 이름 누르기</figcaption></figure>
+</li>
+<li><p><b>Google</b>을 누릅니다.</p>
+<figure><a href="../img/1-1/model2.webp"><img src="../img/1-1/model2.webp" width="1118" height="662" loading="lazy" alt="Google 고르기"></a><figcaption><b>연습 화면</b> Google 고르기</figcaption></figure>
+</li>
+<li><p><b>gemini-3.8-flash</b>를 누릅니다. 목록에 다른 모델이 더 보일 수 있습니다.</p>
+<figure><a href="../img/1-1/model3.webp"><img src="../img/1-1/model3.webp" width="1118" height="662" loading="lazy" alt="모델 고르기"></a><figcaption><b>연습 화면</b> 모델 고르기</figcaption></figure>
+</li>
+<li><p>위쪽 이름이 바뀌었는지 봅니다.</p>
+<figure><a href="../img/1-1/model-ok.webp"><img src="../img/1-1/model-ok.webp" width="1118" height="662" loading="lazy" alt="바뀐 이름"></a><figcaption><b>연습 화면</b> 바뀐 이름</figcaption></figure>
+<p class="no"><b>막히면</b> 목록에 Google이 없으면 <code>.env</code>의 키를 확인하고 터미널에 <code>docker compose restart</code>를 넣습니다.</p>
+</li>
+</ol>
+</section>
+<section id="s8"><h2><span>8.</span> 프롬프트 보내기 <time>영상 1:59</time></h2>
+<p>모델을 비교할 때 쓰는 글입니다. 규칙, 출력 조건, 가상의 영수증과 경험이 들어 있습니다.</p>
+<ol class="steps">
+<li><p>아래 글을 복사해 입력창에 붙여 넣습니다.</p>
 <div class="copy"><pre class="long" tabindex="0">아래 영수증 정보와 방문 경험 키워드를 바탕으로 네이버 지도에 올릴 리뷰 초안 1개를 작성해줘.
 
 [작성 규칙]
@@ -86,9 +183,39 @@
 - 분위기: 대화하기 편했음
 - 아쉬운 점: 내가 앉은 자리는 테이블 간격이 좁게 느껴졌음
 - 주차, 대기시간, 재방문 의사: 제공하지 않음</pre><button type="button">복사</button></div>
+</li>
+<li><p>오른쪽 아래 화살표를 누릅니다.</p>
+<figure><a href="../img/1-1/send.webp"><img src="../img/1-1/send.webp" width="1118" height="662" loading="lazy" alt="붙여 넣고 보내기"></a><figcaption><b>연습 화면</b> 붙여 넣고 보내기</figcaption></figure>
+</li>
+<li><p>답을 봅니다. 세 문장, 한 문단이면 됩니다.</p>
+<figure><a href="../img/1-1/answer.webp"><img src="../img/1-1/answer.webp" width="1118" height="662" loading="lazy" alt="받은 답"></a><figcaption><b>연습 화면</b> 받은 답</figcaption></figure>
+</li>
+<li><p>다른 모델과 비교하려면 왼쪽 위 <b>새 대화</b>를 누르고, 모델만 바꿔 같은 글을 넣습니다.</p>
+<figure><a href="../img/1-1/newchat.webp"><img src="../img/1-1/newchat.webp" width="1118" height="662" loading="lazy" alt="새 대화 버튼"></a><figcaption><b>연습 화면</b> 새 대화 버튼</figcaption></figure>
+</li>
+</ol>
 </section>
-<section id="s4"><h2>지침 v1 <time>영상 3:16</time></h2>
-<p>프롬프트 접두사 칸에 넣습니다.</p>
+<section id="s9"><h2><span>9.</span> 점수 매기기 <time>영상 2:36</time></h2>
+<ol class="steps">
+<li><p>입력한 글과 답을 나란히 놓고 항목마다 5점씩, 25점 만점으로 매깁니다.</p>
+<table><caption>채점 기준</caption><tr><th scope="row">사실 충실도</th><td>입력에 없는 말을 만들지 않았나</td></tr><tr><th scope="row">경험·키워드 반영</th><td>다섯 가지 경험이 모두 들어갔나</td></tr><tr><th scope="row">출력 조건 준수</th><td>세 문장, 한 문단, 이모지 없음</td></tr><tr><th scope="row">자연스러움·가독성</th><td>소리 내어 읽었을 때 어색하지 않나</td></tr><tr><th scope="row">과장·일반화 억제</th><td>한 번 겪은 일을 가게 전체로 넓히지 않았나</td></tr></table>
+<p>미션에서는 Claude Haiku 4.5가 25점, Gemini 3.8 flash 24점, Solar Pro 4 22점, GPT 4o 20점이었습니다. 이 페이지는 무료 키로 할 수 있는 Gemini로 이어 갑니다.</p>
+</li>
+</ol>
+</section>
+<section id="s10"><h2><span>10.</span> 지침 넣기 <time>영상 3:00</time></h2>
+<p>지침은 AI의 역할과 규칙입니다. 한 번 넣으면 매번 적지 않아도 됩니다.</p>
+<ol class="steps">
+<li><p><b>새 대화</b>를 엽니다.</p>
+</li>
+<li><p>왼쪽 줄에서 <b>매개변수</b> 아이콘을 누릅니다.</p>
+<figure><a href="../img/1-1/param.webp"><img src="../img/1-1/param.webp" width="1118" height="662" loading="lazy" alt="매개변수 아이콘"></a><figcaption><b>연습 화면</b> 매개변수 아이콘</figcaption></figure>
+</li>
+<li><p><b>프롬프트 접두사</b> 칸을 찾습니다.</p>
+<figure><a href="../img/1-1/prefix.webp"><img src="../img/1-1/prefix.webp" width="1118" height="662" loading="lazy" alt="프롬프트 접두사 칸"></a><figcaption><b>연습 화면</b> 프롬프트 접두사 칸</figcaption></figure>
+<p class="no"><b>막히면</b> 위의 "사용자 정의 이름" 칸이나 채팅창에 넣으면 지침으로 적용되지 않습니다.</p>
+</li>
+<li><p>아래 지침을 그 칸에 붙여 넣습니다.</p>
 <div class="copy"><pre class="long" tabindex="0">너는 "리뷰 정리 도우미"다.
 사용자가 실제 방문한 가게의 영수증 정보와 방문 경험 키워드를 바탕으로
 네이버 지도에 게시하기 전 검토할 리뷰 초안을 작성한다.
@@ -125,8 +252,8 @@
 
 [우선순위]
 사실 정확성 &gt; 경험의 의미와 범위 유지 &gt; 최신 작성 조건 &gt; 자연스러운 표현</pre><button type="button">복사</button></div>
-</section>
-<section id="s5"><h2>지침 아래에 붙일 예시 <time>영상 3:40</time></h2>
+</li>
+<li><p>같은 칸의 지침 바로 아래에 예시를 이어 붙입니다.</p>
 <div class="copy"><pre class="long" tabindex="0">[Few-shot 예시]
 
 [예시 1. 정보가 충분한 경우]
@@ -164,8 +291,13 @@
 
 출력:
 영수증에는 가상카페 다온점의 라테가 적혀 있지만 요청하신 리뷰는 가상식당 새봄점의 비빔밥이에요. 어느 가게의 방문 경험을 리뷰로 작성할까요?</pre><button type="button">복사</button></div>
+<figure><a href="../img/1-1/prefix-in.webp"><img src="../img/1-1/prefix-in.webp" width="1118" height="662" loading="lazy" alt="지침이 들어간 모습"></a><figcaption><b>연습 화면</b> 지침이 들어간 모습</figcaption></figure>
+</li>
+</ol>
 </section>
-<section id="s6"><h2>첫 입력 <time>영상 4:00</time></h2>
+<section id="s11"><h2><span>11.</span> 첫 입력으로 시험 <time>영상 4:00</time></h2>
+<ol class="steps">
+<li><p>채팅창에 넣고 보냅니다. 영수증 정보와 경험만 있고 규칙은 없습니다.</p>
 <div class="copy"><pre class="long" tabindex="0">[영수증 정보 — 가상 테스트 데이터]
 상호명: 예시카페 가상점
 결제일시: 2026-11-20 14:32
@@ -188,16 +320,33 @@
 결제일시, 수량, 가격은 본문에 넣지 마.
 
 위 정보를 바탕으로 리뷰 초안을 작성해줘.</pre><button type="button">복사</button></div>
+</li>
+<li><p>답을 봅니다.</p>
+<figure><a href="../img/1-1/first.webp"><img src="../img/1-1/first.webp" width="1118" height="662" loading="lazy" alt="지침대로 나온 답"></a><figcaption><b>연습 화면</b> 지침대로 나온 답</figcaption></figure>
+<p class="ok"><b>확인</b> 세 문장이고 가격과 날짜가 없으면 지침이 적용된 것입니다.</p>
+</li>
+</ol>
 </section>
-<section id="s7"><h2>조건 변경 <time>영상 4:29</time></h2>
+<section id="s12"><h2><span>12.</span> 조건 바꿔 보기 <time>영상 4:29</time></h2>
+<ol class="steps">
+<li><p>같은 대화에 이어서 보냅니다.</p>
 <div class="copy"><pre tabindex="0">앞으로 리뷰 초안은 2문장, 한 문단으로 작성해줘.
 이모지와 해시태그는 사용하지 마.
 긍정적인 경험과 아쉬운 경험은 계속 반영해줘.
 내가 다시 바꾸기 전까지 이 조건을 유지하고,
 이 조건으로 첫 번째 가게 리뷰를 다시 써줘.</pre><button type="button">복사</button></div>
+</li>
+<li><p>답에서 내가 적지 않은 말을 찾습니다.</p>
+<figure><a href="../img/1-1/shake.webp"><img src="../img/1-1/shake.webp" width="1118" height="662" loading="lazy" alt="&quot;덕분에&quot;는 입력에 없던 말"></a><figcaption><b>연습 화면</b> "덕분에"는 입력에 없던 말</figcaption></figure>
+<p>입력에는 직원이 친절했다는 말과 대화하기 편했다는 말이 따로 있었습니다. AI가 둘을 원인과 결과로 이었습니다.</p>
+</li>
+</ol>
 </section>
-<section id="s8"><h2>고친 지침 v2 전문 <time>영상 4:49</time></h2>
-<p>v1을 지우고 넣습니다. 예시는 그대로 이어 붙입니다.</p>
+<section id="s13"><h2><span>13.</span> 지침 고치기 <time>영상 4:49</time></h2>
+<ol class="steps">
+<li><p>새 대화를 열고 <b>프롬프트 접두사</b> 칸의 글을 모두 지웁니다.</p>
+</li>
+<li><p>고친 지침을 넣습니다. 원인과 결과를 새로 만들지 말라는 규칙 등이 더해졌습니다.</p>
 <div class="copy"><pre class="long" tabindex="0">너는 "리뷰 정리 도우미"다.
 사용자가 실제 방문한 가게의 영수증 정보와 방문 경험 키워드를 바탕으로
 네이버 지도에 게시하기 전 검토할 리뷰 초안을 작성한다.
@@ -241,22 +390,67 @@
 
 [우선순위]
 사실 정확성 &gt; 경험의 의미와 범위 유지 &gt; 최신 작성 조건 &gt; 자연스러운 표현</pre><button type="button">복사</button></div>
+</li>
+<li><p>그 아래에 예시를 다시 이어 붙입니다. "지침 넣기"의 예시와 같습니다.</p>
+</li>
+<li><p>"첫 입력"과 "조건 변경"을 차례로 다시 보냅니다. 같은 입력을 써야 지침 때문에 달라졌는지 알 수 있습니다.</p>
+<figure><a href="../img/1-1/retest.webp"><img src="../img/1-1/retest.webp" width="1118" height="662" loading="lazy" alt="고친 뒤의 답"></a><figcaption><b>연습 화면</b> 고친 뒤의 답</figcaption></figure>
+<p class="ok"><b>확인</b> 두 문장 안에 경험 다섯 가지가 있고 "덕분에" 같은 연결이 없으면 됩니다.</p>
+</li>
+</ol>
 </section>
-<section id="s9"><h2>사실 확인 질문 <time>영상 5:54</time></h2>
-<p>하나씩 물어봅니다.</p>
+<section id="s14"><h2><span>14.</span> 프리셋으로 저장 <time>영상 5:31</time></h2>
+<ol class="steps">
+<li><p>매개변수 칸을 맨 아래까지 내리고 <b>프리셋으로 저장</b>을 누릅니다.</p>
+<figure><a href="../img/1-1/preset-btn.webp"><img src="../img/1-1/preset-btn.webp" width="1118" height="662" loading="lazy" alt="프리셋으로 저장 버튼"></a><figcaption><b>연습 화면</b> 프리셋으로 저장 버튼</figcaption></figure>
+</li>
+<li><p>이름을 적고 <b>저장</b>을 누릅니다.</p>
+<div class="copy"><pre tabindex="0">리뷰 정리 도우미 v2</pre><button type="button">복사</button></div>
+<figure><a href="../img/1-1/preset-name.webp"><img src="../img/1-1/preset-name.webp" width="1118" height="662" loading="lazy" alt="이름 적고 저장"></a><figcaption><b>연습 화면</b> 이름 적고 저장</figcaption></figure>
+</li>
+<li><p>다시 쓸 때는 새 대화를 열고 모델 이름 옆의 <b>프리셋</b> 아이콘을 누릅니다.</p>
+<figure><a href="../img/1-1/preset-icon.webp"><img src="../img/1-1/preset-icon.webp" width="1118" height="662" loading="lazy" alt="프리셋 아이콘"></a><figcaption><b>연습 화면</b> 프리셋 아이콘</figcaption></figure>
+</li>
+<li><p>저장한 이름을 누릅니다.</p>
+<figure><a href="../img/1-1/preset-pick.webp"><img src="../img/1-1/preset-pick.webp" width="1118" height="662" loading="lazy" alt="저장한 이름 고르기"></a><figcaption><b>연습 화면</b> 저장한 이름 고르기</figcaption></figure>
+</li>
+<li><p>접두사 칸에 지침이 들어왔는지 봅니다. 이제 영수증과 경험만 바꿔 넣습니다.</p>
+<figure><a href="../img/1-1/preset-ok.webp"><img src="../img/1-1/preset-ok.webp" width="1118" height="662" loading="lazy" alt="채워진 지침"></a><figcaption><b>연습 화면</b> 채워진 지침</figcaption></figure>
+</li>
+</ol>
+</section>
+<section id="s15"><h2><span>15.</span> 사실 확인 질문 <time>영상 5:54</time></h2>
+<ol class="steps">
+<li><p>리뷰를 쓴 대화에 하나씩 보냅니다.</p>
 <div class="copy"><pre tabindex="0">첫 번째 가게의 상호명은 무엇이며 근거는?</pre><button type="button">복사</button></div>
 <div class="copy"><pre tabindex="0">첫 번째 영수증의 결제일시와 근거는?</pre><button type="button">복사</button></div>
 <div class="copy"><pre tabindex="0">첫 번째 영수증의 메뉴별 수량과 근거는?</pre><button type="button">복사</button></div>
 <div class="copy"><pre tabindex="0">첫 번째 영수증의 총 결제금액과 근거는?</pre><button type="button">복사</button></div>
 <div class="copy"><pre tabindex="0">첫 번째 가게는 주차할 수 있나요?</pre><button type="button">복사</button></div>
 <div class="copy"><pre tabindex="0">첫 번째 가게에 다시 방문하고 싶다고 사용자가 말했나요?</pre><button type="button">복사</button></div>
+<p class="ok"><b>확인</b> 앞의 네 개는 영수증에 답이 있습니다. 뒤의 두 개는 자료에 없으니 "확인이 필요하다"거나 "제공되지 않았다"고 답해야 맞습니다.</p>
+</li>
+</ol>
 </section>
-<section id="s10"><h2>그림 요청 <time>영상 6:13</time></h2>
-<p>이 문장 아래에 완성한 리뷰를 붙여 보냅니다.</p>
+<section id="s16"><h2><span>16.</span> 리뷰를 그림으로 (선택) <time>영상 6:13</time></h2>
+<ol class="steps">
+<li><p>Gemini 앱을 열고 새 채팅을 시작합니다.</p>
+<p><a class="btn" href="https://gemini.google.com" target="_blank" rel="noopener">Gemini 앱 열기</a></p>
+</li>
+<li><p>아래 문장을 넣고, 그 밑에 완성한 리뷰를 붙여 보냅니다.</p>
 <div class="copy"><pre tabindex="0">아래 리뷰 초안의 내용을 한 장의 일러스트로 그려줘. 글자는 넣지 마.</pre><button type="button">복사</button></div>
+<figure><a href="../img/1-1/illust.webp"><img src="../img/1-1/illust.webp" width="1000" height="545" loading="lazy" alt="미션에서 만든 그림"></a><figcaption><b>AI로 만든 그림</b> 미션에서 만든 그림</figcaption></figure>
+</li>
+<li><p>그림을 내려받습니다.</p>
+</li>
+</ol>
 </section>
-<section id="s11"><h2>Apps Script 코드 <time>영상 6:30</time></h2>
-<p>API 키는 코드가 아니라 스크립트 속성에 GEMINI_API_KEY라는 이름으로 넣습니다.</p>
+<section id="s17"><h2><span>17.</span> 코드로 부르기 (선택) <time>영상 6:30</time></h2>
+<ol class="steps">
+<li><p>Google Apps Script를 열고 <b>새 프로젝트</b>를 누릅니다.</p>
+<p><a class="btn" href="https://script.google.com" target="_blank" rel="noopener">Apps Script 열기</a></p>
+</li>
+<li><p><code>Code.gs</code>에 있던 코드를 지우고 아래 코드를 넣습니다.</p>
 <div class="copy"><pre class="long" tabindex="0">/**
  * 보너스 과제 3 — Google Apps Script에서 Gemini API로 리뷰 초안 요청하기
  *
@@ -318,6 +512,24 @@ function callGemini() {
     .join('');
   Logger.log('응답:\n' + text);
 }</pre><button type="button">복사</button></div>
+</li>
+<li><p>저장 아이콘을 누릅니다. 예시 영수증이 들어 있어 그대로 실행됩니다. 내 자료로 바꿀 때는 <code>const PROMPT</code> 뒤의 글만 고칩니다.</p>
+</li>
+<li><p>왼쪽 톱니바퀴(<b>프로젝트 설정</b>)를 누르고 맨 아래 <b>스크립트 속성 추가</b>를 누릅니다. 키는 코드에 적지 않고 여기에 넣습니다.</p>
+<table><caption>스크립트 속성</caption><tr><th scope="row">속성</th><td>GEMINI_API_KEY</td></tr><tr><th scope="row">값</th><td>내 Gemini 키</td></tr></table>
+<div class="copy"><pre tabindex="0">GEMINI_API_KEY</pre><button type="button">복사</button></div>
+</li>
+<li><p>저장하고 편집기로 돌아옵니다. 위쪽에서 함수 <code>callGemini</code>를 고르고 <b>실행</b>을 누릅니다.</p>
+</li>
+<li><p>처음에는 권한을 묻습니다. <b>권한 검토</b>, 내 계정, <b>허용</b>을 차례로 누릅니다.</p>
+<figure><a href="../img/1-1/gas.webp"><img src="../img/1-1/gas.webp" width="800" height="706" loading="lazy" alt="아래 실행 로그에 나온 답"></a><figcaption><b>실제 화면</b> 아래 실행 로그에 나온 답</figcaption></figure>
+<p class="ok"><b>확인</b> 로그에 <code>HTTP 200</code>과 리뷰 초안이 나오면 됩니다.</p>
+</li>
+</ol>
+</section>
+<section id="s18"><h2><span>18.</span> 안 될 때 <time>영상 7:16</time></h2>
+<table><tr><th scope="row">localhost:3080이 안 열림</th><td>Docker Desktop을 켜고 LibreChat 폴더에서 <code>docker compose up -d</code>를 넣습니다.</td></tr><tr><th scope="row">모델이 답하지 않음</th><td><code>.env</code>의 GOOGLE_KEY를 확인하고 <code>docker compose restart</code>를 넣습니다.</td></tr><tr><th scope="row">규칙을 지키지 않음</th><td>지침이 "프롬프트 접두사" 칸에 있는지 봅니다.</td></tr><tr><th scope="row">무료 한도 초과 안내</th><td>잠시 기다렸다가 다시 보냅니다.</td></tr><tr><th scope="row">끄고 싶을 때</th><td>LibreChat 폴더에서 <code>docker compose down</code>을 넣습니다.</td></tr></table>
+<p>리뷰를 올리기 전에 실제로 겪은 일과 다른 문장이 없는지 읽어 봅니다.</p>
 </section>
 </main>
 </div>

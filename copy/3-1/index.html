@@ -3,45 +3,121 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>메일 자동 분류 복사용 글</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; form-action 'none'; base-uri 'none'">
+<title>메일 자동 분류 따라 하기</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="robots" content="noindex">
-<meta name="description" content="메일 자동 분류 영상에서 쓰는 명령과 글을 버튼으로 복사하는 페이지">
+<meta name="description" content="메일 자동 분류: 화면과 설명을 보고 순서대로 따라 하는 페이지">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://uxdbea.com/Codyssey-AI/copy/3-1/">
-<meta property="og:title" content="메일 자동 분류 복사용 글">
-<meta property="og:description" content="메일 자동 분류 영상에서 쓰는 명령과 글을 버튼으로 복사하는 페이지">
+<meta property="og:title" content="메일 자동 분류 따라 하기">
+<meta property="og:description" content="메일 자동 분류: 화면과 설명을 보고 순서대로 따라 하는 페이지">
 <link rel="canonical" href="https://uxdbea.com/Codyssey-AI/copy/3-1/">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body style="--c:#1F4FD8">
-<header><div class="in"><a class="home" href="../">영상 목록</a><h1>메일 자동 분류</h1><p>영상에 나오는 순서대로 모았습니다. 복사 버튼을 누르고 그대로 붙여 넣으세요.</p></div></header>
+<header><div class="in"><a class="home" href="../">영상 목록</a><h1>메일 자동 분류</h1><p>위에서부터 순서대로 합니다. 검은 칸의 글은 복사 버튼으로 복사합니다. 색칠된 글자는 내 것으로 바꿉니다.</p></div></header>
 <div class="in page">
-<nav aria-label="차례"><ol>
-<li><a href="#s1"><time>0:34</time>시트 제목 줄</a></li>
-<li><a href="#s2"><time>1:23</time>Gmail 필터</a></li>
-<li><a href="#s3"><time>2:02</time>Gemini 분류 프롬프트</a></li>
-<li><a href="#s4"><time>2:46</time>Parse JSON 예시</a></li>
-<li><a href="#s5"><time>3:41</time>디스코드로 보낼 본문</a></li>
-<li><a href="#s6"><time>4:18</time>시험 메일 1 (기대 분류: 문의)</a></li>
-<li><a href="#s7"><time>4:18</time>시험 메일 2 (기대 분류: 견적)</a></li>
-<li><a href="#s8"><time>4:53</time>시험 메일 3 (기대 분류: 광고)</a></li>
-<li><a href="#s9"><time>4:53</time>시험 메일 4 (기대 분류: 견적)</a></li>
-<li><a href="#s10"><time>4:53</time>시험 메일 5 (기대 분류: 문의)</a></li>
-<li><a href="#s11"><time>4:53</time>시험 메일 6 (기대 분류: 광고)</a></li>
-</ol></nav>
+<nav aria-label="차례"><details open><summary>차례</summary><ol>
+<li><a href="#s1"><span>1</span>시작하기 전에</a></li>
+<li><a href="#s2"><span>2</span>기록할 시트 만들기</a></li>
+<li><a href="#s3"><span>3</span>디스코드 알림 주소 만들기</a></li>
+<li><a href="#s4"><span>4</span>Make 시작: Gmail 연결</a></li>
+<li><a href="#s5"><span>5</span>시험 메일만 받기</a></li>
+<li><a href="#s6"><span>6</span>AI 모듈 붙이기</a></li>
+<li><a href="#s7"><span>7</span>메일 제목과 본문 끼워 넣기</a></li>
+<li><a href="#s8"><span>8</span>AI 답 나누기</a></li>
+<li><a href="#s9"><span>9</span>시트에 기록하기</a></li>
+<li><a href="#s10"><span>10</span>두 갈래로 나누기</a></li>
+<li><a href="#s11"><span>11</span>디스코드로 알리기</a></li>
+<li><a href="#s12"><span>12</span>처리 상태 적기</a></li>
+<li><a href="#s13"><span>13</span>시험 메일 보내기</a></li>
+<li><a href="#s14"><span>14</span>실행하고 확인하기</a></li>
+<li><a href="#s15"><span>15</span>헷갈리는 메일로 시험</a></li>
+<li><a href="#s16"><span>16</span>자동으로 켜기</a></li>
+<li><a href="#s17"><span>17</span>안 될 때</a></li>
+</ol></details></nav>
 <main>
-<section id="s1"><h2>시트 제목 줄 <time>영상 0:34</time></h2>
-<p>시트의 A1 칸을 누르고 붙여 넣으면 여섯 칸에 나뉘어 들어갑니다.</p>
+<div class="legend"><p><b>실제 화면</b> 코디세이 미션을 하면서 찍은 화면입니다.</p><p><b>표</b> 화면 사진이 없는 곳은 넣을 값을 표로 적었습니다.</p><p>사진을 누르면 크게 보입니다. 2026년 12월 기준이라 메뉴 이름과 요금은 바뀔 수 있습니다.</p></div>
+<section id="s1"><h2><span>1.</span> 시작하기 전에 <time>영상 0:00</time></h2>
+<p>새 메일이 오면 AI가 문의, 견적, 광고로 나누고 구글 시트에 기록합니다. 견적만 디스코드로 알립니다. 코드는 쓰지 않습니다. Make라는 사이트에서 동그란 모듈을 이어 붙입니다.</p>
+<figure><a href="../img/3-1/scenario.webp"><img src="../img/3-1/scenario.webp" width="715" height="530" loading="lazy" alt="완성한 모습. 왼쪽부터 메일 받기, AI, 답 나누기, 시트 기록, 갈래, 위는 알림, 아래는 보관"></a><figcaption><b>실제 화면</b> 완성한 모습. 왼쪽부터 메일 받기, AI, 답 나누기, 시트 기록, 갈래, 위는 알림, 아래는 보관</figcaption></figure>
+<table><caption>준비물과 비용</caption><tr><th scope="row">구글 계정</th><td>무료. 평소 쓰는 메일 대신 시험용 계정을 씁니다.</td></tr><tr><th scope="row">Make</th><td>무료. 한 달 1,000 크레딧. 메일 한 통에 4~5 크레딧이 듭니다.</td></tr><tr><th scope="row">디스코드</th><td>무료. 내 서버가 하나 있어야 합니다.</td></tr><tr><th scope="row">Gemini API 키</th><td>무료 사용량 안에서 시작</td></tr></table>
+<ol class="steps">
+<li><p>네 곳에 가입합니다.</p>
+<p><a class="btn" href="https://www.make.com" target="_blank" rel="noopener">Make 가입하기</a></p>
+<p><a class="btn" href="https://discord.com" target="_blank" rel="noopener">디스코드 열기</a></p>
+</li>
+<li><p>Gemini 키를 만듭니다. <b>Create API key</b>를 누르고 나온 키를 메모장에 붙여 둡니다.</p>
+<p><a class="btn" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Gemini 키 화면 열기</a></p>
+<p class="no"><b>막히면</b> 시험용 계정을 쓰는 이유가 있습니다. 미션에서 첫 시험 때 실제 메일까지 처리된 적이 있습니다.</p>
+</li>
+</ol>
+</section>
+<section id="s2"><h2><span>2.</span> 기록할 시트 만들기 <time>영상 0:34</time></h2>
+<ol class="steps">
+<li><p>시험용 구글 계정으로 새 시트를 엽니다.</p>
+<p><a class="btn" href="https://sheets.new" target="_blank" rel="noopener">새 구글 시트 열기</a></p>
+</li>
+<li><p>왼쪽 위 문서 이름을 아래처럼 바꿉니다.</p>
+<div class="copy"><pre tabindex="0">메일분류</pre><button type="button">복사</button></div>
+</li>
+<li><p>A1 칸을 누르고 붙여 넣습니다. 여섯 칸에 나뉘어 들어갑니다.</p>
 <div class="copy"><pre tabindex="0">받은시각	보낸사람	제목	분류	요약	처리상태</pre><button type="button">복사</button></div>
+<p class="ok"><b>확인</b> A1부터 F1까지 받은시각, 보낸사람, 제목, 분류, 요약, 처리상태가 있고 둘째 줄은 비어 있으면 됩니다.</p>
+</li>
+</ol>
 </section>
-<section id="s2"><h2>Gmail 필터 <time>영상 1:23</time></h2>
+<section id="s3"><h2><span>3.</span> 디스코드 알림 주소 만들기 <time>영상 0:53</time></h2>
+<p>웹훅은 글을 보내면 채널에 메시지로 올라오는 주소입니다.</p>
+<ol class="steps">
+<li><p>디스코드에서 내 서버 이름을 누르고 <b>서버 설정</b>, <b>연동</b>을 차례로 누릅니다. 서버가 없으면 왼쪽 <b>+</b>로 먼저 만듭니다.</p>
+</li>
+<li><p><b>웹훅 만들기</b>를 누릅니다.</p>
+<table><caption>웹훅 설정</caption><tr><th scope="row">이름</th><td>메일 알림</td></tr><tr><th scope="row">채널</th><td>알림을 받을 채널. 예: #일반</td></tr></table>
+</li>
+<li><p><b>웹훅 URL 복사</b>를 누르고 메모장에 붙여 둡니다.</p>
+<p class="no"><b>막히면</b> 주소를 아는 사람은 누구나 글을 올릴 수 있습니다. 공개하지 않습니다.</p>
+</li>
+</ol>
+</section>
+<section id="s4"><h2><span>4.</span> Make 시작: Gmail 연결 <time>영상 1:09</time></h2>
+<ol class="steps">
+<li><p>Make에서 <b>+ Create scenario</b>를 누릅니다. 시나리오는 모듈을 이어 만든 자동화 하나입니다.</p>
+</li>
+<li><p>가운데 큰 <b>+</b>를 누르고 <code>Gmail</code>을 검색합니다.</p>
+</li>
+<li><p>목록에서 <b>Watch emails</b>를 누릅니다.</p>
+</li>
+<li><p><b>Create a connection</b>, <b>Sign in with Google</b>을 누르고 시험용 계정으로 로그인해 허용합니다.</p>
+<p class="ok"><b>확인</b> Connection 칸에 내 연결 이름이 보이면 됩니다.</p>
+</li>
+</ol>
+</section>
+<section id="s5"><h2><span>5.</span> 시험 메일만 받기 <time>영상 1:23</time></h2>
+<p>그대로 두면 받은 메일을 모두 처리합니다. 제목에 <code>MMJTEST</code>가 있는 메일만 받게 합니다.</p>
+<ol class="steps">
+<li><p>같은 창에서 아래처럼 넣습니다.</p>
+<table><caption>Gmail, Watch emails</caption><tr><th scope="row">Filter type</th><td>Gmail filter</td></tr><tr><th scope="row">Query</th><td>in:inbox subject:MMJTEST</td></tr><tr><th scope="row">Limit</th><td>3</td></tr></table>
 <div class="copy"><pre tabindex="0">in:inbox subject:MMJTEST</pre><button type="button">복사</button></div>
+</li>
+<li><p><b>OK</b>를 누릅니다. 어디서부터 볼지 물으면 <b>From now on</b>을 고릅니다.</p>
+</li>
+</ol>
 </section>
-<section id="s3"><h2>Gemini 분류 프롬프트 <time>영상 2:02</time></h2>
-<p>맨 아래 두 곳의 괄호는 지우고, Make 목록에서 Subject와 Full text body 조각을 눌러 넣습니다.</p>
+<section id="s6"><h2><span>6.</span> AI 모듈 붙이기 <time>영상 1:42</time></h2>
+<ol class="steps">
+<li><p>Gmail 모듈 오른쪽의 <b>+</b>를 누르고 <code>Google Gemini AI</code>를 검색합니다.</p>
+</li>
+<li><p><b>Generate a response</b>를 누릅니다. 이름이 비슷한 Simple text prompt가 아닙니다.</p>
+</li>
+<li><p><b>Create a connection</b>을 누르고 메모장에 둔 Gemini 키를 넣습니다.</p>
+</li>
+<li><p>아래처럼 고릅니다.</p>
+<table><caption>Google Gemini AI, Generate a response</caption><tr><th scope="row">Model</th><td>Gemini 3.8 Flash</td></tr><tr><th scope="row">Messages, Role</th><td>User</td></tr><tr><th scope="row">Messages, Text</th><td>아래 프롬프트</td></tr></table>
+</li>
+<li><p>Text 칸에 넣습니다.</p>
 <div class="copy"><pre class="long" tabindex="0">너는 여행지 추천 서비스 '머물지도'의 대표 메일함을 정리하는 담당자다.
 아래 메일을 읽고 다음 셋 중 하나로 분류하고, 핵심을 한 줄(40자 이내)로 요약해라.
 
@@ -62,69 +138,182 @@
 
 [메일 본문]
 (여기에 Full text body 끼워 넣기)</pre><button type="button">복사</button></div>
+</li>
+</ol>
 </section>
-<section id="s4"><h2>Parse JSON 예시 <time>영상 2:46</time></h2>
+<section id="s7"><h2><span>7.</span> 메일 제목과 본문 끼워 넣기 <time>영상 2:29</time></h2>
+<p>Make에서는 앞 모듈의 값을 색깔 조각으로 넣습니다. 글자로 치면 메일 내용이 들어가지 않습니다.</p>
+<ol class="steps">
+<li><p>프롬프트 끝 <code>[메일 제목]</code> 아래의 괄호 줄을 지우고 커서를 둡니다.</p>
+</li>
+<li><p>옆에 뜨는 목록에서 Gmail의 <b>Subject</b>를 누릅니다.</p>
+</li>
+<li><p><code>[메일 본문]</code> 아래의 괄호 줄을 지우고 <b>Full text body</b>를 누릅니다.</p>
+<table><caption>Text 칸의 끝부분</caption><tr><th scope="row">[메일 제목]</th><td>Subject 조각</td></tr><tr><th scope="row">[메일 본문]</th><td>Full text body 조각</td></tr></table>
+<p class="no"><b>막히면</b> 붙여 넣은 뒤 줄바꿈이 사라졌으면 <b>Shift + Enter</b>로 다시 나눕니다.</p>
+</li>
+<li><p><b>OK</b>를 누릅니다.</p>
+</li>
+</ol>
+</section>
+<section id="s8"><h2><span>8.</span> AI 답 나누기 <time>영상 2:46</time></h2>
+<p>AI의 답은 한 덩어리 글자입니다. 분류와 요약으로 나눕니다.</p>
+<ol class="steps">
+<li><p>Gemini 모듈 오른쪽 <b>+</b>를 누르고 <b>JSON</b>, <b>Parse JSON</b>을 고릅니다.</p>
+</li>
+<li><p>Data structure 옆 <b>Add</b>를 누르고 <b>Generate</b>를 누릅니다.</p>
+</li>
+<li><p>아래 예시를 넣고 저장합니다.</p>
 <div class="copy"><pre tabindex="0">{"category":"견적","summary":"단체 워크숍 코스 견적 요청"}</pre><button type="button">복사</button></div>
+</li>
+<li><p>JSON string 칸에는 Gemini 모듈의 <b>Result</b> 조각을 넣고 <b>OK</b>를 누릅니다.</p>
+<figure><a href="../img/3-1/parsed.webp"><img src="../img/3-1/parsed.webp" width="710" height="555" loading="lazy" alt="나중에 실행하면 이렇게 나뉩니다. 아래 Output의 Category와 Summary"></a><figcaption><b>실제 화면</b> 나중에 실행하면 이렇게 나뉩니다. 아래 Output의 Category와 Summary</figcaption></figure>
+<p class="no"><b>막히면</b> 실행 전이라 값을 모른다는 경고가 나오면 <b>Save anyway</b>를 누릅니다.</p>
+</li>
+</ol>
 </section>
-<section id="s5"><h2>디스코드로 보낼 본문 <time>영상 3:41</time></h2>
-<p>색칠된 곳은 지우고 Make 조각을 눌러 넣습니다.</p>
+<section id="s9"><h2><span>9.</span> 시트에 기록하기 <time>영상 3:06</time></h2>
+<ol class="steps">
+<li><p>오른쪽 <b>+</b>를 누르고 <b>Google Sheets</b>, <b>Add a Row</b>를 고릅니다. 구글 계정을 연결합니다.</p>
+</li>
+<li><p>문서와 시트를 고르고 칸마다 조각을 넣습니다.</p>
+<table><caption>Google Sheets, Add a Row</caption><tr><th scope="row">Spreadsheet</th><td>메일분류</td></tr><tr><th scope="row">Sheet</th><td>시트1</td></tr><tr><th scope="row">Table contains headers</th><td>Yes</td></tr><tr><th scope="row">받은시각 (A)</th><td>Gmail의 Date</td></tr><tr><th scope="row">보낸사람 (B)</th><td>Gmail의 From: Email address</td></tr><tr><th scope="row">제목 (C)</th><td>Gmail의 Subject</td></tr><tr><th scope="row">분류 (D)</th><td>JSON의 category</td></tr><tr><th scope="row">요약 (E)</th><td>JSON의 summary</td></tr><tr><th scope="row">처리상태 (F)</th><td>비워 둠</td></tr></table>
+</li>
+</ol>
+</section>
+<section id="s10"><h2><span>10.</span> 두 갈래로 나누기 <time>영상 3:23</time></h2>
+<ol class="steps">
+<li><p>오른쪽 <b>+</b>를 누르고 <b>Flow Control</b>, <b>Router</b>를 고릅니다. 길이 두 개 생깁니다.</p>
+</li>
+<li><p>위쪽 길의 점선에 있는 렌치 아이콘을 누르고 <b>Set up a filter</b>를 고릅니다.</p>
+</li>
+<li><p>아래처럼 넣고 저장합니다.</p>
+<table><caption>위쪽 길</caption><tr><th scope="row">Label</th><td>견적</td></tr><tr><th scope="row">Condition</th><td>JSON의 category 조각</td></tr><tr><th scope="row">비교</th><td>Text operators: Equal to</td></tr><tr><th scope="row">값</th><td>견적</td></tr></table>
+<figure><a href="../img/3-1/filter.webp"><img src="../img/3-1/filter.webp" width="433" height="553" loading="lazy" alt="위쪽 길의 필터"></a><figcaption><b>실제 화면</b> 위쪽 길의 필터</figcaption></figure>
+</li>
+<li><p>아래쪽 길에도 필터를 만듭니다.</p>
+<table><caption>아래쪽 길</caption><tr><th scope="row">Label</th><td>나머지</td></tr><tr><th scope="row">Condition</th><td>JSON의 category 조각</td></tr><tr><th scope="row">비교</th><td>Text operators: Not equal to</td></tr><tr><th scope="row">값</th><td>견적</td></tr></table>
+<p class="no"><b>막히면</b> 아래쪽 길을 Fallback route로만 두지 않습니다. 미션에서 견적까지 "보관"으로 덮어쓴 적이 있습니다.</p>
+</li>
+</ol>
+</section>
+<section id="s11"><h2><span>11.</span> 디스코드로 알리기 <time>영상 3:41</time></h2>
+<ol class="steps">
+<li><p>위쪽 길 끝의 <b>+</b>를 누르고 <b>HTTP</b>, <b>Make a request</b>를 고릅니다.</p>
+</li>
+<li><p>아래처럼 넣습니다.</p>
+<table><caption>HTTP, Make a request</caption><tr><th scope="row">URL</th><td>메모장에 둔 웹훅 주소</td></tr><tr><th scope="row">Method</th><td>POST</td></tr><tr><th scope="row">Body type</th><td>Raw</td></tr><tr><th scope="row">Content type</th><td>JSON (application/json)</td></tr></table>
+</li>
+<li><p>Request content 칸에 아래 글을 넣습니다. 색칠된 곳은 지우고 같은 자리에 조각을 넣습니다.</p>
 <div class="copy"><pre tabindex="0">{"content": "[견적 요청 도착]\n제목: <mark>&lt;Subject&gt;</mark>\n요약: <mark>&lt;summary&gt;</mark>\n받은 시각: <mark>&lt;Date&gt;</mark>"}</pre><button type="button">복사</button></div>
+<table><tr><th scope="row">&lt;Subject&gt; 자리</th><td>Gmail의 Subject</td></tr><tr><th scope="row">&lt;summary&gt; 자리</th><td>JSON의 summary</td></tr><tr><th scope="row">&lt;Date&gt; 자리</th><td>Gmail의 Date</td></tr></table>
+<figure><a href="../img/3-1/http.webp"><img src="../img/3-1/http.webp" width="505" height="650" loading="lazy" alt="나중에 실행했을 때 Status Code가 204면 전송된 것"></a><figcaption><b>실제 화면</b> 나중에 실행했을 때 Status Code가 204면 전송된 것</figcaption></figure>
+</li>
+</ol>
 </section>
-<section id="s6"><h2>시험 메일 1 (기대 분류: 문의) <time>영상 4:18</time></h2>
-<p>제목</p>
+<section id="s12"><h2><span>12.</span> 처리 상태 적기 <time>영상 4:00</time></h2>
+<ol class="steps">
+<li><p>위쪽 길의 HTTP 오른쪽에 <b>Google Sheets</b>, <b>Update a Row</b>를 붙입니다.</p>
+<table><caption>위쪽 길</caption><tr><th scope="row">Spreadsheet, Sheet</th><td>메일분류, 시트1</td></tr><tr><th scope="row">Row number</th><td>Add a Row의 Row number 조각</td></tr><tr><th scope="row">처리상태 (F)</th><td>알림완료</td></tr></table>
+</li>
+<li><p>아래쪽 길에도 <b>Update a Row</b>를 붙입니다.</p>
+<table><caption>아래쪽 길</caption><tr><th scope="row">Spreadsheet, Sheet</th><td>메일분류, 시트1</td></tr><tr><th scope="row">Row number</th><td>Add a Row의 Row number 조각</td></tr><tr><th scope="row">처리상태 (F)</th><td>보관</td></tr></table>
+<p class="no"><b>막히면</b> 다른 칸은 비워 둡니다. 처리상태만 바꿉니다.</p>
+</li>
+<li><p>아래쪽 저장 아이콘을 누릅니다.</p>
+</li>
+</ol>
+</section>
+<section id="s13"><h2><span>13.</span> 시험 메일 보내기 <time>영상 4:18</time></h2>
+<ol class="steps">
+<li><p><b>다른 메일 계정</b>에서 시험용 주소로 두 통을 보냅니다. 제목의 <code>[MMJTEST]</code>를 빼면 들어오지 않습니다.</p>
+<p>메일 1 제목 (문의)</p>
 <div class="copy"><pre tabindex="0">[MMJTEST] 앱에서 저장한 여행지가 사라졌어요</pre><button type="button">복사</button></div>
-<p>본문</p>
+<p class="lab">본문</p>
 <div class="copy"><pre tabindex="0">안녕하세요. 머물지도 앱을 잘 쓰고 있는 사용자입니다.
 어제 '가고 싶은 곳' 목록에 제주 카페 세 곳을 저장해 두었는데,
 오늘 다시 열어 보니 목록이 비어 있습니다.
 로그아웃했다가 다시 들어가도 마찬가지입니다.
 저장한 장소를 되살릴 방법이 있을까요?</pre><button type="button">복사</button></div>
-</section>
-<section id="s7"><h2>시험 메일 2 (기대 분류: 견적) <time>영상 4:18</time></h2>
-<p>제목</p>
+<p>메일 2 제목 (견적)</p>
 <div class="copy"><pre tabindex="0">[MMJTEST] 사내 워크숍용 단체 여행 코스 견적 요청</pre><button type="button">복사</button></div>
-<p>본문</p>
+<p class="lab">본문</p>
 <div class="copy"><pre tabindex="0">안녕하세요, 가나다상사 총무팀입니다.
 다음 달 둘째 주에 직원 25명이 1박 2일로 강릉 워크숍을 가려고 합니다.
 머물지도에서 단체용 맞춤 코스(숙소·식당·체험 포함)를 짜 주실 수 있는지,
 가능하다면 대략적인 비용 견적을 받고 싶습니다.
 이번 주 금요일까지 회신 주시면 내부 보고에 반영하겠습니다.</pre><button type="button">복사</button></div>
+</li>
+</ol>
 </section>
-<section id="s8"><h2>시험 메일 3 (기대 분류: 광고) <time>영상 4:53</time></h2>
-<p>제목</p>
+<section id="s14"><h2><span>14.</span> 실행하고 확인하기 <time>영상 4:38</time></h2>
+<ol class="steps">
+<li><p>Make 왼쪽 아래 <b>Run once</b>를 누릅니다.</p>
+</li>
+<li><p>모듈 위에 처리한 개수가 숫자로 나옵니다. 숫자를 누르면 들어온 값과 나간 값이 보입니다.</p>
+</li>
+<li><p>디스코드를 봅니다. 견적 메일만 와야 합니다.</p>
+<figure><a href="../img/3-1/discord.webp"><img src="../img/3-1/discord.webp" width="495" height="665" loading="lazy" alt="디스코드에 온 알림"></a><figcaption><b>실제 화면</b> 디스코드에 온 알림</figcaption></figure>
+</li>
+<li><p>시트를 봅니다. 두 줄이 생기고 처리상태가 하나는 보관, 하나는 알림완료여야 합니다.</p>
+<figure><a href="../img/3-1/sheet.webp"><img src="../img/3-1/sheet.webp" width="800" height="245" loading="lazy" alt="시트에 기록된 두 줄"></a><figcaption><b>실제 화면</b> 시트에 기록된 두 줄</figcaption></figure>
+</li>
+</ol>
+</section>
+<section id="s15"><h2><span>15.</span> 헷갈리는 메일로 시험 <time>영상 4:53</time></h2>
+<p>제목과 내용이 다른 메일입니다. 미션에서는 첫 프롬프트가 메일 4를 문의로 잘못 나눴고, 판단 기준을 더한 뒤 맞았습니다.</p>
+<ol class="steps">
+<li><p>두 통을 보내고 <b>Run once</b>를 누릅니다.</p>
+<p>메일 4 제목 (견적이 맞음)</p>
+<div class="copy"><pre tabindex="0">[MMJTEST] 숙소 제휴 입점 비용 문의드립니다</pre><button type="button">복사</button></div>
+<p class="lab">본문</p>
+<div class="copy"><pre tabindex="0">안녕하세요. 전주 한옥마을에서 게스트하우스를 운영하고 있습니다.
+머물지도 추천 목록에 저희 숙소를 제휴 숙소로 올리고 싶은데,
+입점 비용과 수수료 구조를 견적서로 받아 볼 수 있을까요?
+객실은 6개이고, 연중 운영합니다.</pre><button type="button">복사</button></div>
+<p>메일 6 제목 (광고가 맞음)</p>
+<div class="copy"><pre tabindex="0">[MMJTEST] 무료 견적! 홈페이지 리뉴얼 패키지 안내</pre><button type="button">복사</button></div>
+<p class="lab">본문</p>
+<div class="copy"><pre tabindex="0">여행·숙박 업종 홈페이지 전문 제작사 바람웹입니다.
+지금 신청하시면 리뉴얼 견적을 무료로 받아 보실 수 있습니다.
+반응형 디자인, 예약 연동, 유지보수까지 패키지로 제공합니다.
+견적 신청은 아래 링크에서 1분이면 끝납니다.</pre><button type="button">복사</button></div>
+<figure><a href="../img/3-1/quote6.webp"><img src="../img/3-1/quote6.webp" width="710" height="555" loading="lazy" alt="메일 6은 제목에 견적이 있어도 광고로 나뉨"></a><figcaption><b>실제 화면</b> 메일 6은 제목에 견적이 있어도 광고로 나뉨</figcaption></figure>
+<p class="no"><b>막히면</b> 틀리면 메일을 바꾸지 말고 프롬프트의 판단 기준을 한 줄 더합니다.</p>
+</li>
+<li><p>더 시험하려면 아래 두 통도 보냅니다.</p>
+<p>메일 3 제목 (광고)</p>
 <div class="copy"><pre tabindex="0">[MMJTEST] [특가] 여행 앱 마케팅, 이번 달만 50% 할인!</pre><button type="button">복사</button></div>
-<p>본문</p>
+<p class="lab">본문</p>
 <div class="copy"><pre tabindex="0">여행 서비스 운영자님, 앱 다운로드 수가 고민이신가요?
 저희 라온애드는 SNS 광고 집행부터 리뷰 관리까지 한 번에 해 드립니다.
 이번 달 신규 계약 시 첫 달 대행료 50% 할인!
 지금 바로 상담 신청하세요.
 수신을 원하지 않으시면 이 메일에 '거부'라고 회신해 주세요.</pre><button type="button">복사</button></div>
-</section>
-<section id="s9"><h2>시험 메일 4 (기대 분류: 견적) <time>영상 4:53</time></h2>
-<p>제목</p>
-<div class="copy"><pre tabindex="0">[MMJTEST] 숙소 제휴 입점 비용 문의드립니다</pre><button type="button">복사</button></div>
-<p>본문</p>
-<div class="copy"><pre tabindex="0">안녕하세요. 전주 한옥마을에서 게스트하우스를 운영하고 있습니다.
-머물지도 추천 목록에 저희 숙소를 제휴 숙소로 올리고 싶은데,
-입점 비용과 수수료 구조를 견적서로 받아 볼 수 있을까요?
-객실은 6개이고, 연중 운영합니다.</pre><button type="button">복사</button></div>
-</section>
-<section id="s10"><h2>시험 메일 5 (기대 분류: 문의) <time>영상 4:53</time></h2>
-<p>제목</p>
+<p>메일 5 제목 (문의)</p>
 <div class="copy"><pre tabindex="0">[MMJTEST] 요금제가 따로 있나요?</pre><button type="button">복사</button></div>
-<p>본문</p>
+<p class="lab">본문</p>
 <div class="copy"><pre tabindex="0">안녕하세요. 개인적으로 여행 계획을 세울 때 머물지도를 쓰려고 합니다.
 무료로 쓸 수 있는 기능과 유료 기능이 나뉘어 있는지 궁금합니다.
 유료라면 한 달에 얼마인지도 알려 주시면 감사하겠습니다.</pre><button type="button">복사</button></div>
+</li>
+</ol>
 </section>
-<section id="s11"><h2>시험 메일 6 (기대 분류: 광고) <time>영상 4:53</time></h2>
-<p>제목</p>
-<div class="copy"><pre tabindex="0">[MMJTEST] 무료 견적! 홈페이지 리뉴얼 패키지 안내</pre><button type="button">복사</button></div>
-<p>본문</p>
-<div class="copy"><pre tabindex="0">여행·숙박 업종 홈페이지 전문 제작사 바람웹입니다.
-지금 신청하시면 리뉴얼 견적을 무료로 받아 보실 수 있습니다.
-반응형 디자인, 예약 연동, 유지보수까지 패키지로 제공합니다.
-견적 신청은 아래 링크에서 1분이면 끝납니다.</pre><button type="button">복사</button></div>
+<section id="s16"><h2><span>16.</span> 자동으로 켜기 <time>영상 5:14</time></h2>
+<ol class="steps">
+<li><p>왼쪽 아래 스케줄 스위치를 <b>ON</b>으로 바꾸고 간격을 <b>15분</b>으로 둡니다. 무료 요금제에서 가장 짧은 간격입니다.</p>
+</li>
+<li><p>시험 메일을 한 통 보내고 기다립니다.</p>
+</li>
+<li><p><b>History</b> 탭을 봅니다.</p>
+<p class="ok"><b>확인</b> Schedule이라고 적힌 기록이 Success면 됩니다.</p>
+</li>
+<li><p>연습이 끝나면 스위치를 <b>OFF</b>로 바꿉니다.</p>
+</li>
+</ol>
+</section>
+<section id="s17"><h2><span>17.</span> 안 될 때 <time>영상 5:32</time></h2>
+<table><tr><th scope="row">메일이 안 들어옴</th><td>제목에 [MMJTEST]가 있는지 봅니다. 메일을 보낸 뒤 Run once를 누릅니다.</td></tr><tr><th scope="row">Parse JSON 오류</th><td>Gemini의 Result 조각을 넣었는지 봅니다.</td></tr><tr><th scope="row">모두 보관으로 감</th><td>필터 값 "견적" 앞뒤에 빈칸이 있는지 봅니다.</td></tr><tr><th scope="row">디스코드 400 오류</th><td>본문의 따옴표와 쉼표를 봅니다.</td></tr><tr><th scope="row">내용이 비어 있음</th><td>글자가 아니라 조각으로 넣었는지 봅니다.</td></tr><tr><th scope="row">실제 메일에 쓸 때</th><td>Query의 MMJTEST 조건을 바꾸고 며칠은 직접 확인합니다.</td></tr></table>
 </section>
 </main>
 </div>
