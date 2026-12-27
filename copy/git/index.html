@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>윈도우에 Git 설치하고 세팅하기 복사용 글</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex">
+<meta name="description" content="윈도우에 Git 설치하고 세팅하기 영상에서 쓰는 명령과 글을 버튼으로 복사하는 페이지">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://uxdbea.com/Codyssey-AI/copy/git/">
+<meta property="og:title" content="윈도우에 Git 설치하고 세팅하기 복사용 글">
+<meta property="og:description" content="윈도우에 Git 설치하고 세팅하기 영상에서 쓰는 명령과 글을 버튼으로 복사하는 페이지">
+<link rel="canonical" href="https://uxdbea.com/Codyssey-AI/copy/git/">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body style="--c:#A3264B">
+<header><div class="in"><a class="home" href="../">영상 목록</a><h1>윈도우에 Git 설치하고 세팅하기</h1><p>영상에 나오는 순서대로 모았습니다. 복사 버튼을 누르고 그대로 붙여 넣으세요.</p></div></header>
+<div class="in page">
+<nav aria-label="차례"><ol>
+<li><a href="#s1"><time>0:16</time>설치되어 있는지 확인</a></li>
+<li><a href="#s2"><time>0:34</time>설치 파일 받기</a></li>
+<li><a href="#s3"><time>1:04</time>설치 창에서 바꿀 두 곳</a></li>
+<li><a href="#s4"><time>2:45</time>이름과 이메일 등록</a></li>
+<li><a href="#s5"><time>3:26</time>연습 폴더와 첫 저장</a></li>
+<li><a href="#s6"><time>4:06</time>고치고 다시 저장</a></li>
+<li><a href="#s7"><time>4:24</time>GitHub 자료 내려받기</a></li>
+<li><a href="#s8"><time>5:01</time>내 저장소에 올리기</a></li>
+<li><a href="#s9"><time>5:24</time>매일 쓰는 명령</a></li>
+</ol></nav>
+<main>
+<section id="s1"><h2>설치되어 있는지 확인 <time>영상 0:16</time></h2>
+<p>설치한 뒤에는 터미널을 새로 열고 같은 명령을 넣습니다.</p>
+<div class="copy"><pre tabindex="0">git --version</pre><button type="button">복사</button></div>
+</section>
+<section id="s2"><h2>설치 파일 받기 <time>영상 0:34</time></h2>
+<p><a class="btn" href="https://git-scm.com/install/windows" target="_blank" rel="noopener">Git 공식 내려받기 열기</a></p>
+</section>
+<section id="s3"><h2>설치 창에서 바꿀 두 곳 <time>영상 1:04</time></h2>
+<p>편집기: Use Notepad as Git&#x27;s default editor</p>
+<p>첫 갈래 이름: Override the default branch name for new repositories를 고르고 main</p>
+<p>나머지는 골라진 그대로 Next를 누릅니다.</p>
+</section>
+<section id="s4"><h2>이름과 이메일 등록 <time>영상 2:45</time></h2>
+<p>색칠된 곳을 내 것으로 바꿔 한 줄씩 넣습니다.</p>
+<div class="copy"><pre tabindex="0">git config --global user.name "<mark>내이름</mark>"</pre><button type="button">복사</button></div>
+<div class="copy"><pre tabindex="0">git config --global user.email "<mark>me@example.com</mark>"</pre><button type="button">복사</button></div>
+<div class="copy"><pre tabindex="0">git config --global --list</pre><button type="button">복사</button></div>
+</section>
+<section id="s5"><h2>연습 폴더와 첫 저장 <time>영상 3:26</time></h2>
+<p>폴더를 만들고 메모장으로 파일을 만듭니다.</p>
+<div class="copy"><pre tabindex="0">cd ~
+mkdir git-test
+cd git-test
+git init
+notepad memo.txt</pre><button type="button">복사</button></div>
+<p>글을 적어 저장하고 메모장을 닫은 뒤 넣습니다.</p>
+<div class="copy"><pre tabindex="0">git add memo.txt
+git commit -m "첫 저장"
+git status</pre><button type="button">복사</button></div>
+</section>
+<section id="s6"><h2>고치고 다시 저장 <time>영상 4:06</time></h2>
+<div class="copy"><pre tabindex="0">notepad memo.txt</pre><button type="button">복사</button></div>
+<p>한 줄을 더 적어 저장하고 닫은 뒤 넣습니다. 화면이 멈춘 것 같으면 q를 누릅니다.</p>
+<div class="copy"><pre tabindex="0">git add memo.txt
+git commit -m "둘째 줄 추가"
+git log --oneline</pre><button type="button">복사</button></div>
+</section>
+<section id="s7"><h2>GitHub 자료 내려받기 <time>영상 4:24</time></h2>
+<div class="copy"><pre tabindex="0">cd ~
+git clone https://github.com/syseo0107/codyssey-ai
+cd codyssey-ai
+dir</pre><button type="button">복사</button></div>
+</section>
+<section id="s8"><h2>내 저장소에 올리기 <time>영상 5:01</time></h2>
+<p>색칠된 곳을 내 GitHub 아이디로 바꿉니다.</p>
+<div class="copy"><pre tabindex="0">cd ~/git-test</pre><button type="button">복사</button></div>
+<div class="copy"><pre tabindex="0">git remote add origin https://github.com/<mark>내아이디</mark>/git-test.git</pre><button type="button">복사</button></div>
+<div class="copy"><pre tabindex="0">git push -u origin main</pre><button type="button">복사</button></div>
+</section>
+<section id="s9"><h2>매일 쓰는 명령 <time>영상 5:24</time></h2>
+<p>다른 컴퓨터에서 고친 것 받기</p>
+<div class="copy"><pre tabindex="0">git pull</pre><button type="button">복사</button></div>
+<p>고친 것 저장하고 올리기</p>
+<div class="copy"><pre tabindex="0">git add .</pre><button type="button">복사</button></div>
+<div class="copy"><pre tabindex="0">git commit -m "<mark>설명</mark>"</pre><button type="button">복사</button></div>
+<div class="copy"><pre tabindex="0">git push</pre><button type="button">복사</button></div>
+<p>비밀번호나 API 키가 든 파일은 올리지 마세요.</p>
+</section>
+</main>
+</div>
+<p id="say" role="status" class="sr"></p>
+<script src="../copy.js"></script>
+</body>
+</html>
