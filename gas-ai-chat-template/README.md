@@ -181,6 +181,17 @@ API 키는 화면으로 다시 보내지 않습니다. 화면에는 가려진 �
 
 ---
 
+## Codyssey 키로 쓰기
+
+Codyssey 교육 과정에서 받은 키는 Anthropic·OpenAI 공식 서버가 아니라 Codyssey API로 보내야 합니다.
+
+1. `Code.gs` 위쪽의 `API_SERVER` 값을 `'codyssey'`로 바꿉니다.
+2. 배포한 뒤 **API 키** 버튼에서 **OpenAI 방식** 키(GPT·Gemini용)와 **Anthropic 방식** 키(Claude용)를 각각 등록합니다. 한쪽만 등록해도 됩니다.
+
+쓸 수 있는 모델은 `Code.gs`의 `CODYSSEY_MODELS`에서 고칩니다.
+
+---
+
 ## 모델 목록 바꾸기
 
 AI 모델은 자주 새로 나오고, 오래된 모델은 지원이 종료됩니다. (목록은 2026년 12월 기준입니다.)
@@ -189,7 +200,7 @@ AI 모델은 자주 새로 나오고, 오래된 모델은 지원이 종료됩니
 모델 선택 상자 맨 아래 **＋ 모델 직접 입력…** 에서 회사와 모델 ID를 입력합니다.
 
 **방법 2 — 기본 목록 고치기**
-`Code.gs` 위쪽의 `MODELS` 목록에 한 줄을 추가하거나 지웁니다.
+`Code.gs` 위쪽의 `OFFICIAL_MODELS` 목록에 한 줄을 추가하거나 지웁니다.
 
 ```js
 { provider: 'openai', id: '모델-ID', label: '화면에 보일 이름' },
