@@ -48,9 +48,26 @@ const ANTHROPIC_VERSION = '2023-06-01';
 /** Claude의 "안전 필터 거절 시 대체 모델로 자동 재시도(fallbacks)" 기능에 필요한 베타 헤더 값 */
 const ANTHROPIC_FALLBACK_BETA = 'server-side-fallback-2026-07-01';
 
-/** API 주소 */
-const ANTHROPIC_URL = 'https://api.anthropic.com/v1/messages';
-const OPENAI_URL = 'https://api.openai.com/v1/chat/completions';
+/**
+ * 어느 서버의 API 키를 쓰는지 고릅니다.
+ *  - 'official' : Anthropic, OpenAI에서 직접 발급받은 키
+ *  - 'codyssey' : Codyssey 교육 과정에서 받은 키 (Codyssey API 중계 서버로 보냅니다)
+ */
+const API_SERVER = 'official';
+
+/** 서버별 API 주소 */
+const API_URLS = {
+  official: {
+    anthropic: 'https://api.anthropic.com/v1/messages',
+    openai: 'https://api.openai.com/v1/chat/completions'
+  },
+  codyssey: {
+    anthropic: 'https://copa.codyssey.kr/v1/messages',
+    openai: 'https://copa.codyssey.kr/v1/chat/completions'
+  }
+};
+const ANTHROPIC_URL = API_URLS[API_SERVER].anthropic;
+const OPENAI_URL = API_URLS[API_SERVER].openai;
 
 /**
  * 화면의 모델 선택 목록.
@@ -63,7 +80,7 @@ const OPENAI_URL = 'https://api.openai.com/v1/chat/completions';
  * 새 모델이 나오면 아래에 한 줄을 추가하거나, 화면의 "＋ 모델 직접 입력…"을 쓰면 됩니다.
  * (2026년 12월 기준 목록입니다. 수정 후에는 README의 "코드를 고친 뒤 다시 배포하기"를 따라 주세요.)
  */
-const MODELS = [
+const OFFICIAL_MODELS = [
   // ── Claude (Anthropic) ──────────────────────────────────────────────────
   //   output_config.effort : 답하기 전에 얼마나 깊이 생각할지(low < medium < high). 낮을수록 빠르고 저렴합니다.
   //   fallbacks            : 안전 필터가 요청을 거절하면 Anthropic이 권장하는 다른 모델로 자동 재시도합니다.
@@ -91,11 +108,36 @@ const MODELS = [
   { provider: 'openai', id: 'gpt-6-luna', label: 'GPT-6 Luna · 가장 저렴' }
 ];
 
-/** 처음 접속했을 때 선택되어 있을 모델 (위 MODELS 목록에 있는 것이어야 합니다) */
-const DEFAULT_MODEL = { provider: 'anthropic', id: 'claude-opus-5-6' };
+/**
+ * Codyssey API에서 쓸 수 있는 모델 목록 (API_SERVER가 'codyssey'일 때 표시).
+ * Gemini 모델도 OpenAI 방식으로 호출하므로 provider가 'openai'입니다.
+ */
+const CODYSSEY_MODELS = [
+  { provider: 'openai', id: 'gpt-5.4-mini', label: 'GPT-5.4 mini' },
+  { provider: 'openai', id: 'gpt-5-mini', label: 'GPT-5 mini' },
+  { provider: 'openai', id: 'gpt-5.4', label: 'GPT-5.4' },
+  { provider: 'openai', id: 'gpt-5.5', label: 'GPT-5.5' },
+  { provider: 'openai', id: 'gemini-3-flash', label: 'Gemini 3 Flash' },
+  { provider: 'openai', id: 'gemini-3.1-flash-lite', label: 'Gemini 3.1 Flash Lite' },
+  { provider: 'openai', id: 'gemini-3.1-pro', label: 'Gemini 3.1 Pro' },
+  { provider: 'anthropic', id: 'claude-sonnet-4', label: 'Claude Sonnet 4' },
+  { provider: 'anthropic', id: 'claude-haiku-4', label: 'Claude Haiku 4' },
+  { provider: 'anthropic', id: 'claude-opus-4-8', label: 'Claude Opus 4.8' },
+  { provider: 'anthropic', id: 'claude-opus-4-7', label: 'Claude Opus 4.7' }
+];
+
+const MODELS = API_SERVER === 'codyssey' ? CODYSSEY_MODELS : OFFICIAL_MODELS;
+
+/** 처음 접속했을 때 선택되어 있을 모델 (위 목록에 있는 것이어야 합니다) */
+const DEFAULT_MODEL = API_SERVER === 'codyssey'
+  ? { provider: 'openai', id: 'gpt-5.4-mini' }
+  : { provider: 'anthropic', id: 'claude-opus-5-6' };
 
 /** 제공사별 정보. propertyKey는 키를 저장할 때 쓰는 이름입니다. */
-const PROVIDERS = {
+const PROVIDERS = API_SERVER === 'codyssey' ? {
+  anthropic: { name: 'Codyssey(Anthropic 방식)', propertyKey: 'CODYSSEY_ANTHROPIC_API_KEY' },
+  openai: { name: 'Codyssey(OpenAI 방식)', propertyKey: 'CODYSSEY_OPENAI_API_KEY' }
+} : {
   anthropic: { name: 'Anthropic(Claude)', propertyKey: 'ANTHROPIC_API_KEY' },
   openai: { name: 'OpenAI(GPT)', propertyKey: 'OPENAI_API_KEY' }
 };
@@ -133,11 +175,12 @@ function doGet(e) {
  * 화면이 처음 열릴 때 필요한 정보를 한 번에 돌려줍니다.
  * (모델 목록, 기본 모델, API 키 등록 여부)
  *
- * @return {Object} { title, models, defaultModel, keyStatus }
+ * @return {Object} { title, server, models, defaultModel, keyStatus }
  */
 function getInitialData() {
   return {
     title: APP_TITLE,
+    server: API_SERVER,
     // 화면에는 표시용 정보만 보냅니다(부가 옵션 extra는 서버에서만 사용).
     models: MODELS.map(function (m) {
       return { provider: m.provider, id: m.id, label: m.label };
@@ -257,6 +300,9 @@ function checkKeyFormat_(provider, key) {
   if (key.length < 20) {
     return name + ' 키가 너무 짧습니다. 키 전체를 복사했는지 확인해 주세요.';
   }
+  // Codyssey 키는 공식 키와 앞 글자가 달라 아래 검사를 적용하지 않습니다.
+  if (API_SERVER === 'codyssey') return '';
+
   // 가장 흔한 실수: 두 칸에 키를 서로 바꿔 넣는 경우
   if (provider === 'anthropic' && key.indexOf('sk-') === 0 && key.indexOf('sk-ant-') !== 0) {
     return 'Anthropic 칸에 OpenAI 키를 넣은 것 같습니다. Anthropic 키는 "sk-ant-"로 시작합니다.';
@@ -460,6 +506,7 @@ function claudeHeaders_(apiKey, extra) {
  * @return {string} 안내 문구
  */
 function explainAnthropicError_(status, data) {
+  if (API_SERVER === 'codyssey') return explainCodysseyError_('Anthropic 방식', status, data);
   const err = (data && data.error) || {};
   const type = err.type || '';
   const detail = apiErrorDetail_(data);
@@ -561,6 +608,7 @@ function callOpenAI_(apiKey, model, system, messages) {
  * @return {string} 안내 문구
  */
 function explainOpenAIError_(status, data) {
+  if (API_SERVER === 'codyssey') return explainCodysseyError_('OpenAI 방식', status, data);
   const err = (data && data.error) || {};
   const code = err.code || '';
   const type = err.type || '';
@@ -594,6 +642,33 @@ function explainOpenAIError_(status, data) {
 // ============================================================================
 //  7. 공통 도우미 함수
 // ============================================================================
+
+/**
+ * Codyssey API 오류를 한국어 안내로 바꿉니다.
+ * @param {string} kind   'OpenAI 방식' 또는 'Anthropic 방식'
+ * @param {number} status HTTP 응답 코드
+ * @param {Object} data   응답 본문(JSON)
+ * @return {string} 안내 문구
+ */
+function explainCodysseyError_(kind, status, data) {
+  let message;
+  if (status === 401) {
+    message = 'Codyssey 키가 올바르지 않습니다. 이 모델에는 ' + kind + ' 키가 필요합니다. 두 키를 바꿔 넣지 않았는지 확인하고 [API 키] 버튼에서 다시 등록해 주세요.';
+  } else if (status === 402) {
+    message = 'Codyssey 사용 한도가 부족합니다. Codyssey에서 남은 사용량을 확인해 주세요.';
+  } else if (status === 403) {
+    message = '이 Codyssey 키로는 선택한 모델을 쓸 권한이 없습니다. 다른 모델을 선택해 주세요.';
+  } else if (status === 404) {
+    message = 'Codyssey API에서 선택한 모델을 찾을 수 없습니다. 다른 모델을 선택해 주세요.';
+  } else if (status === 429) {
+    message = '요청 한도를 초과했습니다. 잠시 후 다시 시도하거나 Codyssey에서 남은 사용량을 확인해 주세요.';
+  } else if (status >= 500) {
+    message = 'Codyssey 서버에 일시적인 문제가 있습니다. 잠시 후 다시 시도해 주세요.';
+  } else {
+    message = 'Codyssey API가 요청을 받아들이지 않았습니다. 다른 모델을 선택하거나 [새 대화]로 다시 시작해 보세요.';
+  }
+  return withDetail_(message, status, apiErrorDetail_(data));
+}
 
 /**
  * JSON을 POST로 보내고 결과를 정리해서 돌려줍니다.

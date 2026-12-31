@@ -1613,7 +1613,8 @@
           chip.classList.toggle('is-on', info.saved);
           $(KEY_FIELDS[provider].input).placeholder = info.saved
             ? '새 키로 바꾸려면 붙여 넣기'
-            : (provider === 'anthropic' ? 'sk-ant-…' : 'sk-…');
+            : (state.server === 'codyssey' ? 'Codyssey ' + PROVIDERS[provider].keyName + ' 방식 키'
+              : (provider === 'anthropic' ? 'sk-ant-…' : 'sk-…'));
           var del = $(KEY_FIELDS[provider].del);
           del.hidden = !info.saved;
           del.textContent = '삭제';
@@ -1918,11 +1919,26 @@
         });
       }
 
+      /** Codyssey 키를 쓸 때: 키 이름을 바꾸고, 공식 사이트의 키 발급 링크를 숨깁니다. */
+      function applyCodysseyLabels() {
+        PROVIDERS.openai.group = 'GPT · Gemini (OpenAI 방식)';
+        PROVIDERS.anthropic.group = 'Claude (Anthropic 방식)';
+        Object.keys(KEY_FIELDS).forEach(function (provider) {
+          var label = document.querySelector('label[for="' + KEY_FIELDS[provider].input + '"]');
+          label.textContent = 'Codyssey 키 (' + PROVIDERS[provider].keyName + ' 방식)';
+          var link = label.parentNode.querySelector('a');
+          if (link) link.hidden = true;
+        });
+        renderKeyStatus();
+      }
+
       /** 서버에서 첫 정보(모델 목록, 키 등록 여부)를 받았을 때 */
       function onInitialData(data) {
         state.models = (data && data.models) || [];
         state.keyStatus = (data && data.keyStatus) || state.keyStatus;
+        state.server = (data && data.server) || 'official';
         state.ready = true;
+        if (state.server === 'codyssey') applyCodysseyLabels();
 
         if (data && data.title) {
           $('appTitle').textContent = data.title;
