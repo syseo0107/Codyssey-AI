@@ -926,7 +926,7 @@
 
       <div class="field">
         <div class="field-head"><label for="customId">모델 ID</label></div>
-        <input class="input" id="customId" type="text" placeholder="예) claude-opus-5-5" autocomplete="off" spellcheck="false" data-autofocus>
+        <input class="input" id="customId" type="text" placeholder="예) claude-opus-5-6" autocomplete="off" spellcheck="false" data-autofocus>
       </div>
 
       <p class="form-msg" id="customMsg" role="alert" hidden></p>
@@ -1767,7 +1767,7 @@
         var provider = $('customProvider').value;
         var id = $('customId').value.trim();
         if (!MODEL_ID_PATTERN.test(id)) {
-          setFormMessage('customMsg', '모델 ID는 영문·숫자와 . _ : - 기호만 쓸 수 있습니다. 예) claude-opus-5-5');
+          setFormMessage('customMsg', '모델 ID는 영문·숫자와 . _ : - 기호만 쓸 수 있습니다. 예) claude-opus-5-6');
           return;
         }
         var key = provider + '|' + id;

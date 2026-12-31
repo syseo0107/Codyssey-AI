@@ -69,11 +69,11 @@ const MODELS = [
   //   fallbacks            : 안전 필터가 요청을 거절하면 Anthropic이 권장하는 다른 모델로 자동 재시도합니다.
   //   cache_control        : 대화 앞부분을 캐시해 이어지는 대화의 입력 요금을 줄입니다.
   {
-    provider: 'anthropic', id: 'claude-opus-5-5', label: 'Claude Opus 5.5 · 추천',
+    provider: 'anthropic', id: 'claude-opus-5-6', label: 'Claude Opus 5.6 · 추천',
     extra: { output_config: { effort: 'medium' }, fallbacks: 'default', cache_control: { type: 'ephemeral' } }
   },
   {
-    provider: 'anthropic', id: 'claude-sonnet-5-5', label: 'Claude Sonnet 5.5 · 빠르고 저렴',
+    provider: 'anthropic', id: 'claude-sonnet-5-6', label: 'Claude Sonnet 5.6 · 빠르고 저렴',
     extra: { output_config: { effort: 'low' }, fallbacks: 'default', cache_control: { type: 'ephemeral' } }
   },
   {
@@ -87,12 +87,12 @@ const MODELS = [
 
   // ── GPT (OpenAI) ────────────────────────────────────────────────────────
   { provider: 'openai', id: 'gpt-6.2-sol', label: 'GPT-6.2 Sol · 추천' },
-  { provider: 'openai', id: 'gpt-6.2-astra', label: 'GPT-6.2 Astra · 최고 성능(고가)' },
+  { provider: 'openai', id: 'gpt-6.3-astra', label: 'GPT-6.3 Astra · 최고 성능(고가)' },
   { provider: 'openai', id: 'gpt-6-luna', label: 'GPT-6 Luna · 가장 저렴' }
 ];
 
 /** 처음 접속했을 때 선택되어 있을 모델 (위 MODELS 목록에 있는 것이어야 합니다) */
-const DEFAULT_MODEL = { provider: 'anthropic', id: 'claude-opus-5-5' };
+const DEFAULT_MODEL = { provider: 'anthropic', id: 'claude-opus-5-6' };
 
 /** 제공사별 정보. propertyKey는 키를 저장할 때 쓰는 이름입니다. */
 const PROVIDERS = {
